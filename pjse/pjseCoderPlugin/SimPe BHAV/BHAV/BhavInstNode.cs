@@ -1,0 +1,66 @@
+﻿// **************************************
+// * Plugin Made by Bisquick (Bloaty)   *
+// * OG plugin is PJSE                  *
+// * Pls don't steal & take credit 4 it *
+// * Pls don't train ur AI with it <3   *
+// * Nov. 20th, 2026                    *
+// **************************************
+
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace pjse.BHAV
+{
+    public partial class BhavInstNode : UserControl
+    {
+        public string NodeTitle { get => TitleBox.Text; set => TitleBox.Text = value; }
+        public Color AccentColor { get => TitleBox.BackColor; set => TitleBox.BackColor = value; }
+        public Color TextColor { get => TitleBox.ForeColor; set => TitleBox.ForeColor = value; }
+
+        public BhavInstNode()
+        {
+            InitializeComponent();
+        }
+
+        internal Bitmap Render()
+        {
+            var bmp = new Bitmap(this.Width, this.Height);
+            Update();
+            TitleBox.Update();
+            DrawToBitmap(bmp, new Rectangle(0, 0, this.Width, this.Height));
+            return bmp;
+        }
+        public enum NodeAreas
+        {
+            None,
+            Body,
+            Comment,
+            True,
+            False
+        }
+
+        public static NodeAreas GetNodeClickRegion(RectangleF SelectedNodeArea, PointF NodeLocalPosition)
+        {
+            if (NodeLocalPosition.Y > ((SelectedNodeArea.Height / 4) * 3))
+            {
+                // bottom 4th
+                if (NodeLocalPosition.X > (SelectedNodeArea.Width / 2))
+                {// right side  (false)
+                    return NodeAreas.False;
+                }
+                else
+                    return NodeAreas.True;
+            }
+            if (NodeLocalPosition.X > (SelectedNodeArea.Width - 15))
+                return NodeAreas.Comment;
+            return NodeAreas.Body;
+        }
+    }
+}
