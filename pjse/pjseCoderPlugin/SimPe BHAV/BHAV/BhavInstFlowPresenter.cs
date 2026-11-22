@@ -31,13 +31,25 @@ namespace pjse.BHAV
         True = 0xFFFD,
         False = 0xFFFE,
     }
-
+    /// <summary>
+    /// Enhances PJSE <see cref="BhavInstListControl"/> by implementing <see cref="IBhavPresenter"/> to visualize the <see cref="Bhav"/> script into a visual tree format.
+    /// <para/>Author: Bisquick
+    /// </summary>
     public partial class BhavInstFlowPresenter : UserControl, IBhavPresenter
     {
+        /// <summary>
+        /// Represents a node in the Visual Tree
+        /// </summary>
         private class TreeNode
         {
             public const int DefaultNodeWidth = 200;
             public const int DefaultNodeHeight = 75;
+
+            /// <summary>
+            /// This dictates whether this <see cref="TreeNode"/> has a linked relationship with a <see cref="Instruction"/>
+            /// <para/>As in: it uniquely represents ONE instruction at one line in the script, it isn't a generic object in the visual graph (true, false, comment, etc.)
+            /// </summary>
+            public bool IsVirtual => InstructionIndex >= (ushort)BHAVTerminators.Exception;
 
             public PointF Position { get; set; }
             public ushort InstructionIndex { get; }
@@ -48,22 +60,22 @@ namespace pjse.BHAV
             public string[] Captions { get; set; }
             public Color BackColor { get; set; }
             public Color ForeColor { get; set; } = Color.Black;
-            public enum HilightReasons
+            public enum HighlightReasons
             {
                 None,
                 Entrypoint,
                 Attention,
                 Unlinked,
             }
-            public HilightReasons HighlightMode { get; set; } = HilightReasons.None;
+            public HighlightReasons HighlightMode { get; set; } = HighlightReasons.None;
 
-            public TreeNode(PointF Position, ushort InstructionIndex, Color BackColor, params string[] Captions)
+            public TreeNode(PointF Position, SizeF Size, ushort InstructionIndex, Color BackColor, params string[] Captions)
             {
                 this.Position = Position;
                 this.InstructionIndex = InstructionIndex;
                 this.BackColor = BackColor;
                 this.Captions = Captions;
-                Size = new SizeF(DefaultNodeWidth,DefaultNodeHeight);
+                this.Size = Size;
             }
         }
         private class BhavInstructionInfo
@@ -364,11 +376,14 @@ namespace pjse.BHAV
             public bool IsBlank => Count == 0;
         }
 
-        public Bhav CurrentBehavior { get; private set; }
+        private class VisualTreeRuntimeContext
+        {
+            public Dictionary<int, TreeNodeLayerInfo> LayerMap { get; set; } = new Dictionary<int, TreeNodeLayerInfo>();
+            public Dictionary<BhavInstructionInfo, TreeNode> NodeMap { get; set; } = new Dictionary<BhavInstructionInfo, TreeNode>();
+            public Dictionary<BhavInstructionInfo, BhavInstNode> VisualMap { get; set; } = new Dictionary<BhavInstructionInfo, BhavInstNode>();
+        }
 
-        private Dictionary<int, TreeNodeLayerInfo> LayerMap { get; set; } = new Dictionary<int, TreeNodeLayerInfo>();
-        private Dictionary<BhavInstructionInfo, TreeNode> NodeMap { get; set; } = new Dictionary<BhavInstructionInfo, TreeNode>();
-        private Dictionary<BhavInstructionInfo, BhavInstNode> VisualMap { get; set; } = new Dictionary<BhavInstructionInfo, BhavInstNode>();
+        public Bhav CurrentBehavior { get; private set; }        
 
         /// <summary>
         /// This is needed to comply with existing code restrictions, specifically complicance with the <see cref="BhavInstListItemUI"/> spec.
@@ -377,6 +392,14 @@ namespace pjse.BHAV
         /// </summary>
         public int SelectedIndex { get => _selectedIndex; set => SelectViaInstructionScriptIndex(value); }
         int _selectedIndex = -1;
+
+        /// <summary>
+        /// Manages the map of nodes to instructions at runtime. Should be refreshed each call to <see cref="UpdateGUI(Bhav)"/>
+        /// </summary>
+        private VisualTreeRuntimeContext _context = new VisualTreeRuntimeContext();
+        private Dictionary<int, TreeNodeLayerInfo> LayerMap => _context.LayerMap;
+        private Dictionary<BhavInstructionInfo, TreeNode> NodeMap => _context.NodeMap;
+        private Dictionary<BhavInstructionInfo, BhavInstNode> VisualMap => _context.VisualMap;
 
         public BhavInstFlowPresenter()
         {
@@ -393,8 +416,10 @@ namespace pjse.BHAV
 
         public void UpdateGUI(Bhav BehaviorScript)
         {
+            _context = new VisualTreeRuntimeContext();
+
             CurrentBehavior = BehaviorScript;
-            CalculateNodeMap();
+            BuildNodeMap();
 
             _visualStateManager.OnReload();
             if (BehaviorScript.Count > 0)
@@ -636,36 +661,72 @@ namespace pjse.BHAV
             return -1;
         }
 
+        /// <summary>
+        /// If a node points to an <see cref="Instruction"/> that is not supplied by the <see cref="CurrentBehavior"/>, this happens.
+        /// </summary>
+        static void HandleNULLReference(Bhav Script, BhavInstructionInfo InstructionIndex, BhavInstructionInfo ReferencedBy)
+        {
+#if DEBUG
+            MessageBox.Show($"In the BHAV: {Script.ResourceName} the instruction {ReferencedBy?.ScriptInstructionIndex.ToString() ?? "null"} " +
+                $"references instruction: {InstructionIndex}, which is not present in this file.");
+#endif
+            return;
+            if (ReferencedBy != null)
+            {
+                Instruction i = Script[ReferencedBy.ScriptInstructionIndex];
+                if (i.Target1 == InstructionIndex.ScriptInstructionIndex) 
+                    i.Target1 = (ushort)BHAVTerminators.Exception;
+                else if (i.Target2 == InstructionIndex.ScriptInstructionIndex)
+                    i.Target2 = (ushort)BHAVTerminators.Exception;
+            }
+        }
+
         private static Dictionary<int, TreeNodeLayerInfo> AssembleNodeLayers(Bhav Script)
         {
             //Key is BhavIndex, Value is DrawIndex
             Dictionary<int, TreeNodeLayerInfo> instructionLayers = new Dictionary<int, TreeNodeLayerInfo>();
             HashSet<ushort> reservedScriptInstances = new HashSet<ushort>();
 
-            void AddNode(int Layer, ushort Index)
+            void AddNode(int Layer, ushort Index, BhavInstructionInfo Referencer)
             {
                 if (reservedScriptInstances.Contains(Index))
-                    return; // already processed
+                    return; // already processed                
 
                 var newInst = new BhavInstructionInfo(Index);
+
+                //check for null reference before adding
+                if (Index < (ushort)BHAVTerminators.Exception)
+                {
+                    //** check for null references
+                    if (!newInst.TryGetInstruction(Script, out _))
+                    {
+                        HandleNULLReference(Script, newInst, Referencer);
+                        return; // is null, leave
+                    }
+                }
+
+                // add to layer
                 if (!instructionLayers.ContainsKey(Layer))
                     instructionLayers.Add(Layer, new TreeNodeLayerInfo(Layer, newInst));
-                else                
+                else
                     instructionLayers[Layer].Instructions.Add(newInst);
-
                 reservedScriptInstances.Add(Index); // reserve this instruction
 
                 //ensure this isnt a terminator
-                if (Index < Script.Count)
+                if (Index < (ushort)BHAVTerminators.Exception)
                 {
                     //true
-                    AddNode(Layer + 1, Script[Index].Target1);
+                    AddNode(Layer + 1, Script[Index].Target1, newInst);
                     //false
-                    AddNode(Layer + 1, Script[Index].Target2);
+                    AddNode(Layer + 1, Script[Index].Target2, newInst);
+                }
+                else
+                { // terminator
+                    ;
                 }
             }
 
-            AddNode(0,0);
+            AddNode(0,0,null);
 
             return instructionLayers;
         }
@@ -675,30 +736,33 @@ namespace pjse.BHAV
         /// <para/>This can use persistent data from the <see cref="VisualStateManager.CurrentTree"/> property to prevent unwanted moving of nodes between calls
         /// </summary>
         /// <exception cref="IndexOutOfRangeException"></exception>
-        private void CalculateNodeMap()
+        private void BuildNodeMap()
         {
             TreeNode AddNode(float x, float y, BhavInstructionInfo instInfo, int nodeIndexInLayer, int layer)
             {
-                TreeNode newNode = new TreeNode(new PointF(x, y), instInfo.ScriptInstructionIndex, Color.FromArgb(255, 191, 205, 219), $"")
+                TreeNode newNode = new TreeNode(new PointF(x, y), new SizeF(TreeNode.DefaultNodeWidth, TreeNode.DefaultNodeHeight), instInfo.ScriptInstructionIndex, Color.FromArgb(255, 191, 205, 219), $"")
                 {
-                    HighlightMode = nodeIndexInLayer == 0 && layer == 0 ? TreeNode.HilightReasons.Entrypoint : TreeNode.HilightReasons.None
-                };
-                NodeMap.Add(instInfo, newNode);
-                BhavInstNode visualComponent = new BhavInstNode();
-                VisualMap.Add(instInfo, visualComponent);
+                    HighlightMode = nodeIndexInLayer == 0 && layer == 0 ? TreeNode.HighlightReasons.Entrypoint : TreeNode.HighlightReasons.None
+                };                
+                if (!newNode.IsVirtual)
+                { // virtual nodes are instruction nodes
+                    BhavInstNode visualComponent = new BhavInstNode();
+                    VisualMap.Add(instInfo, visualComponent);
+                }
+                else
+                {
+                    newNode.Size = new SizeF(TreeNode.DefaultNodeWidth,25);
+                }
+                NodeMap.Add(instInfo, newNode);                
                 return newNode;
             }
 
             int yMargin = 50;
             int xMargin = 50;
 
-            NodeMap.Clear();
-            VisualMap.Clear();
-            LayerMap.Clear();
-
             if (!CurrentBehavior.Any()) return;
 
-            Dictionary<int, TreeNodeLayerInfo> layers = LayerMap = AssembleNodeLayers(CurrentBehavior);
+            Dictionary<int, TreeNodeLayerInfo> layers = _context.LayerMap = AssembleNodeLayers(CurrentBehavior);
             HashSet<int> checkedIndices = new HashSet<int>();
 
             //DO CONNECTED NODES FIRST
@@ -762,7 +826,7 @@ namespace pjse.BHAV
                             _visualStateManager.SetTREEDetail(info.ScriptInstructionIndex,new PointF(x,y));
 
                         TreeNode unlinkedNode = AddNode(x, y, info, index, layer);
-                        unlinkedNode.HighlightMode = TreeNode.HilightReasons.Unlinked;
+                        unlinkedNode.HighlightMode = TreeNode.HighlightReasons.Unlinked;
                         layer++;
                         checkedIndices.Add(index);                        
                     }
@@ -777,10 +841,11 @@ namespace pjse.BHAV
                 for (int nodeIndex = 0; nodeIndex < instSet.Count; nodeIndex++)
                 {
                     BhavInstructionInfo instInfo = instSet[nodeIndex];
-                    var newNode = NodeMap[instInfo];
+                    
                     // update visual styling
                     if (instInfo.TryGetInstruction(CurrentBehavior, out Instruction simAnticsInstruction))
                     { // node
+                        var newNode = NodeMap[instInfo];
                         newNode.Captions[0] += $"{((BhavWiz)simAnticsInstruction).ShortName}";
                     }
                     else
@@ -792,24 +857,24 @@ namespace pjse.BHAV
                             default:
                                 throw new IndexOutOfRangeException("VISUAL NodeMap is STALE. An instruction was reference that has no node yet created for it.");
                             case BHAVTerminators.Exception:
-                                newNode.BackColor = Color.DarkRed;
-                                newNode.ForeColor = Color.White;
-                                Verb = "Throw";
+                                //newNode.BackColor = Color.DarkRed;
+                                //newNode.ForeColor = Color.White;
+                                //Verb = "Throw";
                                 break;
                             case BHAVTerminators.True:
-                                newNode.BackColor = Color.Green;
-                                newNode.ForeColor = Color.White;
+                                //newNode.BackColor = Color.Green;
+                                //newNode.ForeColor = Color.White;
                                 break;
                             case BHAVTerminators.False:
-                                newNode.BackColor = Color.Red;
-                                newNode.ForeColor = Color.White;
+                                //newNode.BackColor = Color.Red;
+                                //newNode.ForeColor = Color.White;
                                 break;
                         }
-                        newNode.Captions[0] += $"{Verb} {type}";
+                        //newNode.Captions[0] += $"{Verb} {type}";
                     }
                 }
             }
-        }
+        }        
 
         private void CreateCameraTransition(PointF To, TimeSpan Time = default) => _visualStateManager.CreateCameraTransition(To, Time);
 
@@ -913,38 +978,53 @@ namespace pjse.BHAV
             {
                 TreeNode node = nodeInfo.Value;
                 _ = nodeInfo.Key.TryGetInstruction(CurrentBehavior, out Instruction thisInstruction);
-                bool linked = thisInstruction != null; // an unlinked node in this case just means cant be dereferenced back into an instruction.. should not ever happen.
-                BhavInstNode visualComponent = null;
-                if (VisualMap.ContainsKey(nodeInfo.Key))
-                {
-                    visualComponent = VisualMap[nodeInfo.Key];
-                    visualComponent.NodeTitle = node.Captions[0];
-                    visualComponent.AccentColor = node.BackColor;
-                    visualComponent.TextColor = node.ForeColor;
-                }
-                TreeNode.HilightReasons hilighted = node.HighlightMode;
-                if (node == selectedNode)
-                    hilighted = TreeNode.HilightReasons.Attention;
-                if (hilighted != TreeNode.HilightReasons.None)
-                {
-                    Color hilightColor = node.HighlightMode == TreeNode.HilightReasons.Entrypoint ? Color.DarkGreen : Color.Orange;
-                    hilightColor = node.HighlightMode == TreeNode.HilightReasons.Unlinked ? Color.Black : hilightColor;
-                    using (Brush outlineBrush = new SolidBrush(hilightColor))
-                        e.Graphics.FillRectangle(outlineBrush, new RectangleF(PointF.Subtract(node.Position, new Size(outlineSize, outlineSize)), new SizeF(node.Size.Width + (outlineSize * 2), (node.Size.Height + (outlineSize * 2)))));
-                }
-                using (Bitmap render = visualComponent?.Render())
-                {
-                    if (render == null)
+                bool linked = thisInstruction != null; // an unlinked node in this case just means cant be dereferenced back into an instruction.. happens with control nodes
+
+                if (linked)
+                { // instruction node here -- NON-VIRTUAL
+                    BhavInstNode visualComponent = null;
+                    if (VisualMap.ContainsKey(nodeInfo.Key)) // TreeNode.IsVirtual!
                     {
-                        //draw the node itself visual component using the node model we built
-                        using (Brush controlBgBrush = new SolidBrush(node.BackColor))
-                            e.Graphics.FillRectangle(controlBgBrush, new RectangleF(node.Position, new SizeF(node.Width, node.Height)));
-                        //draw the text on the node
-                        using (Brush fontBrush = new SolidBrush(node.ForeColor))
-                            e.Graphics.DrawString(node.Captions[0], new Font("Microsoft Sans Serif", 12), fontBrush, node.Position);
+                        visualComponent = VisualMap[nodeInfo.Key];
+                        visualComponent.NodeTitle = node.Captions[0];
+                        visualComponent.AccentColor = node.BackColor;
+                        visualComponent.TextColor = node.ForeColor;
                     }
-                    else e.Graphics.DrawImage(render, node.Position);
+                    TreeNode.HighlightReasons hilighted = node.HighlightMode;
+                    if (node == selectedNode)
+                        hilighted = TreeNode.HighlightReasons.Attention;
+                    if (hilighted != TreeNode.HighlightReasons.None)
+                    {
+                        Color hilightColor = node.HighlightMode == TreeNode.HighlightReasons.Entrypoint ? Color.DarkGreen : Color.Orange;
+                        hilightColor = node.HighlightMode == TreeNode.HighlightReasons.Unlinked ? Color.Black : hilightColor;
+                        using (Brush outlineBrush = new SolidBrush(hilightColor))
+                            e.Graphics.FillRectangle(outlineBrush, new RectangleF(PointF.Subtract(node.Position, new Size(outlineSize, outlineSize)), new SizeF(node.Size.Width + (outlineSize * 2), (node.Size.Height + (outlineSize * 2)))));
+                    }
+                    using (Bitmap render = visualComponent?.Render())
+                    {
+                        if (render == null)
+                        {
+                            //draw the node itself visual component using the node model we built
+                            using (Brush controlBgBrush = new SolidBrush(node.BackColor))
+                                e.Graphics.FillRectangle(controlBgBrush, new RectangleF(node.Position, new SizeF(node.Width, node.Height)));
+                            //draw the text on the node
+                            using (Brush fontBrush = new SolidBrush(node.ForeColor))
+                                e.Graphics.DrawString(node.Captions[0], new Font("Microsoft Sans Serif", 12), fontBrush, node.Position);
+                        }
+                        else e.Graphics.DrawImage(render, node.Position);
+                    }
                 }
+                else
+                { // VIRTUAL NODES
+                    if (nodeInfo.Key.ScriptInstructionIndex >= (ushort)BHAVTerminators.Exception)
+                    {
+                        ControlNode.DrawRaw(e.Graphics, nodeInfo.Value.Area, (BHAVTerminators)nodeInfo.Key.ScriptInstructionIndex);
+                        continue;
+                    }
+                    else
+                        throw new Exception("Node referenced is in render function is NULL.");
+                }
+                               
                 //draw user comments
                 if (_visualStateManager.CurrentTree.TryGetValue(node.InstructionIndex, out var visualState))
                 {
@@ -975,7 +1055,7 @@ namespace pjse.BHAV
                     int Thickness = 4;
 
                     //this is the dock position of the bottom of THIS NODE
-                    PointF BotDock = new PointF(node.Position.X + node.Width / 4, node.Position.Y + node.Height);
+                    PointF BotDock = new PointF(node.Position.X + node.Width / 4, (node.Position.Y + node.Height) - 5);
 
                     //TRUE
                     if (node == _visualStateManager.DraggingInstance && _visualStateManager.DraggingAction == VisualStateManager.DraggingActions.DraggingTrueConnector)
@@ -987,7 +1067,7 @@ namespace pjse.BHAV
                     }
 
                     //FALSE
-                    BotDock = new PointF((node.Position.X + (node.Width / 4) * 3), node.Position.Y + node.Height);
+                    BotDock = new PointF((node.Position.X + (node.Width / 4) * 3), (node.Position.Y + node.Height) - 5);
                     if (node == _visualStateManager.DraggingInstance && _visualStateManager.DraggingAction == VisualStateManager.DraggingActions.DraggingFalseConnector)
                         DrawDraggingLine(BotDock, Color.Red, Thickness, arrowSize); // user dragging
                     else
@@ -1036,7 +1116,7 @@ namespace pjse.BHAV
             {
                 MessageBox.Show(
                     Localization.GetString("toomanylines")
-                    , "PJSE: Behaviour Editor"
+                    , "PJSE: Visual Tree Editor"
                     , MessageBoxButtons.OK, MessageBoxIcon.Error);
                 newLine = _selectedIndex;
             }

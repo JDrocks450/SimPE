@@ -269,7 +269,19 @@
     <Compile Include="BHAV\CommentDialog.Designer.cs">
       <DependentUpon>CommentDialog.cs</DependentUpon>
     </Compile>
+    <Compile Include="BHAV\ControlNode.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="BHAV\ControlNode.Designer.cs">
+      <DependentUpon>ControlNode.cs</DependentUpon>
+    </Compile>
     <Compile Include="BHAV\IBhavPresenter.cs" />
+    <Compile Include="BHAV\PJSEBhavPresenter.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="BHAV\PJSEBhavPresenter.Designer.cs">
+      <DependentUpon>PJSEBhavPresenter.cs</DependentUpon>
+    </Compile>
     <Compile Include="CompareButton.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -449,6 +461,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="BHAV\CommentDialog.resx">
       <DependentUpon>CommentDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BHAV\ControlNode.resx">
+      <DependentUpon>ControlNode.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="CompareButton.resx">
       <SubType>Designer</SubType>

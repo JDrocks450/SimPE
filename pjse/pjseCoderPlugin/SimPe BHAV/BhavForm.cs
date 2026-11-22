@@ -87,7 +87,7 @@ namespace SimPe.PackedFiles.UserInterface
 		private System.Windows.Forms.Button btnDel;
 		private System.Windows.Forms.Button btnAdd;
 		private System.Windows.Forms.Button btnCancel;
-		private BhavInstFlowPresenter pnflowcontainer;
+		private PJSEBhavPresenter pnflowcontainer;
 		private System.Windows.Forms.GroupBox gbMove;
 		private System.Windows.Forms.Label lbArgC;
 		private System.Windows.Forms.GroupBox gbSpecial;
@@ -136,11 +136,14 @@ namespace SimPe.PackedFiles.UserInterface
         #endregion
        
 		public BhavForm()
-		{
+		{            
 			//
 			// Required for Windows Form Designer support
 			//
 			InitializeComponent();
+            
+            pnflowcontainer.Setup(new BhavInstListControl());
+            
             hidesFmt = llHidesOP.Text;
 
             pjse.Updates.Checker.Daily();
@@ -1124,7 +1127,7 @@ namespace SimPe.PackedFiles.UserInterface
             this.lbHeaderFlag = new System.Windows.Forms.Label();
             this.tbCacheFlags = new System.Windows.Forms.TextBox();
             this.cbFormat = new System.Windows.Forms.ComboBox();
-            this.pnflowcontainer = new pjse.BHAV.BhavInstFlowPresenter();
+            this.pnflowcontainer = new PJSEBhavPresenter();
             this.btnDel = new System.Windows.Forms.Button();
             this.gbMove = new System.Windows.Forms.GroupBox();
             this.btnUp = new System.Windows.Forms.Button();

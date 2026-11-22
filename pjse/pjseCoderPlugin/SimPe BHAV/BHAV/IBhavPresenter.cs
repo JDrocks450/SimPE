@@ -22,7 +22,7 @@ namespace pjse.BHAV
     /// </summary>
     internal interface IBhavPresenter
     {
-        int SelectedIndex { get; }
+        int SelectedIndex { get; set; }
         void UpdateGUI(Bhav Wrapper);
         void Sort();
         void MoveInst(int Index);
