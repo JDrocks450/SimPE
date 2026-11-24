@@ -132,11 +132,15 @@ namespace SimPe.PackedFiles.Wrapper
             set { gridalignguid = value; }
         }
 
+		public uint GroupIDGUID
+        {
+            get { return this.FileDescriptor.Group; }
+        }
 
-		/// <summary>
-		/// returns the dimension of an Object on the Shelve
-		/// </summary>
-		public ShelveDimension ShelveDimension
+        /// <summary>
+        /// returns the dimension of an Object on the Shelve
+        /// </summary>
+        public ShelveDimension ShelveDimension
 		{
 			get
 			{
