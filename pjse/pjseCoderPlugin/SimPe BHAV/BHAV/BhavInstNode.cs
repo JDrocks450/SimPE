@@ -23,6 +23,7 @@ namespace pjse.BHAV
         public string NodeTitle { get => TitleBox.Text; set => TitleBox.Text = value; }
         public Color AccentColor { get => TitleBox.BackColor; set => TitleBox.BackColor = value; }
         public Color TextColor { get => TitleBox.ForeColor; set => TitleBox.ForeColor = value; }
+        public string RightMarginText { get => CommentBox.Text; set => CommentBox.Text = value; }
 
         public BhavInstNode()
         {

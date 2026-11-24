@@ -456,6 +456,9 @@
       <DependentUpon>BhavOperandWiz0x0020.cs</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
+    <EmbeddedResource Include="BHAV\BhavInstFlowPresenter.resx">
+      <DependentUpon>BhavInstFlowPresenter.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="BHAV\BhavInstNode.resx">
       <DependentUpon>BhavInstNode.cs</DependentUpon>
     </EmbeddedResource>
@@ -464,6 +467,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="BHAV\ControlNode.resx">
       <DependentUpon>ControlNode.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BHAV\PJSEBhavPresenter.resx">
+      <DependentUpon>PJSEBhavPresenter.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="CompareButton.resx">
       <SubType>Designer</SubType>

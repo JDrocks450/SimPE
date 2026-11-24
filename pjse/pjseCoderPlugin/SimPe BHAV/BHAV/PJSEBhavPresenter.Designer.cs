@@ -28,10 +28,31 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            this.SwitchButton = new System.Windows.Forms.Button();
+            this.SuspendLayout();
+            // 
+            // SwitchButton
+            // 
+            this.SwitchButton.Location = new System.Drawing.Point(0, 0);
+            this.SwitchButton.Name = "SwitchButton";
+            this.SwitchButton.Size = new System.Drawing.Size(75, 23);
+            this.SwitchButton.TabIndex = 0;
+            this.SwitchButton.Text = "Switch View";
+            this.SwitchButton.UseVisualStyleBackColor = true;
+            this.SwitchButton.Click += new System.EventHandler(this.SwitchButton_Click);
+            // 
+            // PJSEBhavPresenter
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.SwitchButton);
+            this.Name = "PJSEBhavPresenter";
+            this.ResumeLayout(false);
+
         }
 
         #endregion
+
+        private System.Windows.Forms.Button SwitchButton;
     }
 }

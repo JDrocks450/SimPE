@@ -72,6 +72,7 @@
             // 
             this.CommentBox.BackColor = System.Drawing.Color.CornflowerBlue;
             this.CommentBox.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.CommentBox.ForeColor = System.Drawing.Color.White;
             this.CommentBox.Location = new System.Drawing.Point(185, 0);
             this.CommentBox.Name = "CommentBox";
             this.CommentBox.Size = new System.Drawing.Size(15, 53);

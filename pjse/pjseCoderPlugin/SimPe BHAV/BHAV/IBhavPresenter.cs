@@ -21,7 +21,7 @@ namespace pjse.BHAV
     /// for PJSE. This is to be implemented by controls using the interface controls in PJSE.
     /// </summary>
     internal interface IBhavPresenter
-    {
+    {        
         int SelectedIndex { get; set; }
         void UpdateGUI(Bhav Wrapper);
         void Sort();
@@ -31,6 +31,8 @@ namespace pjse.BHAV
         void Relink();
         void Append(pjse.FileTable.Entry item);
         void DeleteUnlinked();
+
+        void Invalidate();
 
         event EventHandler SelectedInstChanged;
     }

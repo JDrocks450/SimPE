@@ -133,17 +133,17 @@ namespace SimPe.PackedFiles.UserInterface
         private Button btnInsUnlinked;
         private Button btnImportBHAV;
         private IContainer components;
-        #endregion
-       
+        #endregion        
+
 		public BhavForm()
 		{            
 			//
 			// Required for Windows Form Designer support
 			//
 			InitializeComponent();
-            
-            pnflowcontainer.Setup(new BhavInstListControl());
-            
+
+            pnflowcontainer.SetupPresenter();
+
             hidesFmt = llHidesOP.Text;
 
             pjse.Updates.Checker.Daily();
@@ -953,7 +953,7 @@ namespace SimPe.PackedFiles.UserInterface
 			currentInst = null;
 			origInst = null;
 			UpdateInstPanel();
-            ((IBhavPresenter)this.pnflowcontainer).UpdateGUI(wrapper);
+            pnflowcontainer.UpdateGUI(wrapper);
 
 			// pnflowcontainer to install its handler before us.
 			if (!setHandler)
@@ -1102,10 +1102,8 @@ namespace SimPe.PackedFiles.UserInterface
             this.lbArgC = new System.Windows.Forms.Label();
             this.lbFormat = new System.Windows.Forms.Label();
             this.bhavPanel = new System.Windows.Forms.Panel();
-            this.pjse_banner1 = new pjse.pjse_banner();
             this.lbHidesOP = new System.Windows.Forms.Label();
             this.gbSpecial = new System.Windows.Forms.GroupBox();
-            this.cmpBHAV = new pjse.CompareButton();
             this.btnPasteListing = new System.Windows.Forms.Button();
             this.btnAppend = new System.Windows.Forms.Button();
             this.btnInsTrue = new System.Windows.Forms.Button();
@@ -1127,7 +1125,6 @@ namespace SimPe.PackedFiles.UserInterface
             this.lbHeaderFlag = new System.Windows.Forms.Label();
             this.tbCacheFlags = new System.Windows.Forms.TextBox();
             this.cbFormat = new System.Windows.Forms.ComboBox();
-            this.pnflowcontainer = new PJSEBhavPresenter();
             this.btnDel = new System.Windows.Forms.Button();
             this.gbMove = new System.Windows.Forms.GroupBox();
             this.btnUp = new System.Windows.Forms.Button();
@@ -1149,6 +1146,9 @@ namespace SimPe.PackedFiles.UserInterface
             this.defaultFileToolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.toFileToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.ttBhavForm = new System.Windows.Forms.ToolTip(this.components);
+            this.pjse_banner1 = new pjse.pjse_banner();
+            this.cmpBHAV = new pjse.CompareButton();
+            this.pnflowcontainer = new pjse.BHAV.PJSEBhavPresenter();
             this.gbInstruction.SuspendLayout();
             this.bhavPanel.SuspendLayout();
             this.gbSpecial.SuspendLayout();
@@ -1549,20 +1549,6 @@ namespace SimPe.PackedFiles.UserInterface
             this.bhavPanel.Controls.Add(this.lbCacheFlags);
             this.bhavPanel.Name = "bhavPanel";
             // 
-            // pjse_banner1
-            // 
-            resources.ApplyResources(this.pjse_banner1, "pjse_banner1");
-            this.pjse_banner1.BackColor = System.Drawing.SystemColors.AppWorkspace;
-            this.pjse_banner1.ExtractVisible = true;
-            this.pjse_banner1.FloatVisible = true;
-            this.pjse_banner1.Name = "pjse_banner1";
-            this.pjse_banner1.SiblingVisible = true;
-            this.pjse_banner1.ViewVisible = true;
-            this.pjse_banner1.SiblingClick += new System.EventHandler(this.pjse_banner1_SiblingClick);
-            this.pjse_banner1.ViewClick += new System.EventHandler(this.pjse_banner1_ViewClick);
-            this.pjse_banner1.FloatClick += new System.EventHandler(this.btnFloat_Click);
-            this.pjse_banner1.ExtractClick += new System.EventHandler(this.pjse_banner1_ExtractClick);
-            // 
             // lbHidesOP
             // 
             resources.ApplyResources(this.lbHidesOP, "lbHidesOP");
@@ -1585,15 +1571,6 @@ namespace SimPe.PackedFiles.UserInterface
             this.gbSpecial.Controls.Add(this.btnTPRPMaker);
             this.gbSpecial.Name = "gbSpecial";
             this.gbSpecial.TabStop = false;
-            // 
-            // cmpBHAV
-            // 
-            resources.ApplyResources(this.cmpBHAV, "cmpBHAV");
-            this.cmpBHAV.Name = "cmpBHAV";
-            this.cmpBHAV.UseVisualStyleBackColor = true;
-            this.cmpBHAV.Wrapper = null;
-            this.cmpBHAV.WrapperName = null;
-            this.cmpBHAV.CompareWith += new pjse.CompareButton.CompareWithEventHandler(this.cmpBHAV_CompareWith);
             // 
             // btnPasteListing
             // 
@@ -1744,13 +1721,6 @@ namespace SimPe.PackedFiles.UserInterface
             this.cbFormat.Validating += new System.ComponentModel.CancelEventHandler(this.cbHex16_Validating);
             this.cbFormat.Validated += new System.EventHandler(this.cbHex16_Validated);
             // 
-            // pnflowcontainer
-            // 
-            resources.ApplyResources(this.pnflowcontainer, "pnflowcontainer");
-            this.pnflowcontainer.Name = "pnflowcontainer";
-            this.pnflowcontainer.SelectedIndex = -1;
-            this.pnflowcontainer.SelectedInstChanged += new System.EventHandler(this.pnflowcontainer_SelectedInstChanged);
-            // 
             // btnDel
             // 
             resources.ApplyResources(this.btnDel, "btnDel");
@@ -1889,6 +1859,36 @@ namespace SimPe.PackedFiles.UserInterface
             // ttBhavForm
             // 
             this.ttBhavForm.ShowAlways = true;
+            // 
+            // pjse_banner1
+            // 
+            resources.ApplyResources(this.pjse_banner1, "pjse_banner1");
+            this.pjse_banner1.BackColor = System.Drawing.SystemColors.AppWorkspace;
+            this.pjse_banner1.ExtractVisible = true;
+            this.pjse_banner1.FloatVisible = true;
+            this.pjse_banner1.Name = "pjse_banner1";
+            this.pjse_banner1.SiblingVisible = true;
+            this.pjse_banner1.ViewVisible = true;
+            this.pjse_banner1.SiblingClick += new System.EventHandler(this.pjse_banner1_SiblingClick);
+            this.pjse_banner1.ViewClick += new System.EventHandler(this.pjse_banner1_ViewClick);
+            this.pjse_banner1.FloatClick += new System.EventHandler(this.btnFloat_Click);
+            this.pjse_banner1.ExtractClick += new System.EventHandler(this.pjse_banner1_ExtractClick);
+            // 
+            // cmpBHAV
+            // 
+            resources.ApplyResources(this.cmpBHAV, "cmpBHAV");
+            this.cmpBHAV.Name = "cmpBHAV";
+            this.cmpBHAV.UseVisualStyleBackColor = true;
+            this.cmpBHAV.Wrapper = null;
+            this.cmpBHAV.WrapperName = null;
+            this.cmpBHAV.CompareWith += new pjse.CompareButton.CompareWithEventHandler(this.cmpBHAV_CompareWith);
+            // 
+            // pnflowcontainer
+            // 
+            resources.ApplyResources(this.pnflowcontainer, "pnflowcontainer");
+            this.pnflowcontainer.Name = "pnflowcontainer";
+            this.pnflowcontainer.SelectedIndex = -1;
+            this.pnflowcontainer.SelectedInstChanged += new System.EventHandler(this.pnflowcontainer_SelectedInstChanged);
             // 
             // BhavForm
             // 

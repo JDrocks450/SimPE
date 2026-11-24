@@ -267,6 +267,7 @@ namespace pjse.BHAV
                 if (!CurrentTree.ContainsKey(ID))
                     CurrentTree.Add(ID, new TREE.TREEDataItem(ID));
                 CurrentTree[ID].Position = Position;
+                CurrentTree[ID].HasUserPosition = true;
             }
             /// <summary>
             /// Sets the position of the <paramref name="MovedNode"/> in the <see cref="CurrentTree"/>
@@ -367,13 +368,25 @@ namespace pjse.BHAV
                 {
                     this.ID = ID;
                     this.Position = Position;
+                    HasUserPosition = true;
                 }
 
                 public uint ID { get; set; }
+                public bool HasUserPosition { get; set; } = false;
                 public PointF Position { get; set; }
                 public string UserComment { get; set; }
             }
             public bool IsBlank => Count == 0;
+
+            internal void ClearAllNodePositions()
+            {
+                uint[] indices = Keys.ToArray();
+                foreach(uint key in indices)
+                {
+                    var info = this[key];
+                    info.HasUserPosition = false;
+                }
+            }
         }
 
         private class VisualTreeRuntimeContext
@@ -792,11 +805,16 @@ namespace pjse.BHAV
                     // attempt to get serialized visual state info (e.g. position on the node map, etc.) from the TREE instance
                     if (_visualStateManager.CurrentTree.TryGetValue(instInfo.ScriptInstructionIndex, out TREE.TREEDataItem serializedVisualStateInfo))
                     {
-                        x = (int)serializedVisualStateInfo.Position.X;
-                        y = (int)serializedVisualStateInfo.Position.Y;
-                    }
+                        if (serializedVisualStateInfo.HasUserPosition)
+                        {
+                            x = (int)serializedVisualStateInfo.Position.X;
+                            y = (int)serializedVisualStateInfo.Position.Y;
+                        }
+                    }                    
 
-                    TreeNode newNode = AddNode(x, y, instInfo, nodeIndexInLayer, layer);                    
+                    TreeNode newNode = AddNode(x, y, instInfo, nodeIndexInLayer, layer);
+
+                    _visualStateManager.SetTREEDetail(instInfo.ScriptInstructionIndex, new PointF(x, y));
                 }
             }
             //**
@@ -983,10 +1001,11 @@ namespace pjse.BHAV
                 if (linked)
                 { // instruction node here -- NON-VIRTUAL
                     BhavInstNode visualComponent = null;
-                    if (VisualMap.ContainsKey(nodeInfo.Key)) // TreeNode.IsVirtual!
+                    if (VisualMap.ContainsKey(nodeInfo.Key)) // TreeNode.IsVirtual
                     {
                         visualComponent = VisualMap[nodeInfo.Key];
                         visualComponent.NodeTitle = node.Captions[0];
+                        visualComponent.RightMarginText = node.InstructionIndex.ToString();
                         visualComponent.AccentColor = node.BackColor;
                         visualComponent.TextColor = node.ForeColor;
                     }
@@ -1081,7 +1100,17 @@ namespace pjse.BHAV
 
         public void Sort()
         {
-            return; // no need.
+            int index = SelectedIndex;
+            SelectedIndex = -1;
+
+            this.Parent.Cursor = Cursors.WaitCursor;
+            CurrentBehavior.Sort();
+            this.Parent.Cursor = Cursors.Default;
+
+            _visualStateManager.CurrentTree.ClearAllNodePositions();
+
+            SelectedIndex = index;
+            UpdateGUI(CurrentBehavior);
         }
 
         public void MoveInst(int Index)
@@ -1156,8 +1185,9 @@ namespace pjse.BHAV
 
         public void Relink()
         {
-            throw new NotImplementedException();
+            ;
         }
+
         /// <summary>
         /// Adds a <see cref="FileTable.Entry"/> <paramref name="item"/> as long as it is a wrapper for a <see cref="Bhav"/> script, otherwise <see cref="NullReferenceException"/>
         /// </summary>
@@ -1199,7 +1229,7 @@ namespace pjse.BHAV
 
         public void DeleteUnlinked()
         {
-            throw new NotImplementedException();
+            ;
         }
     }
 }

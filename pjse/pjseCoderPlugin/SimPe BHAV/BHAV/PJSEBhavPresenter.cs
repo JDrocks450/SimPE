@@ -1,4 +1,5 @@
-﻿using SimPe.PackedFiles.UserInterface;
+﻿using SimPe.Interfaces.Plugin;
+using SimPe.PackedFiles.UserInterface;
 using SimPe.PackedFiles.Wrapper;
 using System;
 using System.Collections.Generic;
@@ -17,6 +18,31 @@ namespace pjse.BHAV
     /// </summary>
     internal partial class PJSEBhavPresenter : UserControl, IBhavPresenter
     {
+        /// <summary>
+        /// Stores the current user selection for the <see cref="IBhavPresenter"/> type
+        /// </summary>
+        static Type _bhavPresenterType = typeof(BhavInstFlowPresenter);        
+
+        public void SetupPresenter()
+        {
+            IBhavPresenter presenterInstance = Activator.CreateInstance(_bhavPresenterType) as IBhavPresenter;
+            if (presenterInstance == null)
+                presenterInstance = new BhavInstFlowPresenter();
+            Setup(presenterInstance, OnChildSelectedIndexChanged);
+        }
+        void SwitchPresentationMode()
+        {
+            int fooSelectedIndex = SelectedIndex;
+            _bhavPresenterType = (_bhavPresenterType == typeof(BhavInstFlowPresenter)) ? typeof(BhavInstListControl) : typeof(BhavInstFlowPresenter);
+            SetupPresenter();
+            RefreshGUI();
+            ((Control)Child).Focus();
+            SelectedIndex = fooSelectedIndex;
+            ((Control)Child).Invalidate();
+        }
+
+        private Bhav _currentWrapper;
+
         public IBhavPresenter Child { get; private set; }
 
         public int SelectedIndex
@@ -28,38 +54,38 @@ namespace pjse.BHAV
                     Child.SelectedIndex = value;
             }
         }
+        
+        public event EventHandler SelectedInstChanged;
+
+        void OnChildSelectedIndexChanged(object sender, EventArgs e) => SelectedInstChanged?.Invoke(sender, e);
 
         public PJSEBhavPresenter()
         {
             InitializeComponent();
-        }
+        }        
 
-        public event EventHandler SelectedInstChanged
+        private IBhavPresenter Setup(IBhavPresenter Presenter, EventHandler OnSelectedIndexChanged)
         {
-            add
-            {
-                Child.SelectedInstChanged += value;
-            }
-
-            remove
-            {
-                Child.SelectedInstChanged -= value;
-            }
-        }
-
-        public T Setup<T>(T Presenter) where T : Control,IBhavPresenter
-        {
+            if (!(Presenter is Control))
+                throw new ArgumentException(nameof(IBhavPresenter) + " is only valid on Forms Control types.");
+            Controls.Clear();
             Child = Presenter;
-            this.Controls.Add(Presenter);
-            Presenter.Dock = DockStyle.Fill;
+            Control presenterControl = (Control)Presenter;
+            this.Controls.Add(presenterControl);            
+            this.Controls.Add(SwitchButton);
+            SwitchButton.BringToFront();
+            presenterControl.Dock = DockStyle.Fill;
             Presenter.SelectedIndex = -1;
-            return (T)Child;
+            Presenter.SelectedInstChanged += OnSelectedIndexChanged;            
+            return Child;
         }
 
         public void UpdateGUI(Bhav Wrapper)
         {
+            _currentWrapper = Wrapper;
             Child.UpdateGUI(Wrapper);
         }
+        public void RefreshGUI() => UpdateGUI(_currentWrapper);
 
         public void Sort()
         {
@@ -95,5 +121,12 @@ namespace pjse.BHAV
         {
             Child.DeleteUnlinked();
         }
+        protected override void OnInvalidated(InvalidateEventArgs e)
+        {
+            base.OnInvalidated(e);
+            Child.Invalidate();
+        }
+
+        private void SwitchButton_Click(object sender, EventArgs e) => SwitchPresentationMode();
     }
 }
