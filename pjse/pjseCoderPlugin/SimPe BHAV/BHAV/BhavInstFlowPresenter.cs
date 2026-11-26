@@ -1016,19 +1016,20 @@ namespace pjse.BHAV
             using (Matrix world = _visualStateManager.GetMatrix())
                 e.Graphics.Transform = world;
 
-            //draw each node using a custom usercontrol
-            foreach (var nodeInfo in NodeMap)
+            //draw each node in the TREE
+            foreach (KeyValuePair<uint, TREE.TREEDataItem> nodeInfo in _visualStateManager.CurrentTree)
             {
-                TreeNode node = nodeInfo.Value;
-                _ = nodeInfo.Key.TryGetInstruction(CurrentBehavior, out Instruction thisInstruction);
-                bool linked = thisInstruction != null; // an unlinked node in this case just means cant be dereferenced back into an instruction.. happens with control nodes
+                BhavInstructionInfo bhavInstruction = new BhavInstructionInfo((ushort)nodeInfo.Key);
+                NodeMap.TryGetValue(bhavInstruction, out TreeNode node);
+                _ = bhavInstruction.TryGetInstruction(CurrentBehavior, out Instruction thisInstruction);
+                bool linked = thisInstruction != null && node != null; // an unlinked node in this case means cant be dereferenced back into an instruction.. happens with control nodes or comments and such
 
                 if (linked)
                 { // instruction node here -- NON-VIRTUAL
                     BhavInstNode visualComponent = null;
-                    if (VisualMap.ContainsKey(nodeInfo.Key)) // TreeNode.IsVirtual
+                    if (VisualMap.ContainsKey(bhavInstruction)) // TreeNode.IsVirtual
                     {
-                        visualComponent = VisualMap[nodeInfo.Key];
+                        visualComponent = VisualMap[bhavInstruction];
                         visualComponent.NodeTitle = node.Captions[0];
                         visualComponent.RightMarginText = node.InstructionIndex.ToString("X");
                         visualComponent.AccentColor = node.BackColor;
@@ -1060,10 +1061,10 @@ namespace pjse.BHAV
                 }
                 else
                 { // VIRTUAL NODES
-                    if (nodeInfo.Key.ScriptInstructionIndex >= (ushort)BHAVTerminators.Exception)
+                    if (bhavInstruction.ScriptInstructionIndex >= (ushort)BHAVTerminators.Exception)
                     {
-                        RectangleF area = nodeInfo.Value.Area;
-                        ControlNode.DrawRaw(e.Graphics, ref area, (BHAVTerminators)nodeInfo.Key.ScriptInstructionIndex);
+                        RectangleF area = node.Area;
+                        ControlNode.DrawRaw(e.Graphics, ref area, (BHAVTerminators)bhavInstruction.ScriptInstructionIndex);
                         continue;
                     }
                     else
