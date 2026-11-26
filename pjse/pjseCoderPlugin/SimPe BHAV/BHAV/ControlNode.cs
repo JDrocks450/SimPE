@@ -120,9 +120,9 @@ namespace pjse.BHAV
             g.TextRenderingHint = oldTextMode;
         }
 
-        public static void DrawRaw(Graphics g, ref RectangleF Area, BHAVTerminators ControlType)
+        public static void DrawRaw(Graphics g, ref RectangleF Area, Color OutlineColor, BHAVTerminators ControlType, int OutlineThickness = 1)
         {
-            ControlNodeOptions options = new ControlNodeOptions(Color.Green, ControlType.ToString().ToUpper(), Color.White, 1, Color.White);
+            ControlNodeOptions options = new ControlNodeOptions(Color.Green, ControlType.ToString().ToUpper(), OutlineColor, OutlineThickness, Color.White);
             bool autosize = Area.Width == 0;
             if (autosize)
                 Area.Width = 100;
@@ -134,6 +134,11 @@ namespace pjse.BHAV
                     Area.Width = 150;
                 options.BackgroundColor = Color.DarkRed;
             }
+            DrawShape(g, Area, options);
+        }
+        public static void DrawRaw(Graphics g, ref RectangleF Area, Color BackColor, Color ForeColor, string Text, Color OutlineColor, int OutlineThickness = 1)
+        {
+            ControlNodeOptions options = new ControlNodeOptions(BackColor, Text,  OutlineColor, OutlineThickness, ForeColor);
             DrawShape(g, Area, options);
         }
     }

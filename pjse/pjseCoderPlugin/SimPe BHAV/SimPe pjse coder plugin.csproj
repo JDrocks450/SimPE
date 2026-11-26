@@ -282,6 +282,7 @@
     <Compile Include="BHAV\PJSEBhavPresenter.Designer.cs">
       <DependentUpon>PJSEBhavPresenter.cs</DependentUpon>
     </Compile>
+    <Compile Include="BHAV\TREE.cs" />
     <Compile Include="CompareButton.cs">
       <SubType>Component</SubType>
     </Compile>
