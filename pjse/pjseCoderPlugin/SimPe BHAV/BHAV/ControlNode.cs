@@ -120,12 +120,20 @@ namespace pjse.BHAV
             g.TextRenderingHint = oldTextMode;
         }
 
-        public static void DrawRaw(Graphics g, RectangleF Area, BHAVTerminators ControlType)
+        public static void DrawRaw(Graphics g, ref RectangleF Area, BHAVTerminators ControlType)
         {
             ControlNodeOptions options = new ControlNodeOptions(Color.Green, ControlType.ToString().ToUpper(), Color.White, 1, Color.White);
+            bool autosize = Area.Width == 0;
+            if (autosize)
+                Area.Width = 100;
             if (ControlType == BHAVTerminators.False)
                 options.BackgroundColor = Color.Red;
-            else if (ControlType == BHAVTerminators.Exception) options.BackgroundColor = Color.DarkRed;
+            else if (ControlType == BHAVTerminators.Exception)
+            {
+                if (autosize)
+                    Area.Width = 150;
+                options.BackgroundColor = Color.DarkRed;
+            }
             DrawShape(g, Area, options);
         }
     }

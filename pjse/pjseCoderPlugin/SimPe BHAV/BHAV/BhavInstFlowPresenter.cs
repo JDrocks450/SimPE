@@ -163,6 +163,8 @@ namespace pjse.BHAV
             internal PointF CalculatedDraggingNewPosition { get; set; }
             internal float ScreenPanX { get; private set; } = 0;
             internal float ScreenPanY { get; private set; } = 0;
+            internal int DocumentYMargin = 100;
+            internal int DocumentXMargin = 100;
 
             internal TREE CurrentTree { get; private set; } = new TREE();
 
@@ -697,8 +699,11 @@ namespace pjse.BHAV
         private static Dictionary<int, TreeNodeLayerInfo> AssembleNodeLayers(Bhav Script)
         {
             //Key is BhavIndex, Value is DrawIndex
-            Dictionary<int, TreeNodeLayerInfo> instructionLayers = new Dictionary<int, TreeNodeLayerInfo>();
-            HashSet<ushort> reservedScriptInstances = new HashSet<ushort>();
+            Dictionary<int, TreeNodeLayerInfo> instructionLayers = new Dictionary<int, TreeNodeLayerInfo>()
+            {
+                { 0, new TreeNodeLayerInfo(0)}
+            };
+            HashSet<ushort> reservedScriptInstances = new HashSet<ushort>(); 
 
             void AddNode(int Layer, ushort Index, BhavInstructionInfo Referencer)
             {
@@ -741,6 +746,14 @@ namespace pjse.BHAV
 
             AddNode(0,0,null);
 
+            //BHAV TERMINATORS CHECKLIST ALL MUST BE IN THE DOCUMENT
+            if (!reservedScriptInstances.Contains((ushort)BHAVTerminators.True))
+                instructionLayers[instructionLayers.Keys.Last()].Instructions.Add(new BhavInstructionInfo((ushort)BHAVTerminators.True));
+            if (!reservedScriptInstances.Contains((ushort)BHAVTerminators.False))
+                instructionLayers[instructionLayers.Keys.Last()].Instructions.Add(new BhavInstructionInfo((ushort)BHAVTerminators.False));
+            if (!reservedScriptInstances.Contains((ushort)BHAVTerminators.Exception))
+                instructionLayers[instructionLayers.Keys.Last()].Instructions.Add(new BhavInstructionInfo((ushort)BHAVTerminators.Exception));
+
             return instructionLayers;
         }
 
@@ -770,8 +783,8 @@ namespace pjse.BHAV
                 return newNode;
             }
 
-            int yMargin = 50;
-            int xMargin = 50;
+            int yMargin = _visualStateManager.DocumentXMargin;
+            int xMargin = _visualStateManager.DocumentYMargin;
 
             if (!CurrentBehavior.Any()) return;
 
@@ -906,67 +919,79 @@ namespace pjse.BHAV
                     e.Graphics.DrawLine(connector, OriginPoint, _visualStateManager.CalculatedDraggingNewPosition);
                 }
             }
-            bool DrawConnector(BhavInstructionInfo link, PointF OriginPoint, Color LineColor, int Thickness = 3, int ArrowSize = 3)
+            bool IntDrawConnector(RectangleF SourceArea, RectangleF TargetArea, PointF OriginPoint, Color LineColor, int Thickness = 3, int ArrowSize = 3)
             {
-                if (NodeMap.TryGetValue(link, out TreeNode currentTarget)) // try to find the target
-                { // found target line logic
-                    PointF DestinationPoint = new PointF(currentTarget.Position.X + currentTarget.Width / 2, currentTarget.Position.Y);
+                PointF DestinationPoint = new PointF(TargetArea.Location.X + TargetArea.Width / 2, TargetArea.Location.Y);
 
-                    bool linearStyle = true;
-                    PointF p1 = OriginPoint;
-                    PointF p2, p3; p2 = p3 = new PointF();                                        
+                bool linearStyle = true;
+                PointF p1 = OriginPoint;
+                PointF p2, p3; p2 = p3 = new PointF();
 
-                    if (OriginPoint.Y > DestinationPoint.Y) // we're looping backward or the line will clip thru other nodes, swing it around the side of the canvas
+                if (OriginPoint.Y > DestinationPoint.Y) // we're looping backward or the line will clip thru other nodes, swing it around the side of the canvas
+                {
+                    DestinationPoint.Y = TargetArea.Location.Y + TargetArea.Height;
+                    //DRAW ARC
+                    linearStyle = false;
+                    int startLayer = FindLayerByY((int)OriginPoint.Y, LayerMap);
+                    int endLayer = FindLayerByY((int)DestinationPoint.Y, LayerMap);
+                    if (startLayer < 0 || endLayer < 0)
+                        linearStyle = true;
+                    else
                     {
-                        DestinationPoint.Y = currentTarget.Position.Y + currentTarget.Height;
-                        //DRAW ARC
-                        linearStyle = false;
-                        int startLayer = FindLayerByY((int)OriginPoint.Y, LayerMap);
-                        int endLayer = FindLayerByY((int)DestinationPoint.Y, LayerMap);
-                        if (startLayer < 0 || endLayer < 0)
+                        if (startLayer == endLayer)
+                        {// break out, just make a little bend
+                            p2 = p3 = new PointF((OriginPoint.X + DestinationPoint.X) / 2f, OriginPoint.Y + 25);
+                            goto done;
+                        }
+                        PointF widest = FindWidestLayerBetweenLayers(startLayer, endLayer, LayerMap);
+                        if (widest.X == 0 || widest.Y == 0)
                             linearStyle = true;
                         else
                         {
-                            if (startLayer == endLayer)
-                            {// break out, just make a little bend
-                                p2 = p3 = new PointF((OriginPoint.X + DestinationPoint.X) / 2f, OriginPoint.Y + 25);
-                                goto done;
-                            }
-                            PointF widest = FindWidestLayerBetweenLayers(startLayer, endLayer, LayerMap);
-                            if (widest.X == 0 || widest.Y == 0)
-                                linearStyle = true;
+                            bool isRightSided = (TargetArea.X + (TargetArea.Width / 2)) < (SourceArea.X + (SourceArea.Width / 2));
+                            DestinationPoint = new PointF(!isRightSided ? TargetArea.Location.X : TargetArea.Location.X + TargetArea.Width, TargetArea.Location.Y + (TargetArea.Height / 2));
+
+                            float deltaY = Math.Max(DestinationPoint.Y, OriginPoint.Y) - Math.Min(OriginPoint.Y, DestinationPoint.Y);
+
+                            float y1 = Math.Min(OriginPoint.Y, DestinationPoint.Y) + (deltaY / 3f) + (SourceArea.Height / 2f);
+                            float y2 = Math.Min(OriginPoint.Y, DestinationPoint.Y) + ((deltaY / 3f) * 2f) + (SourceArea.Height / 2f);
+
+                            if (isRightSided) // right side
+                                p2 = p3 = new PointF((SourceArea.X + (widest.X / 2)) + 25, 0);
                             else
-                            {
-                                bool isRightSided = OriginPoint.X > 250;
-                                DestinationPoint = new PointF(!isRightSided ? currentTarget.Position.X : currentTarget.Position.X + currentTarget.Width, currentTarget.Position.Y + (currentTarget.Height / 2));
-
-                                float deltaY = Math.Max(DestinationPoint.Y, OriginPoint.Y) - Math.Min(OriginPoint.Y, DestinationPoint.Y);
-
-                                float y1 = Math.Min(OriginPoint.Y,DestinationPoint.Y) + (deltaY / 3f) + (TreeNode.DefaultNodeHeight / 2f);
-                                float y2 = Math.Min(OriginPoint.Y, DestinationPoint.Y) + ((deltaY / 3f) * 2f) + (TreeNode.DefaultNodeHeight / 2f);
-
-                                if (isRightSided) // right side
-                                    p2 = p3 = new PointF(OriginPoint.X + (TreeNode.DefaultNodeWidth) + (widest.X / 2), 0);
-                                else
-                                    p2 = p3 = new PointF(OriginPoint.X - (TreeNode.DefaultNodeWidth) - (widest.X / 2), 0);
-                                p2.Y = y2;
-                                p3.Y = y1;
-                            }
+                                p2 = p3 = new PointF(SourceArea.X - (25) - (widest.X / 2), 0);
+                            p2.Y = y2;
+                            p3.Y = y1;
                         }
                     }
-                    done:
-                    PointF p4 = DestinationPoint;
+                }
+            done:
+                PointF p4 = DestinationPoint;
 
-                    using (Pen connector = new Pen(LineColor, Thickness))
-                    {
-                        connector.CustomEndCap = new AdjustableArrowCap(ArrowSize, ArrowSize, true);
-                        if (linearStyle)
-                            e.Graphics.DrawLine(connector, p1, p4);
-                        else
-                            e.Graphics.DrawBezier(connector, p1, p2, p3, p4);
-                    }
+                using (Pen connector = new Pen(LineColor, Thickness))
+                {
+                    connector.CustomEndCap = new AdjustableArrowCap(ArrowSize, ArrowSize, true);
+                    if (linearStyle)
+                        e.Graphics.DrawLine(connector, p1, p4);
+                    else
+                        e.Graphics.DrawBezier(connector, p1, p2, p3, p4);
+                }
 
-                    return true;
+                return true;
+            }
+            bool DrawConnector(RectangleF SourceArea, BhavInstructionInfo link, bool IsLeftSided, PointF OriginPoint, Color LineColor, int Thickness = 3, int ArrowSize = 3)
+            {
+                if (link.ScriptInstructionIndex >= (ushort)BHAVTerminators.Exception) // terminator routine
+                {
+                    BHAVTerminators type = (BHAVTerminators)link.ScriptInstructionIndex;
+                    RectangleF area = new RectangleF(IsLeftSided ? SourceArea.X - 75 : (SourceArea.X + (75)), 
+                        OriginPoint.Y + (_visualStateManager.DocumentYMargin / 2) - (25/2), 0, 25);
+                    ControlNode.DrawRaw(e.Graphics, ref area, type);
+                    return IntDrawConnector(SourceArea, area, OriginPoint, LineColor, Thickness, ArrowSize); ;
+                }
+                if (NodeMap.TryGetValue(link, out TreeNode currentTarget)) // try to find the target
+                { // found target line logic
+                    return IntDrawConnector(SourceArea, currentTarget.Area, OriginPoint, LineColor, Thickness, ArrowSize);
                 }
                 return false;
             }
@@ -1005,7 +1030,7 @@ namespace pjse.BHAV
                     {
                         visualComponent = VisualMap[nodeInfo.Key];
                         visualComponent.NodeTitle = node.Captions[0];
-                        visualComponent.RightMarginText = node.InstructionIndex.ToString();
+                        visualComponent.RightMarginText = node.InstructionIndex.ToString("X");
                         visualComponent.AccentColor = node.BackColor;
                         visualComponent.TextColor = node.ForeColor;
                     }
@@ -1037,7 +1062,8 @@ namespace pjse.BHAV
                 { // VIRTUAL NODES
                     if (nodeInfo.Key.ScriptInstructionIndex >= (ushort)BHAVTerminators.Exception)
                     {
-                        ControlNode.DrawRaw(e.Graphics, nodeInfo.Value.Area, (BHAVTerminators)nodeInfo.Key.ScriptInstructionIndex);
+                        RectangleF area = nodeInfo.Value.Area;
+                        ControlNode.DrawRaw(e.Graphics, ref area, (BHAVTerminators)nodeInfo.Key.ScriptInstructionIndex);
                         continue;
                     }
                     else
@@ -1082,7 +1108,7 @@ namespace pjse.BHAV
                     else
                     { // Normal Draw Routine
                         BhavInstructionInfo link = new BhavInstructionInfo(thisInstruction.Target1);
-                        DrawConnector(link, BotDock, Color.Green, Thickness, arrowSize);
+                        DrawConnector(node.Area, link, true, BotDock, Color.Green, Thickness, arrowSize);
                     }
 
                     //FALSE
@@ -1092,7 +1118,7 @@ namespace pjse.BHAV
                     else
                     { // Normal draw routine
                         BhavInstructionInfo link = new BhavInstructionInfo(thisInstruction.Target2);
-                        DrawConnector(link, BotDock, Color.Red, Thickness, arrowSize);
+                        DrawConnector(node.Area, link, false, BotDock, Color.Red, Thickness, arrowSize);
                     }
                 }
             }
