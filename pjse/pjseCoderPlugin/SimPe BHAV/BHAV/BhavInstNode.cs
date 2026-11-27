@@ -30,6 +30,13 @@ namespace pjse.BHAV
             InitializeComponent();
         }
 
+        protected override void OnSizeChanged(EventArgs e)
+        {
+            base.OnSizeChanged(e);
+            TrueButton.Width = FalseButton.Width = Width / 2;
+            FalseButton.Location = new Point(Width/2,FalseButton.Location.Y);
+        }
+
         internal Bitmap Render()
         {
             var bmp = new Bitmap(this.Width, this.Height);
@@ -49,9 +56,8 @@ namespace pjse.BHAV
 
         public static NodeAreas GetNodeClickRegion(RectangleF SelectedNodeArea, PointF NodeLocalPosition)
         {
-            if (NodeLocalPosition.Y > ((SelectedNodeArea.Height / 4) * 3))
-            {
-                // bottom 4th
+            if (NodeLocalPosition.Y > ((SelectedNodeArea.Height - 25))) // bottom section
+            { // bottom 1/4                
                 if (NodeLocalPosition.X > (SelectedNodeArea.Width / 2))
                 {// right side  (false)
                     return NodeAreas.False;
@@ -59,7 +65,8 @@ namespace pjse.BHAV
                 else
                     return NodeAreas.True;
             }
-            if (NodeLocalPosition.X > (SelectedNodeArea.Width - 15))
+            //top section
+            if (NodeLocalPosition.X > (SelectedNodeArea.Width - 15)) // right section
                 return NodeAreas.Comment;
             return NodeAreas.Body;
         }
