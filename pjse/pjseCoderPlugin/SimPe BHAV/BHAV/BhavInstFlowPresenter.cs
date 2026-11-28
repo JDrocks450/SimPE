@@ -222,7 +222,8 @@ namespace pjse.BHAV
                     if (s.CanSeek)
                         s.Seek(0, SeekOrigin.Begin);
 
-                    SetTREE(tree);                    
+                    tree.SetAllNodePositions(true);
+                    SetTREE(tree);                     
                     return true;
                 }
             onFailure:
