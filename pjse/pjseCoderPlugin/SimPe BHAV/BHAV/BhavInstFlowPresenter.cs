@@ -6,6 +6,7 @@
 // * Nov. 20th, 2026                    *
 // **************************************
 
+using SimPe.Interfaces.Files;
 using SimPe.PackedFiles.UserInterface;
 using SimPe.PackedFiles.Wrapper;
 using System;
@@ -23,6 +24,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.VisualStyles;
 using static System.Windows.Forms.LinkLabel;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
 
 namespace pjse.BHAV
 {
@@ -165,16 +167,23 @@ namespace pjse.BHAV
             internal PointF CalculatedDraggingNewPosition { get; set; }
             internal float ScreenPanX { get; private set; } = 0;
             internal float ScreenPanY { get; private set; } = 0;
-            internal int DocumentYMargin = 100;
-            internal int DocumentXMargin = 100;
 
-            internal TREE<BhavFlowTreeNode> CurrentTree { get; private set; } = new TREE<BhavFlowTreeNode>();
+            internal int DocumentTreeFlowItemYPadding = 100;
+            internal int DocumentTreeFlowItemXPadding = 100;
+            internal Rectangle DocumentBoundaries { get; private set; } = new Rectangle(0,0,ushort.MaxValue - 0, ushort.MaxValue - 0); // coordinates cant spill over ushort.maxvalue adjust 0 param for X or Y
+            public int DocumentXCenter => DocumentBoundaries.X + (DocumentBoundaries.Width / 2);
+
+            internal TREE<BhavFlowTreeNode> CurrentTree { get; private set; } = null;
+            internal bool UserTreeSet => CurrentTree != null;
 
             // ** CAMERA PAN ANIMATION CODE
 
             System.Threading.Timer _transTimer = null;
             Stopwatch _transMeasure = null;
             bool isTransitioning => _transTimer != null;
+
+            
+
             PointF FromPoint;
             PointF ToPoint;
             TimeSpan TotalTime;
@@ -186,7 +195,41 @@ namespace pjse.BHAV
 
             public event EventHandler OnCameraMoved;
 
-            internal void SetTREE(TREE<BhavFlowTreeNode> NodePositionMap) => CurrentTree = NodePositionMap;
+            /// <summary>
+            /// Attempts to load the TREE information stored in the package file for this <see cref="TREE{T}"/>
+            /// </summary>
+            /// <param name="package">The package file to search</param>
+            /// <param name="instance">The INSTANCE number for the <see cref="Bhav"/> this corresponds with</param>
+            /// <param name="createIfNotPresent">If not found in the package, creates one for you</param>
+            /// <returns></returns>
+            internal bool LoadTREE(IPackageFile package, uint instance, bool createIfNotPresent = true)
+            {
+                IPackedFileDescriptor[] hits = package.FindFile(0x54524545, instance);
+                if (!hits.Any())
+                    goto onFailure;
+
+                //**load from *.package
+                IPackedFile fileInfo = package.GetStream(hits[0]);
+                if (fileInfo == null)
+                    goto onFailure;
+                using (Stream s = new MemoryStream(fileInfo.GetUncompressedData((int)fileInfo.UncompressedSize)))
+                {
+                    s.Seek(0, SeekOrigin.Begin);
+
+                    TREE<BhavFlowTreeNode> tree = new TREE<BhavFlowTreeNode>();
+                    tree.Read(s);
+                    SetTREE(tree);                    
+                    return true;
+                }
+            onFailure:
+                if (!createIfNotPresent)
+                    return false;
+                SetDefaultTREE();
+                return true;
+
+            }
+            internal void SetDefaultTREE() => SetTREE(new TREE<BhavFlowTreeNode>());
+            private void SetTREE(TREE<BhavFlowTreeNode> NodePositionMap) => CurrentTree = NodePositionMap;
 
             internal void OnReload()
             {
@@ -363,7 +406,7 @@ namespace pjse.BHAV
                         _transMeasure = null;
                     }
                 }
-            }
+            }            
         }        
 
         private class VisualTreeRuntimeContext
@@ -404,29 +447,48 @@ namespace pjse.BHAV
 
         public void UpdateGUI(Bhav BehaviorScript)
         {
-            //load tree if available
-            var hits = BehaviorScript.Package.FindFile(0x54524545, BehaviorScript.FileDescriptor.Instance);
-            if (hits.Any())
+            // is there a TREE set? This provides layout info. If it's null, we must ensure its created before any thing else.
+            if (!_visualStateManager.UserTreeSet)
             {
-                _ = hits[0];
-#if false
-                TREE<BhavFlowTreeNode> tree = new TREE<BhavFlowTreeNode>();
-                using (FileStream fs = File.OpenRead(@"C:\Users\xXJDr\OneDrive\Desktop\54524545 - Edith Flowchart Trees\54524545-00000000-FFFFFFFF-00001003.simpe"))
-                    tree.Read(fs);
+                //load tree if available
+                try
+                {
+                    _visualStateManager.LoadTREE(BehaviorScript.Package, BehaviorScript.FileDescriptor.Instance);
+                }
+                catch (Exception ex)
+                { // In case loading the file goes wrong, e.g. wrong version, corrupt data, unreadable, etc.
+                    MessageBox.Show($"The TREE for this document was located, but couldn't be loaded because:\n\n{ex}\n\n" +
+                        $"A default tree layout will be created for you now.", ex.Message);
+                }
+                finally
+                {
+                    //check to ensure tree is loaded, if not, provide a default one
+                    if (!_visualStateManager.UserTreeSet)
+                        _visualStateManager.SetDefaultTREE();
+                }
+            }         
+            //**current tree is not null
 
-                _visualStateManager.SetTREE(tree);
-                _visualStateManager.CurrentTree.SetAllNodePositions(true);
-#endif 
-            }
+            //reset the context info, this provides maps of the layout
             _context = new VisualTreeRuntimeContext();
 
+            //set the bhav and create the layout, using the TREE if it has data and creating data where there isn't any
             CurrentBehavior = BehaviorScript;
             BuildNodeMap();
-
+            
+            // set the camera params
             _visualStateManager.OnReload();
+
+            //select the first node in the document if none is selected
             if (BehaviorScript.Count > 0)
-                SelectViaInstructionScriptIndex(0);
-            else CreateCameraTransition(new PointF(0, 0));
+            {
+                if (_selectedIndex == -1)
+                    SelectViaInstructionScriptIndex(0);
+            }
+            else 
+                PanToPosition(new PointF(_visualStateManager.DocumentXCenter, _visualStateManager.DocumentBoundaries.Y));
+
+            //ensure redrawn just in case something goes wrong with the above functions (node is null, selected index isn't -1, etc.
             Invalidate();              
         }
 
@@ -453,7 +515,7 @@ namespace pjse.BHAV
         private void PanToPosition(PointF Position)
         {
             PointF focusPos = new PointF(-Position.X + (this.Width / 2), -Position.Y + (this.Height / 2));
-            CreateCameraTransition(focusPos);
+            _visualStateManager.CreateCameraTransition(focusPos, default);
 
             //Invalidate(); is from here called by OnCameraMoved event
         }
@@ -767,11 +829,14 @@ namespace pjse.BHAV
         /// </summary>
         /// <exception cref="IndexOutOfRangeException"></exception>
         private void BuildNodeMap()
-        {            
-            int yMargin = _visualStateManager.DocumentXMargin;
-            int xMargin = _visualStateManager.DocumentYMargin;
+        {
+            if (!_visualStateManager.UserTreeSet)
+                throw new InvalidOperationException("There is no TREE created for this document. This should have been caught much earlier than BuildNodeMap()!");
 
-            int DocumentXMiddle = (int)((ushort.MaxValue / 2f) - (BhavFlowTreeNode.DefaultNodeWidth / 2f));
+            int yMargin = _visualStateManager.DocumentTreeFlowItemYPadding;
+            int xMargin = _visualStateManager.DocumentTreeFlowItemXPadding;
+
+            int DocumentXMiddle = _visualStateManager.DocumentXCenter;
 
             if (!CurrentBehavior.Any()) return;
 
@@ -894,8 +959,6 @@ namespace pjse.BHAV
             }
         }        
 
-        private void CreateCameraTransition(PointF To, TimeSpan Time = default) => _visualStateManager.CreateCameraTransition(To, Time);
-
         protected override void OnPaint(PaintEventArgs e)
         {
             void DrawDraggingLine(PointF OriginPoint, Color LineColor, int Thickness = 3, int ArrowSize = 3)
@@ -972,7 +1035,7 @@ namespace pjse.BHAV
                 {
                     BHAVTerminators type = (BHAVTerminators)link.ScriptInstructionIndex;
                     RectangleF area = new RectangleF(IsLeftSided ? SourceArea.X - 75 : (SourceArea.X + (75)), 
-                        OriginPoint.Y + (_visualStateManager.DocumentYMargin / 2) - (25/2), 0, 25);
+                        OriginPoint.Y + (_visualStateManager.DocumentTreeFlowItemYPadding / 2) - (25/2), 0, 25);
                     ControlNode.DrawRaw(e.Graphics, ref area, Color.White, type);
                     return IntDrawConnector(SourceArea, area, OriginPoint, LineColor, Thickness, ArrowSize); ;
                 }
@@ -983,7 +1046,7 @@ namespace pjse.BHAV
                 return false;
             }
 
-            base.OnPaint(e);
+            base.OnPaint(e);            
 
             // manually draw controls to canvas
             // true node is left, false node is right
@@ -995,6 +1058,16 @@ namespace pjse.BHAV
             e.Graphics.SmoothingMode = SmoothingMode.HighQuality;
             e.Graphics.CompositingMode = CompositingMode.SourceOver;
             e.Graphics.CompositingQuality = CompositingQuality.HighQuality;
+
+            //check to ensure the TREE is present
+            if (!_visualStateManager.UserTreeSet)
+            {
+                //draw the text on the node
+                using (Brush fontBrush = new SolidBrush(Color.Red))
+                    e.Graphics.DrawString($"This document has no TREE set. It cannot be displayed.",
+                        new Font("Microsoft Sans Serif", 12), fontBrush, new PointF(200,100));
+                return;
+            }
 
             int arrowSize = 3;
             int outlineSize = 5;
