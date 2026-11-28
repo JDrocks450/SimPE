@@ -212,12 +212,16 @@ namespace pjse.BHAV
                 IPackedFile fileInfo = package.GetStream(hits[0]);
                 if (fileInfo == null)
                     goto onFailure;
-                using (Stream s = new MemoryStream(fileInfo.GetUncompressedData((int)fileInfo.UncompressedSize)))
+                using (Stream s = fileInfo.UncompressedStream)
                 {
-                    s.Seek(0, SeekOrigin.Begin);
+                    if (s.CanSeek)
+                        s.Seek(0, SeekOrigin.Begin);
 
                     TREE<BhavFlowTreeNode> tree = new TREE<BhavFlowTreeNode>();
                     tree.Read(s);
+                    if (s.CanSeek)
+                        s.Seek(0, SeekOrigin.Begin);
+
                     SetTREE(tree);                    
                     return true;
                 }
