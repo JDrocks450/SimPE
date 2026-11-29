@@ -251,6 +251,12 @@
     <Compile Include="BhavOperandWiz0x0020.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="BHAV\BhavInstBlankNode.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="BHAV\BhavInstBlankNode.Designer.cs">
+      <DependentUpon>BhavInstBlankNode.cs</DependentUpon>
+    </Compile>
     <Compile Include="BHAV\BhavInstFlowPresenter.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -457,6 +463,9 @@
     <EmbeddedResource Include="BhavOperandWiz0x0020.resx">
       <DependentUpon>BhavOperandWiz0x0020.cs</DependentUpon>
       <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="BHAV\BhavInstBlankNode.resx">
+      <DependentUpon>BhavInstBlankNode.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="BHAV\BhavInstFlowPresenter.resx">
       <DependentUpon>BhavInstFlowPresenter.cs</DependentUpon>

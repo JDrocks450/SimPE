@@ -68,7 +68,7 @@ namespace pjse.BHAV
                 Comment = new String(reader.ReadChars(CommentLength));
             TrailingZero = reader.ReadUInt32();
             if (TrailingZero != 0)
-                throw new InvalidDataException($"Trailing Zero is not 0. Its: {TrailingZero}");
+                ;// throw new InvalidDataException($"Trailing Zero is not 0. Its: {TrailingZero}");
         }
 
         public static TREENodeEntry ReadFromStream(Stream stream)
@@ -130,11 +130,16 @@ namespace pjse.BHAV
                 throw new InvalidDataException($"MAGIC must be {TREE_MAGIC}, this is: {magic}.");
             const int HEADER_LEN = 0x18;
 
-            reader.BaseStream.Seek(HEADER_LEN, SeekOrigin.Current);
+            reader.BaseStream.Seek(HEADER_LEN - 0x8, SeekOrigin.Current);
+
+            uint nodeAmount = reader.ReadUInt32();
+            uint unknown = reader.ReadUInt32();
 
             ushort i = 0;
 
             while (reader.BaseStream.Position < reader.BaseStream.Length) {
+                if (i >= nodeAmount)
+                    break;
                 T newNode = new T()
                 {
                     NodeID = i

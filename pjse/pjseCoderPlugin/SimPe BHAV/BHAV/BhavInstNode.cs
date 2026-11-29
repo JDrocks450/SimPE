@@ -18,7 +18,7 @@ using System.Windows.Forms;
 
 namespace pjse.BHAV
 {
-    public partial class BhavInstNode : UserControl
+    public partial class BhavInstNode : UserControl, IBhavRenderable
     {
         public string NodeTitle { get => TitleBox.Text; set => TitleBox.Text = value; }
         public Color AccentColor { get => TitleBox.BackColor; set => TitleBox.BackColor = value; }
@@ -33,11 +33,11 @@ namespace pjse.BHAV
         protected override void OnSizeChanged(EventArgs e)
         {
             base.OnSizeChanged(e);
-            TrueButton.Width = FalseButton.Width = Width / 2;
-            FalseButton.Location = new Point(Width/2,FalseButton.Location.Y);
+            TrueButton.Width = FalseButton.Width = (int)Math.Round(Width / 2.0);
+            FalseButton.Location = new Point((int)Math.Round(Width / 2.0), FalseButton.Location.Y);
         }
 
-        internal Bitmap Render()
+        public Bitmap Render()
         {
             var bmp = new Bitmap(this.Width, this.Height);
             Update();
