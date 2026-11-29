@@ -411,7 +411,7 @@ namespace pjse.BHAV
                         _transMeasure = null;
                     }
                 }
-            }            
+            }                             
         }        
 
         private class VisualTreeRuntimeContext
@@ -420,7 +420,55 @@ namespace pjse.BHAV
             public Dictionary<BhavInstructionInfo, BhavInstNode> VisualMap { get; set; } = new Dictionary<BhavInstructionInfo, BhavInstNode>();
         }
 
-        public Bhav CurrentBehavior { get; private set; }        
+        public Bhav CurrentBehavior { get; private set; }
+
+        /// <summary>
+        /// Attempts to find the connection from the <paramref name="Subject"/> to the True/False <paramref name="ConnectionType"/>
+        /// </summary>
+        /// <param name="Subject"></param>
+        /// <param name="ConnectionType"></param>
+        /// <returns></returns>
+        /// <exception cref="ArgumentNullException"></exception>
+        BhavFlowTreeNode GetConnection(BhavFlowTreeNode Subject, bool ConnectionType)
+        {
+            //see if the TREE says anything first before checking the Bhav
+            if (Subject == null)
+                throw new ArgumentNullException("Subject");
+
+            //determine true connection
+            ushort TreeConnection = Subject.TrueConnection;
+            if (!ConnectionType) // determine false connection
+                TreeConnection = Subject.FalseConnection == 0xFFFFFFFF ? (ushort)BHAVTerminators.Exception : (ushort)Subject.FalseConnection;
+
+            //can we find this referenced node?
+            if (_visualStateManager.CurrentTree.TryGetValue(TreeConnection, out BhavFlowTreeNode connectionData))
+            { // it's found
+
+                //Bhavs dont have anything but Primitives, so if it connects to another thing that isn't a primitive we have to trust it there's nothing to compare it against
+                if (connectionData.Type != TREENodeEntry.TREEBoxType.Primitive && connectionData.Type != TREENodeEntry.TREEBoxType.Comment)
+                    return connectionData; // if it is not a primitive (which could disagree with the Bhav maybe?) it's logical -- cant be comment linked
+            }
+
+            //TREE connection not found or invalid
+
+            if (Subject.Type == TREENodeEntry.TREEBoxType.Primitive)
+            { // primitives we need to select between what the Bhav says vs what the TREE says to ensure consistency
+                BhavInstructionInfo focusNode = new BhavInstructionInfo(Subject.InstructionIndex);
+                bool referenced = focusNode.TryGetInstruction(CurrentBehavior, out _);
+                //did we find the instruction data in Bhav?
+                if (referenced)
+                { // found it
+                    ushort BhavActualConnection = CurrentBehavior[Subject.InstructionIndex].Target1; // true node
+                    if (!ConnectionType)
+                        BhavActualConnection = CurrentBehavior[Subject.InstructionIndex].Target2; // false node
+                    if (new BhavInstructionInfo(BhavActualConnection).TryGetInstruction(CurrentBehavior, out _) &&
+                        _visualStateManager.CurrentTree.ContainsKey(BhavActualConnection))
+                        return _visualStateManager.CurrentTree[BhavActualConnection]; // go with the Bhav
+                }
+            }
+
+            return null;
+        }
 
         /// <summary>
         /// This is needed to comply with existing code restrictions, specifically complicance with the <see cref="BhavInstListItemUI"/> spec.
@@ -628,22 +676,40 @@ namespace pjse.BHAV
 
                                     //Find which Node the user is dragging onto
                                     HitTest(e.Location, out BhavFlowTreeNode HitTestNode);                                    
-                                    ushort TargetInst = (ushort)BHAVTerminators.Exception;
+                                    ushort TargetInst = 0;
                                     if (HitTestNode != null)
                                     {
-                                        if (HitTestNode.Type == TREENodeEntry.TREEBoxType.Primitive)
-                                            TargetInst = HitTestNode.InstructionIndex;
-                                        else TargetInst = 0;
+                                        switch (HitTestNode.Type) {
+                                            case TREENodeEntry.TREEBoxType.Primitive:
+                                                TargetInst = HitTestNode.InstructionIndex;
+                                                break;
+                                            case TREENodeEntry.TREEBoxType.True:
+                                                TargetInst = (ushort)BHAVTerminators.True;
+                                                break;
+                                            case TREENodeEntry.TREEBoxType.False:
+                                                TargetInst = (ushort)BHAVTerminators.False;
+                                                break;
+                                            default:
+                                        TargetInst = 0;
+                                                break;
+                                    }
                                     }
                                     if (TargetInst == 0)
+                                    {
+                                        //Fix for lines that stay randomly on the canvas
+                                        Invalidate();
                                         return;
+                                    }
+
+                                    //Set connection
                                     if (isFalseConnector)
                                         CurrentBehavior[_visualStateManager.DraggingInstance.InstructionIndex].Target2 = TargetInst;
                                     else
                                         CurrentBehavior[_visualStateManager.DraggingInstance.InstructionIndex].Target1 = TargetInst;
 
                                     UpdateGUI(CurrentBehavior);
-                                    SelectViaInstructionScriptIndex(TargetInst);
+                                    if (TargetInst < (ushort)BHAVTerminators.Exception)
+                                        SelectViaInstructionScriptIndex(TargetInst);
                                 }
                                 break;
                             case VisualStateManager.DraggingActions.DraggingNode:
@@ -682,43 +748,57 @@ namespace pjse.BHAV
 
         void ClickNode(BhavFlowTreeNode Clicked, PointF LocalPosition)
         {
-            if (Clicked.Type != TREENodeEntry.TREEBoxType.Primitive)
-                return;
+            void DoComment() => CommentDialog(Clicked.NodeID);
 
-            BhavInstNode.NodeAreas nodeClickRegion = BhavInstNode.GetNodeClickRegion(Clicked.Area, LocalPosition);
-            BhavInstructionInfo focusNode = new BhavInstructionInfo(Clicked.InstructionIndex);
-            bool referenced = focusNode.TryGetInstruction(CurrentBehavior, out _);
-
-            switch (nodeClickRegion)
+            switch (Clicked.Type)
             {
-                case BhavInstNode.NodeAreas.Body:
-                    SelectNode(Clicked);
+                default:
+                    //everything else just has comment action available
+                    DoComment();
                     break;
-                case BhavInstNode.NodeAreas.True:
-                    if (referenced)
-                        SelectViaInstructionScriptIndex(CurrentBehavior[Clicked.InstructionIndex].Target1);
-                    break;
-                case BhavInstNode.NodeAreas.False:
-                    if (referenced)
-                        SelectViaInstructionScriptIndex(CurrentBehavior[Clicked.InstructionIndex].Target2);
-                    break;
-                case BhavInstNode.NodeAreas.Comment:
-                    string initialCommentText = "";
-                    if (_visualStateManager.CurrentTree.TryGetValue(Clicked.NodeID, out var persistentData))
-                        initialCommentText = persistentData.Comment;
-                    CommentDialog dlg = new CommentDialog(initialCommentText)
+                case TREENodeEntry.TREEBoxType.Primitive:
+                    // Primitives get special logic
+                    BhavInstNode.NodeAreas nodeClickRegion = BhavInstNode.GetNodeClickRegion(Clicked.Area, LocalPosition);
+                    BhavInstructionInfo focusNode = new BhavInstructionInfo(Clicked.InstructionIndex);
+                    bool referenced = focusNode.TryGetInstruction(CurrentBehavior, out _);
+
+                    switch (nodeClickRegion)
                     {
-                        Owner = Application.OpenForms.Cast<Form>().FirstOrDefault()
-                    };
-                    dlg.ShowDialog();
-                    if (dlg.DialogResult == DialogResult.OK)
-                    {
-                        _visualStateManager.SetTREEDetail(Clicked.NodeID, dlg.UserComment);
-                        Invalidate();
+                        case BhavInstNode.NodeAreas.Body:
+                            SelectNode(Clicked);
+                            break;
+                        case BhavInstNode.NodeAreas.True:
+                            if (referenced)
+                                SelectViaInstructionScriptIndex(GetConnection(Clicked, true).InstructionIndex);
+                            break;
+                        case BhavInstNode.NodeAreas.False:
+                            if (referenced)
+                                SelectViaInstructionScriptIndex(GetConnection(Clicked, false).InstructionIndex);
+                            break;
+                        case BhavInstNode.NodeAreas.Comment:
+                            DoComment();
+                            break;
                     }
                     break;
-            }                
-        }        
+            }
+        }      
+        
+        private void CommentDialog(ushort NodeID)
+        {
+            string initialCommentText = "";
+            if (_visualStateManager.CurrentTree.TryGetValue(NodeID, out var persistentData))
+                initialCommentText = persistentData.Comment;
+            CommentDialog dlg = new CommentDialog(initialCommentText)
+            {
+                Owner = Application.OpenForms.Cast<Form>().FirstOrDefault()
+            };
+            dlg.ShowDialog();
+            if (dlg.DialogResult == DialogResult.OK)
+            {
+                _visualStateManager.SetTREEDetail(NodeID, dlg.UserComment);
+                Invalidate();
+            }
+        }
 
         private static PointF FindWidestLayerBetweenLayers(int StartLayer, int EndLayer, Dictionary<int, TreeNodeLayerInfo> LayerMap)
         {
@@ -1034,21 +1114,17 @@ namespace pjse.BHAV
 
                 return true;
             }
-            bool DrawConnector(RectangleF SourceArea, BhavInstructionInfo link, bool IsLeftSided, PointF OriginPoint, Color LineColor, int Thickness = 3, int ArrowSize = 3)
+            bool DrawConnector(RectangleF SourceArea, BhavFlowTreeNode link, bool IsLeftSided, PointF OriginPoint, Color LineColor, int Thickness = 3, int ArrowSize = 3)
             {
-                if (link.ScriptInstructionIndex >= (ushort)BHAVTerminators.Exception) // terminator routine
+                if (link.NodeID >= (ushort)BHAVTerminators.Exception) // terminator routine
                 {
-                    BHAVTerminators type = (BHAVTerminators)link.ScriptInstructionIndex;
-                    RectangleF area = new RectangleF(IsLeftSided ? SourceArea.X - 75 : (SourceArea.X + (75)), 
-                        OriginPoint.Y + (_visualStateManager.DocumentTreeFlowItemYPadding / 2) - (25/2), 0, 25);
+                    BHAVTerminators type = (BHAVTerminators)link.NodeID;
+                    RectangleF area = new RectangleF(IsLeftSided ? SourceArea.X - 75 : (SourceArea.X + (75)),
+                        OriginPoint.Y + (_visualStateManager.DocumentTreeFlowItemYPadding / 2) - (25 / 2), 0, 25);
                     ControlNode.DrawRaw(e.Graphics, ref area, Color.White, type);
                     return IntDrawConnector(SourceArea, area, OriginPoint, LineColor, Thickness, ArrowSize); ;
                 }
-                if (_visualStateManager.CurrentTree.TryGetValue(link.ScriptInstructionIndex, out BhavFlowTreeNode currentTarget)) // try to find the target
-                { // found target line logic
-                    return IntDrawConnector(SourceArea, currentTarget.Area, OriginPoint, LineColor, Thickness, ArrowSize);
-                }
-                return false;
+                return IntDrawConnector(SourceArea, link.Area, OriginPoint, LineColor, Thickness, ArrowSize);
             }
 
             base.OnPaint(e);            
@@ -1148,9 +1224,8 @@ namespace pjse.BHAV
                             if (runtimeNode == _visualStateManager.DraggingInstance && _visualStateManager.DraggingAction == VisualStateManager.DraggingActions.DraggingTrueConnector)
                                 DrawDraggingLine(BotDock, Color.Green, Thickness, arrowSize); // USER DRAGGING
                             else
-                            { // Normal Draw Routine
-                                BhavInstructionInfo link = new BhavInstructionInfo(thisInstruction.Target1);
-                                DrawConnector(runtimeNode.Area, link, true, BotDock, Color.Green, Thickness, arrowSize);
+                            { // Normal Draw Routine                                
+                                DrawConnector(runtimeNode.Area, GetConnection(runtimeNode, true), true, BotDock, Color.Green, Thickness, arrowSize);
                             }
 
                             //FALSE
@@ -1159,8 +1234,7 @@ namespace pjse.BHAV
                                 DrawDraggingLine(BotDock, Color.Red, Thickness, arrowSize); // user dragging
                             else
                             { // Normal draw routine
-                                BhavInstructionInfo link = new BhavInstructionInfo(thisInstruction.Target2);
-                                DrawConnector(userArea, link, false, BotDock, Color.Red, Thickness, arrowSize);
+                                DrawConnector(userArea, GetConnection(runtimeNode, false), false, BotDock, Color.Red, Thickness, arrowSize);
                             }
                         }
                         break;
