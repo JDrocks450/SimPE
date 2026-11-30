@@ -1232,6 +1232,8 @@ namespace pjse.BHAV
                                 visualComponent.RightMarginText = runtimeNode.InstructionIndex.ToString("X");
                                 visualComponent.AccentColor = runtimeNode.BackColor;
                                 visualComponent.TextColor = runtimeNode.ForeColor;
+                                visualComponent.NodeTrueEnabled = true;
+                                visualComponent.NodeFalseEnabled = true;
                             }
                             BhavFlowTreeNode.HighlightReasons hilighted = runtimeNode.HighlightMode;
                             if (nodeInfo.Key == 0)

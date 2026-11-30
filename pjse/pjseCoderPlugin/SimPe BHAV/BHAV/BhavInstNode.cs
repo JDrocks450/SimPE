@@ -24,8 +24,8 @@ namespace pjse.BHAV
         public Color AccentColor { get => TitleBox.BackColor; set => TitleBox.BackColor = value; }
         public Color TextColor { get => TitleBox.ForeColor; set => TitleBox.ForeColor = value; }
         public string RightMarginText { get => CommentBox.Text; set => CommentBox.Text = value; }
-        public bool NodeTrueEnabled { get; set; }
-        public bool NodeFalseEnabled { get; set; }
+        public bool NodeTrueEnabled { get; set; } = true;
+        public bool NodeFalseEnabled { get; set; } = true;
         //public bool NodeCommentEnabled { get; set; }
 
         public BhavInstNode()
@@ -41,18 +41,21 @@ namespace pjse.BHAV
 
         void _Layout()
         {
+            TrueButton.Visible = FalseButton.Visible = false;
             Button Button1 = NodeTrueEnabled ? TrueButton : FalseButton;
             Button Button2 = NodeFalseEnabled ? FalseButton : null;
             if (Button1 != null && Button2 != null)
             {
+                Button1.Visible = Button2.Visible = true;
                 Button1.Width = Button2.Width = (int)Math.Round(Width / 2.0);
                 Button2.Location = new Point((int)Math.Round(Width / 2.0), Button2.Location.Y);
             }
             else
             {
                 Button singleButton = Button1 ?? Button2;
-                singleButton.Width = (int)Math.Round(Width / 2.0);
-                singleButton.Location = new Point(0, 0);
+                singleButton.Visible = true;
+                singleButton.Width = Width;
+                singleButton.Location = new Point(0, singleButton.Location.Y);
             }
         }
 
