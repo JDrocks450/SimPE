@@ -25,6 +25,7 @@ namespace pjse.BHAV
         public string NodeTitle { get => ContentBox.Text; set => ContentBox.Text = value; }
         public Color AccentColor { get => ContentBox.BackColor; set => ContentBox.BackColor = value; }
         public Color TextColor { get => ContentBox.ForeColor; set => ContentBox.ForeColor = value; }
+        public ContentAlignment TextAlign { get => ContentBox.TextAlign; set => ContentBox.TextAlign = value; }
         public BhavInstBlankNode()
         {
             InitializeComponent();

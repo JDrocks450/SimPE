@@ -128,12 +128,9 @@ namespace pjse.BHAV
                 Area.Width = 100;
             if (ControlType == BHAVTerminators.False)
                 options.BackgroundColor = Color.Red;
-            else if (ControlType == BHAVTerminators.Exception)
-            {
-                if (autosize)
-                    Area.Width = 150;
+            else if (ControlType == BHAVTerminators.Error)            
                 options.BackgroundColor = Color.DarkRed;
-            }
+            
             DrawShape(g, Area, options);
         }
         public static void DrawRaw(Graphics g, ref RectangleF Area, Color BackColor, Color ForeColor, string Text, Color OutlineColor, int OutlineThickness = 1)

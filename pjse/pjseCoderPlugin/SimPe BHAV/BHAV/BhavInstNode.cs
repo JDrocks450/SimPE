@@ -24,6 +24,9 @@ namespace pjse.BHAV
         public Color AccentColor { get => TitleBox.BackColor; set => TitleBox.BackColor = value; }
         public Color TextColor { get => TitleBox.ForeColor; set => TitleBox.ForeColor = value; }
         public string RightMarginText { get => CommentBox.Text; set => CommentBox.Text = value; }
+        public bool NodeTrueEnabled { get; set; }
+        public bool NodeFalseEnabled { get; set; }
+        //public bool NodeCommentEnabled { get; set; }
 
         public BhavInstNode()
         {
@@ -33,13 +36,30 @@ namespace pjse.BHAV
         protected override void OnSizeChanged(EventArgs e)
         {
             base.OnSizeChanged(e);
-            TrueButton.Width = FalseButton.Width = (int)Math.Round(Width / 2.0);
-            FalseButton.Location = new Point((int)Math.Round(Width / 2.0), FalseButton.Location.Y);
+            _Layout();
+        }
+
+        void _Layout()
+        {
+            Button Button1 = NodeTrueEnabled ? TrueButton : FalseButton;
+            Button Button2 = NodeFalseEnabled ? FalseButton : null;
+            if (Button1 != null && Button2 != null)
+            {
+                Button1.Width = Button2.Width = (int)Math.Round(Width / 2.0);
+                Button2.Location = new Point((int)Math.Round(Width / 2.0), Button2.Location.Y);
+            }
+            else
+            {
+                Button singleButton = Button1 ?? Button2;
+                singleButton.Width = (int)Math.Round(Width / 2.0);
+                singleButton.Location = new Point(0, 0);
+            }
         }
 
         public Bitmap Render()
         {
             var bmp = new Bitmap(this.Width, this.Height);
+            _Layout();
             Update();
             TitleBox.Update();
             DrawToBitmap(bmp, new Rectangle(0, 0, this.Width, this.Height));
