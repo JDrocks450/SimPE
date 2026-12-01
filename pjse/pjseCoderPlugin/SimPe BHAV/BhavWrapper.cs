@@ -210,7 +210,7 @@ namespace SimPe.PackedFiles.Wrapper
 			///
 			return new AbstractWrapperInfo(
 				"PJSE BHAV Wrapper",
-				"Peter L Jones",
+				"Peter L Jones & Bisquick",
 				"Advanced SimAntics Editor",
 				3
 				);
