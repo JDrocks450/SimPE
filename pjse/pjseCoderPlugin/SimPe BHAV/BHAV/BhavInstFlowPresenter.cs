@@ -859,8 +859,6 @@ static bool easterEgg = false;
                     BhavInstNode.NodeAreas nodeClickRegion = BhavInstNode.GetNodeClickRegion(Clicked.Area, LocalPosition, trueEnabled, falseEnabled, commentEnabled);
                     if (Clicked.NodeID >= (ushort)BHAVTerminators.Error)//control nodes are too small for this logic
                         nodeClickRegion = BhavInstNode.NodeAreas.Body;
-                    BhavInstructionInfo focusNode = new BhavInstructionInfo(Clicked.InstructionIndex);
-                    bool referenced = focusNode.TryGetInstruction(CurrentBehavior, out _);
 
                     switch (nodeClickRegion)
                     {
@@ -868,12 +866,10 @@ static bool easterEgg = false;
                             SelectNode(Clicked);
                             break;
                         case BhavInstNode.NodeAreas.True:
-                            if (referenced)
-                                DoFollow(true); // follow to true node
+                            DoFollow(true); // follow to true node
                             break;
                         case BhavInstNode.NodeAreas.False:
-                            if (referenced)
-                                DoFollow(false); // follow to false node
+                            DoFollow(false); // follow to false node
                             break;
                         case BhavInstNode.NodeAreas.Comment:
                             DoComment();
@@ -1167,7 +1163,7 @@ static bool easterEgg = false;
                     DestinationPoint.Y = TargetArea.Location.Y + TargetArea.Height;
                     //DRAW ARC
                     linearStyle = false;
-                    int startLayer = FindLayerByY((int)OriginPoint.Y, LayerMap);
+                    int startLayer = FindLayerByY((int)(SourceArea.Y + SourceArea.Height + 5), LayerMap);
                     int endLayer = FindLayerByY((int)DestinationPoint.Y, LayerMap);
                     if (startLayer < 0 || endLayer < 0)
                         linearStyle = true;
