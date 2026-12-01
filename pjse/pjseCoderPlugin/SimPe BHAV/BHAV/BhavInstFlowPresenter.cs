@@ -240,15 +240,23 @@ namespace pjse.BHAV
                 }
             }
 
-            internal void OnDragStart(BhavFlowTreeNode SelectedNode, PointF MouseWorldPos, PointF MouseScreenPos, BhavInstNode.NodeAreas OverrideDragArea = BhavInstNode.NodeAreas.None)
+            internal void OnDragStart(BhavFlowTreeNode SelectedNode, PointF MouseWorldPos, PointF MouseScreenPos)
             {
                 PointF localPos = new PointF(MouseWorldPos.X - SelectedNode.Position.X, MouseWorldPos.Y - SelectedNode.Position.Y);
                 if (localPos.Y < 0 || localPos.X < 0)
                     return; // ??? this should never happen
 
-                BhavInstNode.NodeAreas nodeClickRegion = OverrideDragArea;
+                BhavInstNode.NodeAreas nodeClickRegion = BhavInstNode.NodeAreas.None;
                 if (nodeClickRegion == BhavInstNode.NodeAreas.None)
-                    nodeClickRegion = BhavInstNode.GetNodeClickRegion(SelectedNode.Area, localPos);
+                { // determine where the user has clicked
+                    if (SelectedNode.Type == TREENodeEntry.TREEBoxType.Primitive ||
+                        SelectedNode.Type == TREENodeEntry.TREEBoxType.Goto ||
+                        SelectedNode.Type == TREENodeEntry.TREEBoxType.Label) // these have a bhavInstNode
+                        nodeClickRegion = BhavInstNode.GetNodeClickRegion(SelectedNode.Area, localPos,
+                            true, SelectedNode.Type == TREENodeEntry.TREEBoxType.Primitive, true);
+                    else // these have no actions available other than just dragging or comment
+                        nodeClickRegion = BhavInstNode.NodeAreas.Body;
+                }
 
                 CurrentInputMode = VisualInputModes.Dragging;
                 DraggingInstance = SelectedNode;
@@ -258,11 +266,13 @@ namespace pjse.BHAV
                         DraggingAction = DraggingActions.DraggingNode;
                         CalculatedDraggingNewPosition = SelectedNode.Position;
                         break;
-                    case BhavInstNode.NodeAreas.True:
+                    case BhavInstNode.NodeAreas.True: 
+                        //***THIS IS DISABLED ON FINISH IF NOT A PRIM***
                         DraggingAction = DraggingActions.DraggingTrueConnector;
                         CalculatedDraggingNewPosition = MouseWorldPos;
                         break;
                     case BhavInstNode.NodeAreas.False:
+                        //***THIS IS DISABLED ON FINISH IF NOT A PRIM***
                         DraggingAction = DraggingActions.DraggingFalseConnector;
                         CalculatedDraggingNewPosition = MouseWorldPos;
                         break;
@@ -423,27 +433,36 @@ namespace pjse.BHAV
         /// <param name="ConnectionType"></param>
         /// <returns></returns>
         /// <exception cref="ArgumentNullException"></exception>
-        BhavFlowTreeNode GetConnection(BhavFlowTreeNode Subject, bool ConnectionType)
+        BhavFlowTreeNode GetOutwardConnection(BhavFlowTreeNode Subject, bool ConnectionType)
         {
             //see if the TREE says anything first before checking the Bhav
             if (Subject == null)
                 throw new ArgumentNullException("Subject");
+
+            //these all dont have any connections FROM them 
+            if (Subject.Type == TREENodeEntry.TREEBoxType.Comment ||
+                Subject.Type == TREENodeEntry.TREEBoxType.True ||
+                Subject.Type == TREENodeEntry.TREEBoxType.False)
+                return null;
 
             //determine true connection
             ushort TreeConnection = Subject.TrueConnection;
             if (!ConnectionType) // determine false connection
                 TreeConnection = Subject.FalseConnection == 0xFFFFFFFF ? (ushort)BHAVTerminators.Error : (ushort)Subject.FalseConnection;
 
+            bool trustConnectionData = false;
+
             //can we find this referenced node?
             if (_visualStateManager.CurrentTree.TryGetValue(TreeConnection, out BhavFlowTreeNode connectionData))
             { // it's found
-
-                //Bhavs dont have anything but Primitives, so if it connects to another thing that isn't a primitive we have to trust it there's nothing to compare it against
-                if (connectionData.Type != TREENodeEntry.TREEBoxType.Primitive && connectionData.Type != TREENodeEntry.TREEBoxType.Comment)
-                    return connectionData; // if it is not a primitive (which could disagree with the Bhav maybe?) it's logical -- cant be comment linked
+                //for labels and gotos they connect to primitives so assume its valid
+                if ((Subject.Type == TREENodeEntry.TREEBoxType.Label ||
+                    Subject.Type == TREENodeEntry.TREEBoxType.Goto) && connectionData != null)
+                    return connectionData;
+                //connectiondata from here will be compared
             }
 
-            //TREE connection not found or invalid
+            //TREE connection not found or invalid or could differ from Bhav (which is ultimately the source of truth (like a user modification for example))
 
             if (Subject.Type == TREENodeEntry.TREEBoxType.Primitive)
             { // primitives we need to select between what the Bhav says vs what the TREE says to ensure consistency
@@ -451,22 +470,70 @@ namespace pjse.BHAV
                 bool referenced = focusNode.TryGetInstruction(CurrentBehavior, out _);
                 //did we find the instruction data in Bhav?
                 if (referenced)
-                { // found it
+                { // found the instruction
                     ushort BhavActualConnection = CurrentBehavior[Subject.InstructionIndex].Target1; // true node
                     if (!ConnectionType)
                         BhavActualConnection = CurrentBehavior[Subject.InstructionIndex].Target2; // false node
                     if (BhavActualConnection >= (ushort)BHAVTerminators.Error)
                         return _visualStateManager.CurrentTree[BhavActualConnection]; // go with the terminator
+
+                    //validate the connection and device whether the TREE is better or the Bhav is better
                     if (new BhavInstructionInfo(BhavActualConnection).TryGetInstruction(CurrentBehavior, out _) &&
                         _visualStateManager.CurrentTree.ContainsKey(BhavActualConnection))
+                    {
+                        //did the TREE have an entry for this?
+                        if (connectionData != null)
+                        { // TREE has an entry for this -- maybe it's not valid though, must be verified. 
+
+                            //LABEL -> PRIMITIVE
+                            //GOTO -> LABEL -> PRIMITIVE
+                            if (connectionData.Type == TREENodeEntry.TREEBoxType.Label ||
+                                connectionData.Type == TREENodeEntry.TREEBoxType.Goto)
+                            {
+                                //find the next for the label
+                                var labelConnection = GetNextPrimitiveConnection(connectionData, true);
+                                if (labelConnection != null && labelConnection.Type == TREENodeEntry.TREEBoxType.Primitive) // find its next  primitive
+                                {
+                                    //does the primitive's instruction match the instruction stored in the bhav? if yes, go with the tree. if no, go with the bhav.
+                                    if (labelConnection.InstructionIndex == BhavActualConnection)
+                                        return connectionData; // go with the TREE
+                                }
+                            }
+                            //**from here, Bhav is trusted  
+                        }
                         return _visualStateManager.CurrentTree[BhavActualConnection]; // go with the Bhav
+                    }
+                }
+            }            
+
+            return null;
+        }
+
+        /// <summary>
+        /// Runs <see cref="GetOutwardConnection(BhavFlowTreeNode, bool)"/> until the next connection found is a <see cref="TREENodeEntry.TREEBoxType.Primitive"/>
+        /// within a limit of 5 iterations
+        /// </summary>
+        /// <param name="Subject"></param>
+        /// <param name="ConnectionType"></param>
+        /// <returns></returns>
+        BhavFlowTreeNode GetNextPrimitiveConnection(BhavFlowTreeNode Subject, bool ConnectionType, int MaxIterations = 5)
+        {            
+            var connection = GetOutwardConnection(Subject, ConnectionType);
+            for (int iterations = 0; iterations < MaxIterations; iterations++)
+            {
+                if (connection == null)
+                    return null;
+                //is it a primitive?
+                if (connection.Type == TREENodeEntry.TREEBoxType.Primitive)
+                {                    
+                    return connection;
+                }
+                else
+                { // no? try to get its next link and select that [goto] & [label]
+                    connection = GetOutwardConnection(connection, true); // MUST BE TRUE
+                    continue; // retry
                 }
             }
-
-            //for labels they connect to primitives so assume its valid
-            if (Subject.Type == TREENodeEntry.TREEBoxType.Label && connectionData != null)
-                return connectionData;
-
             return null;
         }
 
@@ -640,16 +707,22 @@ namespace pjse.BHAV
             if (redraw)
                 this.Invalidate();
         }
-
+static bool easterEgg = false;
         protected override void OnMouseUp(MouseEventArgs e)
         {
+            void SaySorry()
+            {
+                MessageBox.Show($"This feature {(easterEgg ? "still" : "")} isn't ready yet.", $"{(easterEgg ? "Please be aware" : "Sorry!")}");
+                easterEgg = true;
+            }
+
             base.OnMouseUp(e);
             if (e.Button == MouseButtons.Left)
-            {               
+            {
                 if (_visualStateManager.CurrentInputMode == VisualStateManager.VisualInputModes.Dragging)
                 {
                     //**RESET DRAGGING PARAMS
-                    _visualStateManager.CurrentInputMode = VisualStateManager.VisualInputModes.Idle;                     
+                    _visualStateManager.CurrentInputMode = VisualStateManager.VisualInputModes.Idle;
 
                     if (Math.Abs(_visualStateManager.DragEnterPos.X - _visualStateManager.LastMousePos.X) < 5 && Math.Abs(_visualStateManager.DragEnterPos.Y - _visualStateManager.LastMousePos.Y) < 5)
                     { // Click due to not leaving the established radius around the mouse cursor when MouseDown                        
@@ -668,19 +741,25 @@ namespace pjse.BHAV
                                 isFalseConnector = true;
                                 goto case VisualStateManager.DraggingActions.DraggingTrueConnector;
                             case VisualStateManager.DraggingActions.DraggingTrueConnector:
+                                //CONFIRM THIS IS A PRIM
                                 if (_visualStateManager.DraggingInstance.Type != TREENodeEntry.TREEBoxType.Primitive)
-                                    return;
+                                {
+                                    SaySorry();
+                                    break;
+                                }
+
                                 //CONFIRM CONNECTOR DRAG COMPLETION
                                 if (_visualStateManager.DraggingInstance.InstructionIndex < (ushort)BHAVTerminators.Error)
                                 {
                                     //this CANNOT be done to termination nodes, they have no further connections
 
                                     //Find which Node the user is dragging onto
-                                    HitTest(e.Location, out BhavFlowTreeNode HitTestNode);                                    
+                                    HitTest(e.Location, out BhavFlowTreeNode HitTestNode);
                                     ushort TargetInst = 0;
                                     if (HitTestNode != null)
                                     {
-                                        switch (HitTestNode.Type) {
+                                        switch (HitTestNode.Type)
+                                        {
                                             case TREENodeEntry.TREEBoxType.Primitive:
                                                 TargetInst = HitTestNode.InstructionIndex;
                                                 break;
@@ -691,9 +770,9 @@ namespace pjse.BHAV
                                                 TargetInst = (ushort)BHAVTerminators.False;
                                                 break;
                                             default:
-                                        TargetInst = 0;
+                                                TargetInst = 0;
                                                 break;
-                                    }
+                                        }
                                     }
                                     if (TargetInst == 0)
                                     {
@@ -716,14 +795,14 @@ namespace pjse.BHAV
                             case VisualStateManager.DraggingActions.DraggingNode:
                                 _visualStateManager.SetTREEDetail(_visualStateManager.DraggingInstance.NodeID, _visualStateManager.DraggingInstance.Position);
                                 break;
-                        }                        
+                        }
                     }
                 }
                 _visualStateManager.CurrentInputMode = VisualStateManager.VisualInputModes.Idle;
                 _visualStateManager.DraggingAction = VisualStateManager.DraggingActions.None;
 
                 Invalidate();
-            }     
+            }
         }
 
         void SelectViaInstructionScriptIndex(int InstructionScriptIndex)
@@ -752,22 +831,11 @@ namespace pjse.BHAV
             bool DoFollow(bool IsTrueConnection)
             {
                 //get the connection
-                var connection = GetConnection(Clicked, IsTrueConnection);
-                for (int iterations = 0; iterations < 5; iterations++)
+                var connection = GetNextPrimitiveConnection(Clicked, IsTrueConnection);
+                if (connection != null)
                 {
-                    if (connection == null)
-                        return false;
-                    //is it a primitive?
-                    if (connection.Type == TREENodeEntry.TREEBoxType.Primitive)
-                    {
-                        SelectViaInstructionScriptIndex(connection.InstructionIndex); // select it
-                        return true;
-                    }
-                    else
-                    { // no? try to get its next link and select that [goto] & [label]
-                        connection = GetConnection(connection, true); // MUST BE TRUE
-                        continue; // retry
-                    }
+                    SelectViaInstructionScriptIndex(connection.InstructionIndex);
+                    return true;
                 }
                 return false;
             }
@@ -779,9 +847,16 @@ namespace pjse.BHAV
                     //everything else just has comment action available
                     DoComment();
                     break;
+                case TREENodeEntry.TREEBoxType.Goto:
+                case TREENodeEntry.TREEBoxType.Label:
                 case TREENodeEntry.TREEBoxType.Primitive:
+                    //set up click regions
+                    bool trueEnabled = true;
+                    bool falseEnabled = Clicked.Type == TREENodeEntry.TREEBoxType.Primitive;
+                    bool commentEnabled = true;
+
                     // Primitives get special logic
-                    BhavInstNode.NodeAreas nodeClickRegion = BhavInstNode.GetNodeClickRegion(Clicked.Area, LocalPosition);
+                    BhavInstNode.NodeAreas nodeClickRegion = BhavInstNode.GetNodeClickRegion(Clicked.Area, LocalPosition, trueEnabled, falseEnabled, commentEnabled);
                     if (Clicked.NodeID >= (ushort)BHAVTerminators.Error)//control nodes are too small for this logic
                         nodeClickRegion = BhavInstNode.NodeAreas.Body;
                     BhavInstructionInfo focusNode = new BhavInstructionInfo(Clicked.InstructionIndex);
@@ -1277,7 +1352,7 @@ namespace pjse.BHAV
                             string nodeContent = $"[{nodeInfo.Key:X}] {nodeInfo.Value.Type}: {nodeInfo.Value.Comment}";
                             if (nodeInfo.Value.Type == TREENodeEntry.TREEBoxType.Goto)
                             {
-                                var myLabel = GetConnection(nodeInfo.Value, true);
+                                var myLabel = GetOutwardConnection(nodeInfo.Value, true);
                                 if (myLabel != null && myLabel.Type == TREENodeEntry.TREEBoxType.Label)
                                     nodeContent = $"[{nodeInfo.Key:X}] {nodeInfo.Value.Type}: {myLabel.Comment} \n{nodeInfo.Value.Comment}";
                             }
@@ -1327,7 +1402,7 @@ namespace pjse.BHAV
                     case TREENodeEntry.TREEBoxType.False:
                     case TREENodeEntry.TREEBoxType.True:
                     case TREENodeEntry.TREEBoxType.Primitive:
-                    case TREENodeEntry.TREEBoxType.Label:
+                    //case TREENodeEntry.TREEBoxType.Label:
                     case TREENodeEntry.TREEBoxType.Goto:
                         string rawComment = nodeInfo.Value.Comment ?? string.Empty;
                         const int chunkSize = 75;
@@ -1369,7 +1444,7 @@ namespace pjse.BHAV
                             DrawDraggingLine(BotDock, Color.Green, Thickness, arrowSize); // USER DRAGGING
                         else
                         { // Normal Draw Routine                                
-                            DrawConnector(runtimeNode.Area, GetConnection(runtimeNode, true), true, BotDock, Color.Green, Thickness, arrowSize);
+                            DrawConnector(runtimeNode.Area, GetOutwardConnection(runtimeNode, true), true, BotDock, Color.Green, Thickness, arrowSize);
                         }
 
                         //Primitives can return false, nothing else can do this.
@@ -1382,7 +1457,7 @@ namespace pjse.BHAV
                             DrawDraggingLine(BotDock, Color.Red, Thickness, arrowSize); // user dragging
                         else
                         { // Normal draw routine
-                            DrawConnector(userArea, GetConnection(runtimeNode, false), false, BotDock, Color.Red, Thickness, arrowSize);
+                            DrawConnector(userArea, GetOutwardConnection(runtimeNode, false), false, BotDock, Color.Red, Thickness, arrowSize);
                         }
                         break;
                 }

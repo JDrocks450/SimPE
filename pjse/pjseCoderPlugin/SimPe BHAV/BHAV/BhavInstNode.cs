@@ -77,19 +77,29 @@ namespace pjse.BHAV
             False
         }
 
-        public static NodeAreas GetNodeClickRegion(RectangleF SelectedNodeArea, PointF NodeLocalPosition)
+        public static NodeAreas GetNodeClickRegion(RectangleF SelectedNodeArea, PointF NodeLocalPosition, bool TrueEnabled, bool FalseEnabled, bool CommentEnabled)
         {
             if (NodeLocalPosition.Y > ((SelectedNodeArea.Height - 25))) // bottom section
             { // bottom 1/4                
                 if (NodeLocalPosition.X > (SelectedNodeArea.Width / 2))
                 {// right side  (false)
-                    return NodeAreas.False;
+                    if (FalseEnabled)
+                        return NodeAreas.False;
+                    if (TrueEnabled)
+                        return NodeAreas.True;
+                    return NodeAreas.Body;
                 }
                 else
-                    return NodeAreas.True;
+                {//left side (true)
+                    if (TrueEnabled)
+                        return NodeAreas.True;
+                    if (FalseEnabled)
+                        return NodeAreas.False;
+                    return NodeAreas.Body;
+                }
             }
             //top section
-            if (NodeLocalPosition.X > (SelectedNodeArea.Width - 15)) // right section
+            if (NodeLocalPosition.X > (SelectedNodeArea.Width - 15) && CommentEnabled) // right section
                 return NodeAreas.Comment;
             return NodeAreas.Body;
         }
