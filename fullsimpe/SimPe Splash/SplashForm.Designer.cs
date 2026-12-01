@@ -36,21 +36,21 @@
             // 
             // lbtxt
             // 
-            this.lbtxt.BackColor = System.Drawing.Color.White;
+            this.lbtxt.BackColor = System.Drawing.Color.Transparent;
             resources.ApplyResources(this.lbtxt, "lbtxt");
             this.lbtxt.Name = "lbtxt";
             // 
             // lbver
             // 
             resources.ApplyResources(this.lbver, "lbver");
-            this.lbver.BackColor = System.Drawing.Color.White;
+            this.lbver.BackColor = System.Drawing.Color.Transparent;
             this.lbver.ForeColor = System.Drawing.Color.DimGray;
             this.lbver.Name = "lbver";
             // 
             // label2
             // 
             resources.ApplyResources(this.label2, "label2");
-            this.label2.BackColor = System.Drawing.Color.White;
+            this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.ForeColor = System.Drawing.Color.DimGray;
             this.label2.Name = "label2";
             // 

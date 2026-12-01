@@ -23,10 +23,11 @@ using System.Collections;
 using System.IO;
 using SimPe.Interfaces;
 using SimPe.Interfaces.Plugin;
+using SimPe.Interfaces.Files;
 
 namespace SimPe
 {
-	public class PackageArg : System.EventArgs 
+	public class PackageArg : System.EventArgs, ISimPEMainWindowPackageArg
 	{
 		Interfaces.Files.IPackageFile package;
 		public Interfaces.Files.IPackageFile Package 
@@ -43,12 +44,38 @@ namespace SimPe
 		}
 
 		Interfaces.Plugin.IToolResult res;
-		public Interfaces.Plugin.IToolResult Result 
+
+		public PackageArg() : base()
+		{
+
+		}
+        public PackageArg(IPackageFile package, IPackedFileDescriptor fileDescriptor, IToolResult result) : this()
+        {
+            Package = package;
+            FileDescriptor = fileDescriptor;
+            Result = result;
+        }
+
+        public Interfaces.Plugin.IToolResult Result 
 		{
 			get { return res; }
 			set { res = value; }
 		}
-	}
+        public bool ChangedPackage
+        {
+            get => Result.ChangedPackage;
+        }
+
+        public bool ChangedFile
+        {
+            get => Result.ChangedFile;
+        }
+
+        public bool ChangedAny
+        {
+            get => Result.ChangedAny;
+        }
+    }
 
 	public class ToolMenuItem  : System.Windows.Forms.MenuItem
 	{

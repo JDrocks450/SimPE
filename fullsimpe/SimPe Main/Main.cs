@@ -26,13 +26,14 @@ using System.Data;
 using System.IO;
 using SimPe.Events;
 using Ambertation.Windows.Forms;
+using SimPe.Interfaces;
 
 namespace SimPe
 {
 	/// <summary>
 	/// Zusammenfassung für MainForm.
 	/// </summary>
-	public partial class MainForm : System.Windows.Forms.Form
+	public partial class MainForm : System.Windows.Forms.Form, ISimPEMainWindow
 	{
 		
 
@@ -387,26 +388,31 @@ namespace SimPe
 			package.UpdateRecentFileMenu(this.miRecent);
 		}
 
-		
-		
 
-		private void ClosedToolPlugin(object sender, PackageArg pk)
+        private void ClosedToolPlugin(object sender, PackageArg pk) => ChangePackageFile(pk);
+
+		//bisquick
+		/// <summary>
+		/// Changes the currently selected file in the interface to the <paramref name="pk"/>
+		/// </summary>
+		/// <param name="pk"></param>
+        public void ChangePackageFile(ISimPEMainWindowPackageArg pk)
 		{
-			try 
-			{
-				if (pk.Result.ChangedPackage) package.LoadFromPackage((SimPe.Packages.GeneratableFile)pk.Package);	
-				if (pk.Result.ChangedFile) 
-				{
-					SimPe.Interfaces.Scenegraph.IScenegraphFileIndexItem fii = new SimPe.Plugin.FileIndexItem(pk.FileDescriptor, pk.Package);
-					resloader.AddResource(fii, true);															
-					remote.FireLoadEvent(fii);
-				}
-			} 
-			catch (Exception ex) 
-			{
-				Helper.ExceptionMessage(ex);
-			}
-		}
+            try
+            {
+                if (pk.ChangedPackage) package.LoadFromPackage((SimPe.Packages.GeneratableFile)pk.Package);
+                if (pk.ChangedFile)
+                {
+                    SimPe.Interfaces.Scenegraph.IScenegraphFileIndexItem fii = new SimPe.Plugin.FileIndexItem(pk.FileDescriptor, pk.Package);
+                    resloader.AddResource(fii, true);
+                    remote.FireLoadEvent(fii);
+                }
+            }
+            catch (Exception ex)
+            {
+                Helper.ExceptionMessage(ex);
+            }
+        }
 
 		
 		private void CreateNewDocumentContainer(object sender, System.EventArgs e)

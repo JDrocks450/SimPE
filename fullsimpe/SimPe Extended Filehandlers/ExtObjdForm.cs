@@ -19,15 +19,17 @@
  *   Free Software Foundation, Inc.,                                       *
  *   59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.             *
  ***************************************************************************/
-using System;
-using System.Drawing;
-using System.Collections.Generic;
-using System.Collections;
-using System.ComponentModel;
-using System.Windows.Forms;
+using SimPe.Interfaces;
+using SimPe.Interfaces.Files;
 using SimPe.Interfaces.Plugin;
 using SimPe.PackedFiles.Wrapper;
-using SimPe.Interfaces.Files;
+using SimPe.Plugin;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
 
 namespace SimPe.PackedFiles.UserInterface
 {
@@ -95,6 +97,10 @@ namespace SimPe.PackedFiles.UserInterface
         private Label label4;
         internal TextBox tbgroup;
         private Label label5;
+        private TabPage ObjectJumpListsTab;
+        private Panel JumplistPage;
+        private Label label7;
+        private Label label6;
 
         /// <summary>
         /// Erforderliche Designervariable.
@@ -433,6 +439,8 @@ namespace SimPe.PackedFiles.UserInterface
 		private void InitializeComponent()
 		{
             this.pnobjd = new System.Windows.Forms.Panel();
+            this.tbgroup = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
             this.tbgrid = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
             this.tbdiag = new System.Windows.Forms.TextBox();
@@ -473,6 +481,10 @@ namespace SimPe.PackedFiles.UserInterface
             this.rbdec = new System.Windows.Forms.RadioButton();
             this.rbbin = new System.Windows.Forms.RadioButton();
             this.pg = new System.Windows.Forms.PropertyGrid();
+            this.ObjectJumpListsTab = new System.Windows.Forms.TabPage();
+            this.label7 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.JumplistPage = new System.Windows.Forms.Panel();
             this.tbtype = new System.Windows.Forms.TextBox();
             this.cbtype = new System.Windows.Forms.ComboBox();
             this.label63 = new System.Windows.Forms.Label();
@@ -488,8 +500,6 @@ namespace SimPe.PackedFiles.UserInterface
             this.panel6 = new System.Windows.Forms.Panel();
             this.label12 = new System.Windows.Forms.Label();
             this.cbcareer = new System.Windows.Forms.CheckBox();
-            this.tbgroup = new System.Windows.Forms.TextBox();
-            this.label5 = new System.Windows.Forms.Label();
             this.pnobjd.SuspendLayout();
             this.tc.SuspendLayout();
             this.tpcatalogsort.SuspendLayout();
@@ -497,6 +507,7 @@ namespace SimPe.PackedFiles.UserInterface
             this.groupBox1.SuspendLayout();
             this.tpraw.SuspendLayout();
             this.panel1.SuspendLayout();
+            this.ObjectJumpListsTab.SuspendLayout();
             this.panel6.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -533,6 +544,25 @@ namespace SimPe.PackedFiles.UserInterface
             this.pnobjd.Name = "pnobjd";
             this.pnobjd.Size = new System.Drawing.Size(856, 325);
             this.pnobjd.TabIndex = 6;
+            // 
+            // tbgroup
+            // 
+            this.tbgroup.Location = new System.Drawing.Point(127, 292);
+            this.tbgroup.Name = "tbgroup";
+            this.tbgroup.Size = new System.Drawing.Size(96, 21);
+            this.tbgroup.TabIndex = 38;
+            this.tbgroup.Text = "0xDDDDDDDD";
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Font = new System.Drawing.Font("Verdana", 8.25F, System.Drawing.FontStyle.Bold);
+            this.label5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.label5.Location = new System.Drawing.Point(19, 295);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(102, 13);
+            this.label5.TabIndex = 37;
+            this.label5.Text = "Group ID GUID";
             // 
             // tbgrid
             // 
@@ -633,6 +663,7 @@ namespace SimPe.PackedFiles.UserInterface
             | System.Windows.Forms.AnchorStyles.Right)));
             this.tc.Controls.Add(this.tpcatalogsort);
             this.tc.Controls.Add(this.tpraw);
+            this.tc.Controls.Add(this.ObjectJumpListsTab);
             this.tc.Location = new System.Drawing.Point(296, 56);
             this.tc.Name = "tc";
             this.tc.SelectedIndex = 0;
@@ -983,6 +1014,51 @@ namespace SimPe.PackedFiles.UserInterface
             this.pg.TabIndex = 0;
             this.pg.PropertyValueChanged += new System.Windows.Forms.PropertyValueChangedEventHandler(this.PropChanged);
             // 
+            // ObjectJumpListsTab
+            // 
+            this.ObjectJumpListsTab.Controls.Add(this.label7);
+            this.ObjectJumpListsTab.Controls.Add(this.label6);
+            this.ObjectJumpListsTab.Controls.Add(this.JumplistPage);
+            this.ObjectJumpListsTab.Location = new System.Drawing.Point(4, 22);
+            this.ObjectJumpListsTab.Name = "ObjectJumpListsTab";
+            this.ObjectJumpListsTab.Padding = new System.Windows.Forms.Padding(3);
+            this.ObjectJumpListsTab.Size = new System.Drawing.Size(552, 242);
+            this.ObjectJumpListsTab.TabIndex = 2;
+            this.ObjectJumpListsTab.Text = "Navigation";
+            this.ObjectJumpListsTab.UseVisualStyleBackColor = true;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F);
+            this.label7.Location = new System.Drawing.Point(7, 27);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(249, 13);
+            this.label7.TabIndex = 2;
+            this.label7.Text = "Find other related resources to this object definition.";
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.Location = new System.Drawing.Point(7, 7);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(147, 20);
+            this.label6.TabIndex = 1;
+            this.label6.Text = "OBJD Jump Lists";
+            // 
+            // JumplistPage
+            // 
+            this.JumplistPage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.JumplistPage.AutoScroll = true;
+            this.JumplistPage.BackColor = System.Drawing.Color.Transparent;
+            this.JumplistPage.Location = new System.Drawing.Point(6, 46);
+            this.JumplistPage.Name = "JumplistPage";
+            this.JumplistPage.Size = new System.Drawing.Size(540, 193);
+            this.JumplistPage.TabIndex = 0;
+            // 
             // tbtype
             // 
             this.tbtype.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
@@ -1141,25 +1217,6 @@ namespace SimPe.PackedFiles.UserInterface
             this.cbcareer.TabIndex = 0;
             this.cbcareer.CheckedChanged += new System.EventHandler(this.SetFunctionFlags);
             // 
-            // tbgroup
-            // 
-            this.tbgroup.Location = new System.Drawing.Point(127, 292);
-            this.tbgroup.Name = "tbgroup";
-            this.tbgroup.Size = new System.Drawing.Size(96, 21);
-            this.tbgroup.TabIndex = 38;
-            this.tbgroup.Text = "0xDDDDDDDD";
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Verdana", 8.25F, System.Drawing.FontStyle.Bold);
-            this.label5.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.label5.Location = new System.Drawing.Point(19, 295);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(102, 13);
-            this.label5.TabIndex = 37;
-            this.label5.Text = "Group ID GUID";
-            // 
             // ExtObjdForm
             // 
             this.AutoScaleBaseSize = new System.Drawing.Size(6, 14);
@@ -1176,6 +1233,8 @@ namespace SimPe.PackedFiles.UserInterface
             this.groupBox1.ResumeLayout(false);
             this.tpraw.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
+            this.ObjectJumpListsTab.ResumeLayout(false);
+            this.ObjectJumpListsTab.PerformLayout();
             this.panel6.ResumeLayout(false);
             this.panel6.PerformLayout();
             this.ResumeLayout(false);
@@ -1328,21 +1387,70 @@ namespace SimPe.PackedFiles.UserInterface
 		private void CangedTab(object sender, System.EventArgs e)
 		{
             InitialTab = tc.SelectedIndex;
-			if (tc.SelectedTab == tpraw)
-			{
-				rbhex.Checked = (Ambertation.BaseChangeableNumber.DigitBase==16);
-				rbbin.Checked = (Ambertation.BaseChangeableNumber.DigitBase==2);
-				rbdec.Checked = (!rbhex.Checked && !rbbin.Checked);
+            if (tc.SelectedTab == tpraw)
+            {
+                rbhex.Checked = (Ambertation.BaseChangeableNumber.DigitBase == 16);
+                rbbin.Checked = (Ambertation.BaseChangeableNumber.DigitBase == 2);
+                rbdec.Checked = (!rbhex.Checked && !rbbin.Checked);
 
-				//if (this.pg.SelectedObject==null)
-					ShowData();
-			}
-			else
-			{
-				if (this.pg.SelectedObject!=null) UpdateData();
-				this.pg.SelectedObject = null;
-			}
-		}
+                //if (this.pg.SelectedObject==null)
+                ShowData();
+            }
+            else if (tc.SelectedTab == tpcatalogsort)
+            {
+                if (this.pg.SelectedObject != null) UpdateData();
+                this.pg.SelectedObject = null;
+            }
+            else if (tc.SelectedTab == ObjectJumpListsTab) // bisquick -- create jump list
+            {                
+                var resources = wrapper.Package.FindFilesByGroup(wrapper.GroupIDGUID).ToArray();
+
+                JumplistPage.Controls.Clear();
+
+                int row = -1, column = -1;
+                string currentName = "";
+
+                for(int resIndex = 0; resIndex < resources.Length; resIndex++)
+                {
+                    var resource = resources[resIndex];
+                    if (string.IsNullOrWhiteSpace(resource.TypeName?.Name)) continue;
+                    if (resource.TypeName.Name != currentName)
+                    {
+                        currentName = resource.TypeName.Name;
+                        row = 0;
+                        column++;
+
+                        JumplistPage.Controls.Add(new Label()
+                        {
+                            Text = currentName + (currentName.EndsWith("s") ? "" : "s"),
+                            Location = new Point((column * 125) + 10, row * 30)
+                        });
+                    }
+                    row++;
+                    LinkLabel label = new LinkLabel()
+                    {
+                        Text = $"{resource.TypeName.Name} >",
+                        Tag = resIndex,
+                        Location = new Point((column * 125) + 10, row * 30)
+                    };
+                    label.Click += delegate (object o, EventArgs ev)
+                    {                        
+                        //**hack to get the main window to update the package file after changing the GUIDs
+                        if (resources.Any())
+                        {
+                            var formsList = Application.OpenForms;
+                            for (int i = 0; i < formsList.Count; i++)
+                            {
+                                var f = formsList[i];
+                                if (f is ISimPEMainWindow wnd)
+                                    wnd.ChangePackageFile(new PackageArg(wrapper.Package, resources[(int)((LinkLabel)o).Tag], new ToolResult(true, false)));
+                            }
+                        }
+                    };
+                    JumplistPage.Controls.Add(label);
+                }                            
+            }
+        }
 
 		private void PropChanged(object s, System.Windows.Forms.PropertyValueChangedEventArgs e)
 		{
