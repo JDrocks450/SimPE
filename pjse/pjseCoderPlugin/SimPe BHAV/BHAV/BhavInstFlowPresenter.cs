@@ -1471,7 +1471,7 @@ static bool easterEgg = false;
             }
             finally
             {
-                e.Graphics.Dispose();
+                // yeah oops don't dispose graphics lol :{
             }
         }
 
