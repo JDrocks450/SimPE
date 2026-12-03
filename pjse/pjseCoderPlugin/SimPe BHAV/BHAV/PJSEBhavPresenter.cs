@@ -25,9 +25,20 @@ namespace pjse.BHAV
 
         public void SetupPresenter()
         {
-            IBhavPresenter presenterInstance = Activator.CreateInstance(_bhavPresenterType) as IBhavPresenter;
-            if (presenterInstance == null)
-                presenterInstance = new BhavInstFlowPresenter();
+            IBhavPresenter presenterInstance = null;
+            try
+            {
+                presenterInstance = Activator.CreateInstance(_bhavPresenterType) as IBhavPresenter;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"An error has occured when creating the {nameof(IBhavPresenter)}:\n\n{ex}");
+            }
+            finally
+            {
+                if (presenterInstance == null)
+                    presenterInstance = new BhavInstFlowPresenter();
+            }
             Setup(presenterInstance, OnChildSelectedIndexChanged);
         }
         void SwitchPresentationMode()
