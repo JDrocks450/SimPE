@@ -37,7 +37,8 @@ namespace pjse.BHAV
             SetupPresenter();
             RefreshGUI();
             ((Control)Child).Focus();
-            SelectedIndex = fooSelectedIndex;
+            if (fooSelectedIndex < _currentWrapper.Count)
+                SelectedIndex = fooSelectedIndex;            
             ((Control)Child).Invalidate();
         }
 
