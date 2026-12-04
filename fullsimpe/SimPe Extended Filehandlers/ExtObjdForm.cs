@@ -1403,7 +1403,7 @@ namespace SimPe.PackedFiles.UserInterface
             }
             else if (tc.SelectedTab == ObjectJumpListsTab) // bisquick -- create jump list
             {                
-                var resources = wrapper.Package.FindFilesByGroup(wrapper.GroupIDGUID).ToArray();
+                var resources = wrapper.Package.FindFilesByGroup(wrapper.GroupIDGUID).OrderBy(x => x.TypeName?.Name ?? "").ToArray();
 
                 JumplistPage.Controls.Clear();
 
