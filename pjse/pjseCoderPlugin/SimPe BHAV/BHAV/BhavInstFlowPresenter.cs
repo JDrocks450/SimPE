@@ -1150,7 +1150,7 @@ static bool easterEgg = false;
                     e.Graphics.DrawLine(connector, OriginPoint, _visualStateManager.CalculatedDraggingNewPosition);
                 }
             }
-            bool IntDrawConnector(RectangleF SourceArea, RectangleF TargetArea, PointF OriginPoint, Color LineColor, int Thickness = 3, int ArrowSize = 3)
+            bool DrawConnectorBase(RectangleF SourceArea, RectangleF TargetArea, PointF OriginPoint, Color LineColor, int Thickness = 3, int ArrowSize = 3)
             {
                 PointF DestinationPoint = new PointF(TargetArea.Location.X + TargetArea.Width / 2, TargetArea.Location.Y);
 
@@ -1220,22 +1220,24 @@ static bool easterEgg = false;
                     RectangleF area = new RectangleF(IsLeftSided ? SourceArea.X - 75 : (SourceArea.X + (75)),
                         OriginPoint.Y + (_visualStateManager.DocumentTreeFlowItemYPadding / 2) - (25 / 2), 0, 25);
                     ControlNode.DrawRaw(e.Graphics, ref area, Color.White, type);
-                    return IntDrawConnector(SourceArea, area, OriginPoint, LineColor, Thickness, ArrowSize); ;
+                    return DrawConnectorBase(SourceArea, area, OriginPoint, LineColor, Thickness, ArrowSize); ;
                 }
-                return IntDrawConnector(SourceArea, link.Area, OriginPoint, LineColor, Thickness, ArrowSize);
+                return DrawConnectorBase(SourceArea, link.Area, OriginPoint, LineColor, Thickness, ArrowSize);
             }
-            void DrawMessage(string Message, Color Color)
+            void DrawMessage(string Message, Color Color, int X = 200, int Y = 100)
             {
-                //draw the text on the node
+                if (string.IsNullOrEmpty(Message)) return;
+                //draw the text on the canvas
                 using (Brush fontBrush = new SolidBrush(Color))
-                    e.Graphics.DrawString(Message,new Font("Microsoft Sans Serif", 12), fontBrush, new PointF(200, 100));                        
+                    e.Graphics.DrawString(Message, new Font("Microsoft Sans Serif", 12), fontBrush, new PointF(X, Y));                        
             }
+            bool IsInViewableSpace(RectangleF ClippingRegion, RectangleF Boundary) => !Boundary.IntersectsWith(ClippingRegion);
 
+            //**function starts**
             base.OnPaint(e);
 
             try
             {
-
                 // manually draw controls to canvas
                 // true node is left, false node is right
 
@@ -1261,175 +1263,181 @@ static bool easterEgg = false;
                 using (Matrix world = _visualStateManager.GetMatrix())
                     e.Graphics.Transform = world;
 
+                //determine the clipping area where the user can see
                 float zoom = 1f;
-                e.Graphics.SetClip(new RectangleF(
+                RectangleF clippingRegion = new RectangleF(
                     (-_visualStateManager.ScreenPanX) / zoom,
                     (-_visualStateManager.ScreenPanY) / zoom,
                     Width / zoom,
-                    Height / zoom));
+                    Height / zoom);
+                e.Graphics.SetClip(clippingRegion);
 
                 //draw each node in the TREE
                 foreach (KeyValuePair<ushort, BhavFlowTreeNode> nodeInfo in _visualStateManager.CurrentTree)
                 {
-                    RectangleF userArea = nodeInfo.Value.Area;
+                    RectangleF userArea = nodeInfo.Value.Area;                    
 
-                    BhavInstructionInfo bhavInstruction = new BhavInstructionInfo((ushort)nodeInfo.Key);
+                    BhavInstructionInfo bhavInstruction = new BhavInstructionInfo(nodeInfo.Key);
                     BhavFlowTreeNode runtimeNode = nodeInfo.Value;
                     if (runtimeNode == null)
                         throw new NullReferenceException("Runtime state info for the node is NULL");
 
-                    bhavInstruction.TryGetInstruction(CurrentBehavior, out Instruction thisInstruction);
-                    bool instructionFound = thisInstruction != null; // an unlinked node in this case means cant be dereferenced back into an instruction.. happens with control nodes or comments and such
-
-                    string additionalContent = "";
-
-                    // switch rendering technique
-                    switch (nodeInfo.Value.Type)
+                    // draw only if any of the node is in visual space, otherwise only draw lines to it
+                    if (IsInViewableSpace(clippingRegion, userArea)) 
                     {
-                        case TREENodeEntry.TREEBoxType.Primitive:
-                            {
-                                //control nodes are special
-                                if (bhavInstruction.ScriptInstructionIndex >= (ushort)BHAVTerminators.Error)
+                        // switch rendering technique
+                        switch (nodeInfo.Value.Type)
+                        {
+                            case TREENodeEntry.TREEBoxType.Primitive:
                                 {
-                                    ControlNode.DrawRaw(e.Graphics, ref userArea, runtimeNode == selectedNode ? Color.Orange : Color.White, (BHAVTerminators)bhavInstruction.ScriptInstructionIndex);
-                                    continue;
-                                }
+                                    //control nodes are special
+                                    if (bhavInstruction.ScriptInstructionIndex >= (ushort)BHAVTerminators.Error)
+                                    {
+                                        ControlNode.DrawRaw(e.Graphics, ref userArea, runtimeNode == selectedNode ? Color.Orange : Color.White, (BHAVTerminators)bhavInstruction.ScriptInstructionIndex);
+                                        continue;
+                                    }
 
-                                if (!instructionFound)
-                                    throw new NullReferenceException("Instruction could not be found by index: " + nodeInfo.Key);
+                                    //attempt to find the referenced instruction info -- if not found, this is a big problem.
+                                    bhavInstruction.TryGetInstruction(CurrentBehavior, out Instruction thisInstruction);
+                                    if (thisInstruction == null) // means cant be dereferenced back into an instruction.. happens with control nodes or comments and such
+                                        throw new NullReferenceException("Instruction could not be found by index (was it deleted?): " + nodeInfo.Key);
 
-                                // instruction node here -- NON-VIRTUAL                       
-                                if (!VisualMap.ContainsKey(bhavInstruction))
-                                    VisualMap.Add(bhavInstruction, new BhavInstNode());
-                                BhavInstNode visualComponent = (BhavInstNode)VisualMap[bhavInstruction];
-                                { // get the visual component of the node
-                                    visualComponent.NodeTitle = ((BhavWiz)thisInstruction).ShortName;
-                                    visualComponent.Width = runtimeNode.Width; // leave more room for the T & F
-                                    visualComponent.Height = runtimeNode.Height; // leave more room for the T & F
-                                    visualComponent.RightMarginText = runtimeNode.InstructionIndex.ToString("X");
-                                    visualComponent.AccentColor = runtimeNode.BackColor;
-                                    visualComponent.TextColor = runtimeNode.ForeColor;
-                                    visualComponent.NodeTrueEnabled = true;
-                                    visualComponent.NodeFalseEnabled = true;
+                                    // can we find a control produced for this control yet already?                    
+                                    if (!VisualMap.ContainsKey(bhavInstruction))
+                                        VisualMap.Add(bhavInstruction, new BhavInstNode());
+                                    //set the visual state
+                                    BhavInstNode visualComponent = (BhavInstNode)VisualMap[bhavInstruction];
+                                    {
+                                        visualComponent.NodeTitle = ((BhavWiz)thisInstruction).ShortName;
+                                        visualComponent.Width = runtimeNode.Width; // leave more room for the T & F
+                                        visualComponent.Height = runtimeNode.Height; // leave more room for the T & F
+                                        visualComponent.RightMarginText = runtimeNode.InstructionIndex.ToString("X");
+                                        visualComponent.AccentColor = runtimeNode.BackColor;
+                                        visualComponent.TextColor = runtimeNode.ForeColor;
+                                        visualComponent.NodeTrueEnabled = true;
+                                        visualComponent.NodeFalseEnabled = true;
+                                    }
+                                    //figure out the highlight state
+                                    BhavFlowTreeNode.HighlightReasons hilighted = runtimeNode.HighlightMode;
+                                    if (nodeInfo.Key == 0)
+                                        hilighted = BhavFlowTreeNode.HighlightReasons.Entrypoint; // must always draw the entrypoint node
+                                    if (runtimeNode == selectedNode)
+                                        hilighted = BhavFlowTreeNode.HighlightReasons.Attention;
+                                    if (hilighted != BhavFlowTreeNode.HighlightReasons.None)
+                                    { // draw hilite
+                                        Color hilightColor = hilighted == BhavFlowTreeNode.HighlightReasons.Entrypoint ? Color.DarkGreen : Color.Orange;
+                                        hilightColor = hilighted == BhavFlowTreeNode.HighlightReasons.Unlinked ? Color.Black : hilightColor;
+                                        using (Brush outlineBrush = new SolidBrush(hilightColor))
+                                            e.Graphics.FillRectangle(outlineBrush, new RectangleF(PointF.Subtract(userArea.Location, new Size(outlineSize, outlineSize)), new SizeF(userArea.Size.Width + (outlineSize * 2), (userArea.Size.Height + (outlineSize * 2)))));
+                                    }
+                                    //draw it
+                                    using (Bitmap render = visualComponent.Render())
+                                        e.Graphics.DrawImage(render, userArea.Location);
                                 }
-                                BhavFlowTreeNode.HighlightReasons hilighted = runtimeNode.HighlightMode;
-                                if (nodeInfo.Key == 0)
-                                    hilighted = BhavFlowTreeNode.HighlightReasons.Entrypoint;
-                                if (runtimeNode == selectedNode)
-                                    hilighted = BhavFlowTreeNode.HighlightReasons.Attention;
-                                if (hilighted != BhavFlowTreeNode.HighlightReasons.None)
-                                { // draw hilite
-                                    Color hilightColor = hilighted == BhavFlowTreeNode.HighlightReasons.Entrypoint ? Color.DarkGreen : Color.Orange;
-                                    hilightColor = hilighted == BhavFlowTreeNode.HighlightReasons.Unlinked ? Color.Black : hilightColor;
-                                    using (Brush outlineBrush = new SolidBrush(hilightColor))
-                                        e.Graphics.FillRectangle(outlineBrush, new RectangleF(PointF.Subtract(userArea.Location, new Size(outlineSize, outlineSize)), new SizeF(userArea.Size.Width + (outlineSize * 2), (userArea.Size.Height + (outlineSize * 2)))));
-                                }
-                                using (Bitmap render = visualComponent.Render())
-                                    e.Graphics.DrawImage(render, userArea.Location);
-                            }
-                            break;
-                        case TREENodeEntry.TREEBoxType.True:
-                        case TREENodeEntry.TREEBoxType.False:
-                            {
-                                string nodeContent = nodeInfo.Value.Type.ToString().Substring(0, 1);
-                                // instruction node here -- VIRTUAL                    
-                                if (!VisualMap.ContainsKey(bhavInstruction))
-                                    VisualMap.Add(bhavInstruction, new BhavInstBlankNode());
-                                BhavInstBlankNode visualComponent = (BhavInstBlankNode)VisualMap[bhavInstruction];
-                                { // get the visual component of the node
-                                    visualComponent.NodeTitle = nodeContent;
-                                    visualComponent.Width = runtimeNode.Width;
-                                    visualComponent.Height = runtimeNode.Height;
-                                    visualComponent.AccentColor = runtimeNode.BackColor;
-                                    visualComponent.TextColor = runtimeNode.ForeColor;
-                                    visualComponent.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-                                }
-                                using (Bitmap render = visualComponent.Render())
-                                    e.Graphics.DrawImage(render, userArea.Location);
-                            }
-                            break;
-                        case TREENodeEntry.TREEBoxType.Goto:
-                        case TREENodeEntry.TREEBoxType.Label:
-                            {
-                                string nodeContent = $"[{nodeInfo.Key:X}] {nodeInfo.Value.Type}: {nodeInfo.Value.Comment}";
-                                if (nodeInfo.Value.Type == TREENodeEntry.TREEBoxType.Goto)
+                                break;
+                            case TREENodeEntry.TREEBoxType.True:
+                            case TREENodeEntry.TREEBoxType.False:
                                 {
-                                    var myLabel = GetOutwardConnection(nodeInfo.Value, true);
-                                    if (myLabel != null && myLabel.Type == TREENodeEntry.TREEBoxType.Label)
-                                        nodeContent = $"[{nodeInfo.Key:X}] {nodeInfo.Value.Type}: {myLabel.Comment} \n{nodeInfo.Value.Comment}";
+                                    string nodeContent = nodeInfo.Value.Type.ToString().Substring(0, 1);
+                                    // instruction node here -- VIRTUAL                    
+                                    if (!VisualMap.ContainsKey(bhavInstruction))
+                                        VisualMap.Add(bhavInstruction, new BhavInstBlankNode());
+                                    BhavInstBlankNode visualComponent = (BhavInstBlankNode)VisualMap[bhavInstruction];
+                                    { // set the visual component of the node
+                                        visualComponent.NodeTitle = nodeContent;
+                                        visualComponent.Width = runtimeNode.Width;
+                                        visualComponent.Height = runtimeNode.Height;
+                                        visualComponent.AccentColor = runtimeNode.BackColor;
+                                        visualComponent.TextColor = runtimeNode.ForeColor;
+                                        visualComponent.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+                                    }
+                                    using (Bitmap render = visualComponent.Render())
+                                        e.Graphics.DrawImage(render, userArea.Location);
                                 }
+                                break;
+                            case TREENodeEntry.TREEBoxType.Goto:
+                            case TREENodeEntry.TREEBoxType.Label:
+                                {
+                                    string nodeContent = $"[{nodeInfo.Key:X}] {nodeInfo.Value.Type}: {nodeInfo.Value.Comment}";
+                                    if (nodeInfo.Value.Type == TREENodeEntry.TREEBoxType.Goto)
+                                    {
+                                        var myLabel = GetOutwardConnection(nodeInfo.Value, true);
+                                        if (myLabel != null && myLabel.Type == TREENodeEntry.TREEBoxType.Label)
+                                            nodeContent = $"[{nodeInfo.Key:X}] {nodeInfo.Value.Type}: {myLabel.Comment} \n{nodeInfo.Value.Comment}";
+                                    }
 
-                                // instruction node here -- VIRTUAL                       
-                                if (!VisualMap.ContainsKey(bhavInstruction))
-                                    VisualMap.Add(bhavInstruction, new BhavInstNode());
-                                BhavInstNode visualComponent = (BhavInstNode)VisualMap[bhavInstruction];
-                                { // get the visual component of the node
-                                    visualComponent.NodeTitle = nodeContent;
-                                    visualComponent.Width = runtimeNode.Width; // leave more room for the T & F
-                                    visualComponent.Height = runtimeNode.Height; // leave more room for the T & F
-                                    visualComponent.AccentColor = runtimeNode.BackColor;
-                                    visualComponent.TextColor = runtimeNode.ForeColor;
-                                    visualComponent.RightMarginText = nodeInfo.Key.ToString("X");
-                                    visualComponent.NodeTrueEnabled = true;
-                                    visualComponent.NodeFalseEnabled = false;
+                                    // instruction node here -- VIRTUAL                       
+                                    if (!VisualMap.ContainsKey(bhavInstruction))
+                                        VisualMap.Add(bhavInstruction, new BhavInstNode());
+                                    BhavInstNode visualComponent = (BhavInstNode)VisualMap[bhavInstruction];
+                                    { // set the visual component of the node
+                                        visualComponent.NodeTitle = nodeContent;
+                                        visualComponent.Width = runtimeNode.Width; // leave more room for the T & F
+                                        visualComponent.Height = runtimeNode.Height; // leave more room for the T & F
+                                        visualComponent.AccentColor = runtimeNode.BackColor;
+                                        visualComponent.TextColor = runtimeNode.ForeColor;
+                                        visualComponent.RightMarginText = nodeInfo.Key.ToString("X");
+                                        visualComponent.NodeTrueEnabled = true;
+                                        visualComponent.NodeFalseEnabled = false;
+                                    }
+                                    using (Bitmap render = visualComponent.Render())
+                                        e.Graphics.DrawImage(render, userArea.Location);
                                 }
-                                using (Bitmap render = visualComponent.Render())
-                                    e.Graphics.DrawImage(render, userArea.Location);
-                            }
-                            break;
-                        case TREENodeEntry.TREEBoxType.Comment:
-                            {
-                                string commentContent = $"[{nodeInfo.Key:X}]" + (string.IsNullOrWhiteSpace(nodeInfo.Value.Comment) ? nodeInfo.Value.Type.ToString() : nodeInfo.Value.Comment);
-                                // instruction node here -- VIRTUAL                       
-                                if (!VisualMap.ContainsKey(bhavInstruction))
-                                    VisualMap.Add(bhavInstruction, new BhavInstBlankNode());
-                                IBhavRenderable visualComponent = VisualMap[bhavInstruction];
-                                { // get the visual component of the node
-                                    visualComponent.NodeTitle = commentContent;
-                                    visualComponent.Width = runtimeNode.Width;
-                                    visualComponent.Height = runtimeNode.Height;
-                                    visualComponent.AccentColor = runtimeNode.BackColor;
-                                    visualComponent.TextColor = runtimeNode.ForeColor;
+                                break;
+                            case TREENodeEntry.TREEBoxType.Comment:
+                                {
+                                    string commentContent = $"[{nodeInfo.Key:X}]" + (string.IsNullOrWhiteSpace(nodeInfo.Value.Comment) ? nodeInfo.Value.Type.ToString() : nodeInfo.Value.Comment);
+                                    // instruction node here -- VIRTUAL                       
+                                    if (!VisualMap.ContainsKey(bhavInstruction))
+                                        VisualMap.Add(bhavInstruction, new BhavInstBlankNode());
+                                    IBhavRenderable visualComponent = VisualMap[bhavInstruction];
+                                    { // set the visual component of the node
+                                        visualComponent.NodeTitle = commentContent;
+                                        visualComponent.Width = runtimeNode.Width;
+                                        visualComponent.Height = runtimeNode.Height;
+                                        visualComponent.AccentColor = runtimeNode.BackColor;
+                                        visualComponent.TextColor = runtimeNode.ForeColor;
+                                    }
+                                    using (Bitmap render = visualComponent.Render())
+                                        e.Graphics.DrawImage(render, userArea.Location);
                                 }
-                                using (Bitmap render = visualComponent.Render())
-                                    e.Graphics.DrawImage(render, userArea.Location);
-                            }
-                            break;
+                                break;
+                        }
+
+                        //draw user comments if visible
+                        switch (nodeInfo.Value.Type)
+                        {
+                            default: break;
+                            case TREENodeEntry.TREEBoxType.False:
+                            case TREENodeEntry.TREEBoxType.True:
+                            case TREENodeEntry.TREEBoxType.Primitive:
+                            //case TREENodeEntry.TREEBoxType.Label:
+                            case TREENodeEntry.TREEBoxType.Goto:
+                                string rawComment = nodeInfo.Value.Comment ?? string.Empty;
+                                const int chunkSize = 75;
+                                string lineBreak = Environment.NewLine;
+
+                                var sb = new StringBuilder(rawComment.Length + (rawComment.Length / chunkSize) * lineBreak.Length);
+                                for (int i = 0; i < rawComment.Length; i += chunkSize)
+                                {
+                                    if (i > 0)
+                                    {
+                                        sb.Append(lineBreak);
+                                    }
+
+                                    int length = Math.Min(chunkSize, rawComment.Length - i);
+                                    sb.Append(rawComment, i, length);
+                                }
+                                string cleanedComment = sb.ToString();
+
+                                //draw the text on the node
+                                using (Brush fontBrush = new SolidBrush(Color.DarkBlue))
+                                    e.Graphics.DrawString(cleanedComment, new Font("Microsoft Sans Serif", 10), fontBrush, userArea.Location + new Size((int)(userArea.Width) + 10, 0));
+                                break;
+                        }
                     }
 
-                    //draw user comments
-                    switch (nodeInfo.Value.Type)
-                    {
-                        default: break;
-                        case TREENodeEntry.TREEBoxType.False:
-                        case TREENodeEntry.TREEBoxType.True:
-                        case TREENodeEntry.TREEBoxType.Primitive:
-                        //case TREENodeEntry.TREEBoxType.Label:
-                        case TREENodeEntry.TREEBoxType.Goto:
-                            string rawComment = nodeInfo.Value.Comment ?? string.Empty;
-                            const int chunkSize = 75;
-                            string lineBreak = Environment.NewLine;
-
-                            var sb = new StringBuilder(rawComment.Length + (rawComment.Length / chunkSize) * lineBreak.Length);
-                            for (int i = 0; i < rawComment.Length; i += chunkSize)
-                            {
-                                if (i > 0)
-                                {
-                                    sb.Append(lineBreak);
-                                }
-
-                                int length = Math.Min(chunkSize, rawComment.Length - i);
-                                sb.Append(rawComment, i, length);
-                            }
-                            string cleanedComment = sb.ToString();
-
-                            //draw the text on the node
-                            using (Brush fontBrush = new SolidBrush(Color.DarkBlue))
-                                e.Graphics.DrawString(cleanedComment, new Font("Microsoft Sans Serif", 10), fontBrush, userArea.Location + new Size((int)(userArea.Width) + 10, 0));
-                            break;
-                    }
-
-                    //draw arrows from this node to any other nodes
+                    //draw arrows from this node to any other nodes regardless of if it's visible or not
                     switch (nodeInfo.Value.Type)
                     {
                         default: break;
