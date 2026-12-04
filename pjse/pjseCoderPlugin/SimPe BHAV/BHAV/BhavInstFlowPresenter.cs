@@ -1231,10 +1231,11 @@ static bool easterEgg = false;
                 using (Brush fontBrush = new SolidBrush(Color))
                     e.Graphics.DrawString(Message, new Font("Microsoft Sans Serif", 12), fontBrush, new PointF(X, Y));                        
             }
-            bool IsInViewableSpace(RectangleF ClippingRegion, RectangleF Boundary) => !Boundary.IntersectsWith(ClippingRegion);
+            bool IsInViewableSpace(RectangleF ClippingRegion, RectangleF Boundary) => Boundary.IntersectsWith(ClippingRegion);
 
             //**function starts**
             base.OnPaint(e);
+            int DRAWCALLS = 0;
 
             try
             {
@@ -1270,7 +1271,7 @@ static bool easterEgg = false;
                     (-_visualStateManager.ScreenPanY) / zoom,
                     Width / zoom,
                     Height / zoom);
-                e.Graphics.SetClip(clippingRegion);
+                e.Graphics.SetClip(clippingRegion);                
 
                 //draw each node in the TREE
                 foreach (KeyValuePair<ushort, BhavFlowTreeNode> nodeInfo in _visualStateManager.CurrentTree)
@@ -1293,6 +1294,7 @@ static bool easterEgg = false;
                                     //control nodes are special
                                     if (bhavInstruction.ScriptInstructionIndex >= (ushort)BHAVTerminators.Error)
                                     {
+                                        DRAWCALLS++;
                                         ControlNode.DrawRaw(e.Graphics, ref userArea, runtimeNode == selectedNode ? Color.Orange : Color.White, (BHAVTerminators)bhavInstruction.ScriptInstructionIndex);
                                         continue;
                                     }
@@ -1435,6 +1437,8 @@ static bool easterEgg = false;
                                     e.Graphics.DrawString(cleanedComment, new Font("Microsoft Sans Serif", 10), fontBrush, userArea.Location + new Size((int)(userArea.Width) + 10, 0));
                                 break;
                         }
+
+                        DRAWCALLS++;
                     }
 
                     //draw arrows from this node to any other nodes regardless of if it's visible or not
@@ -1479,6 +1483,9 @@ static bool easterEgg = false;
             }
             finally
             {
+#if DEBUG
+                DrawMessage("[debug] Draw Calls: " + DRAWCALLS, Color.Blue, (int)(-_visualStateManager.ScreenPanX + 10), (int)(-_visualStateManager.ScreenPanY + 50));
+#endif
                 // yeah oops don't dispose graphics lol :{
             }
         }
