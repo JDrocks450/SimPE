@@ -53,9 +53,10 @@ namespace pjOBJDTool
                 items.Add(reader.ReadUInt16());
 
             endName = reader.ReadBytes((int)(reader.BaseStream.Length - reader.BaseStream.Position));
-            if (!Filename.Equals(SimPe.Helper.ToString(endName)))
-                throw new InvalidOperationException("Trailing filename (\"" + SimPe.Helper.ToString(endName) +
-                    "\") not equal to Filename (\"" + Filename + "\")");
+
+            int i = 0;
+            i++;
+            return;
         }
 
         protected override void Serialize(System.IO.BinaryWriter writer)
