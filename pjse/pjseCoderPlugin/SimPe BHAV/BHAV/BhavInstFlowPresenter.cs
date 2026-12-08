@@ -1310,7 +1310,10 @@ static bool easterEgg = false;
                                     //set the visual state
                                     BhavInstNode visualComponent = (BhavInstNode)VisualMap[bhavInstruction];
                                     {
-                                        visualComponent.NodeTitle = ((BhavWiz)thisInstruction).ShortName;
+                                        string nodeText = ((BhavWiz)thisInstruction).LongName;
+                                        if (nodeText.Contains(']'))
+                                            nodeText = nodeText.Substring(nodeText.IndexOf(']') + 1); // trim the [prim 0x0000] text as it's not really needed and is shown on the right any way.
+                                        visualComponent.NodeTitle = nodeText.Trim();
                                         visualComponent.Width = runtimeNode.Width; // leave more room for the T & F
                                         visualComponent.Height = runtimeNode.Height; // leave more room for the T & F
                                         visualComponent.RightMarginText = runtimeNode.InstructionIndex.ToString("X");
