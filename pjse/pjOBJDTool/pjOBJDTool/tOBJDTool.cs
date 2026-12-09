@@ -26,7 +26,7 @@ namespace pjOBJDTool
     class tObjKeyTool : AbstractWrapperFactory, IToolFactory, IHelpFactory
     {
         #region IToolFactory Members
-        public IToolPlugin[] KnownTools { get { return new IToolPlugin[] { new cOBJDTool() }; } }
+        public IToolPlugin[] KnownTools { get { return new IToolPlugin[] { new cOBJDBrowserWindow() }; } }
         #endregion
 
         #region IHelpFactory Members

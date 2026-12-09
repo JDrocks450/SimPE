@@ -44,6 +44,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="cOBJDBrowserWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="cOBJDBrowserWindow.Designer.cs">
+      <DependentUpon>cOBJDBrowserWindow.cs</DependentUpon>
+    </Compile>
     <Compile Include="cOBJDChooser.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -51,7 +57,7 @@
       <DependentUpon>cOBJDChooser.cs</DependentUpon>
     </Compile>
     <Compile Include="cOBJDTool.cs">
-      <SubType>Form</SubType>
+      <SubType>UserControl</SubType>
     </Compile>
     <Compile Include="cOBJDTool.Designer.cs">
       <DependentUpon>cOBJDTool.cs</DependentUpon>
@@ -63,6 +69,10 @@
     <Compile Include="tOBJDTool.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\..\fullsimpe\SimPe Extended Filehandlers\SimPe Extended Filehandlers.csproj">
+      <Project>{7ef7c30c-2968-46e8-aa74-79edb0fe8f2a}</Project>
+      <Name>SimPe Extended Filehandlers</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\..\fullsimpe\SimPe HandlerCommon\SimPe HandlerCommon.csproj">
       <Project>{A4CC48FD-9574-4F0B-B721-9E8C1B1E6A8A}</Project>
       <Name>SimPe HandlerCommon</Name>
@@ -100,6 +110,9 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="cOBJDBrowserWindow.resx">
+      <DependentUpon>cOBJDBrowserWindow.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="cOBJDChooser.resx">
       <SubType>Designer</SubType>
       <DependentUpon>cOBJDChooser.cs</DependentUpon>

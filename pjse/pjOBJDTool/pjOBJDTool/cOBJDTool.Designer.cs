@@ -103,7 +103,6 @@ namespace pjOBJDTool
             this.tbCTSSName = new System.Windows.Forms.TextBox();
             this.tbCTSSDesc = new System.Windows.Forms.TextBox();
             this.btnCommit = new System.Windows.Forms.Button();
-            this.btnSelectOBJD = new System.Windows.Forms.Button();
             this.cbOBJDvsn = new System.Windows.Forms.ComboBox();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
@@ -185,9 +184,9 @@ namespace pjOBJDTool
             // 
             // tabControl1
             // 
+            resources.ApplyResources(this.tabControl1, "tabControl1");
             this.tabControl1.Controls.Add(this.tabPage1);
             this.tabControl1.Controls.Add(this.tabPage2);
-            resources.ApplyResources(this.tabControl1, "tabControl1");
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
             // 
@@ -589,7 +588,6 @@ namespace pjOBJDTool
             this.tlpOBJDCTSS.Controls.Add(this.tbCTSSName, 1, 1);
             this.tlpOBJDCTSS.Controls.Add(this.tbCTSSDesc, 1, 2);
             this.tlpOBJDCTSS.Controls.Add(this.btnCommit, 6, 2);
-            this.tlpOBJDCTSS.Controls.Add(this.btnSelectOBJD, 6, 0);
             this.tlpOBJDCTSS.Controls.Add(this.cbOBJDvsn, 5, 1);
             this.tlpOBJDCTSS.Name = "tlpOBJDCTSS";
             // 
@@ -614,13 +612,6 @@ namespace pjOBJDTool
             this.btnCommit.UseVisualStyleBackColor = true;
             this.btnCommit.Click += new System.EventHandler(this.btnCommit_Click);
             // 
-            // btnSelectOBJD
-            // 
-            resources.ApplyResources(this.btnSelectOBJD, "btnSelectOBJD");
-            this.btnSelectOBJD.Name = "btnSelectOBJD";
-            this.btnSelectOBJD.UseVisualStyleBackColor = true;
-            this.btnSelectOBJD.Click += new System.EventHandler(this.btnSelectOBJD_Click);
-            // 
             // cbOBJDvsn
             // 
             this.cbOBJDvsn.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
@@ -640,7 +631,6 @@ namespace pjOBJDTool
             this.Controls.Add(this.tlpOBJDCTSS);
             this.Controls.Add(this.tabControl1);
             this.Name = "cOBJDTool";
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.cOBJDTool_FormClosing);
             this.tabControl1.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.tabPage1.PerformLayout();
@@ -739,7 +729,6 @@ namespace pjOBJDTool
         private System.Windows.Forms.GroupBox gbValidEPs2;
         private System.Windows.Forms.FlowLayoutPanel flpTabPage2;
         private System.Windows.Forms.Button btnCommit;
-        private System.Windows.Forms.Button btnSelectOBJD;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.TextBox tbMotive7;

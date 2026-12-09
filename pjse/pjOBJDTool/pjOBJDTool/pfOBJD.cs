@@ -39,6 +39,12 @@ namespace pjOBJDTool
                 }
             }
         }
+        public uint OBJD_GUID { get; }
+
+        public pfOBJD(uint oBJD_GUID) : base()
+        {
+            OBJD_GUID = oBJD_GUID;
+        }
 
         protected override void Unserialize(System.IO.BinaryReader reader)
         {
@@ -53,10 +59,6 @@ namespace pjOBJDTool
                 items.Add(reader.ReadUInt16());
 
             endName = reader.ReadBytes((int)(reader.BaseStream.Length - reader.BaseStream.Position));
-
-            int i = 0;
-            i++;
-            return;
         }
 
         protected override void Serialize(System.IO.BinaryWriter writer)

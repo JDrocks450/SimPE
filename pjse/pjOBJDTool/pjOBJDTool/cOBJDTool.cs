@@ -30,18 +30,41 @@ using pjse.BhavOperandWizards;
 
 namespace pjOBJDTool
 {
-    public partial class cOBJDTool : Form, ITool
+    public partial class cOBJDTool : UserControl
     {
-        bool initialised = false;
+        public bool Initialized { get; private set; } = false;
+        /// <summary>
+        /// indicates whether the tool updated the packed file
+        /// </summary>
+        public bool Changed { get; private set; } = false;
+        SimPe.Interfaces.Files.IPackedFileDescriptor pfd; // the PFD that was current at the start
+        private pfOBJD wrapper = null; // what we're editing
+
+        pfOBJD CurrentOBJD
+        {
+            get { return wrapper; }
+            set
+            {
+                if (wrapper == value) return;
+                if (!SaveAbandonCancel()) return;
+
+                if (wrapper != null)
+                    wrapper.WrapperChanged -= new System.EventHandler(this.WrapperChanged);
+                wrapper = value;
+
+                LoadOBJD();
+            }
+        }
+
         public cOBJDTool()
         {
             InitializeComponent();
-            initialised = false;
+            Initialized = false;
         }
 
-        private void InitializeForm()
+        internal void InitializeForm()
         {
-            initialised = true;
+            Initialized = true;
 
             SimPe.Wait.Start(6);
 
@@ -63,6 +86,22 @@ namespace pjOBJDTool
             SimPe.Wait.Progress++;
             
             SimPe.Wait.Stop();
+        }      
+
+        internal bool UpdateSelectedOBJD(pfOBJD NewSelection)
+        {            
+            this.pfd = pfd;
+            Changed = false;
+
+            Application.OpenForms[0].Cursor = System.Windows.Forms.Cursors.Default;
+            CurrentOBJD = NewSelection;
+            
+            if (wrapper != null)
+            {
+                btnCommit.Enabled = wrapper.Changed;
+                return true;
+            }
+            return false;
         }
 
         DataOwnerControl docCTSSInstance = null;
@@ -327,27 +366,7 @@ namespace pjOBJDTool
             wrapper[absFuncBuild[i]] = albcFuncBuild[i].Value;
         }
         #endregion
-
-
-        private bool changed = false; // indicates whether the tool updated the packed file
-        SimPe.Interfaces.Files.IPackedFileDescriptor pfd; // the PFD that was current at the start
-        private pfOBJD wrapper = null; // what we're editing
-
-        pfOBJD CurrentOBJD
-        {
-            get { return wrapper; }
-            set
-            {
-                if (wrapper == value) return;
-                if (!SaveAbandonCancel()) return;
-
-                if (wrapper != null)
-                    wrapper.WrapperChanged -= new System.EventHandler(this.WrapperChanged);
-                wrapper = value;
-
-                LoadOBJD();
-            }
-        }
+        
 
         /// <summary>
         /// If there are uncommitted changes to the current PFD, prompts the user to Save or Abandon.
@@ -428,7 +447,7 @@ namespace pjOBJDTool
         private void SaveOBJD()
         {
             if (wrapper == null) return; // will never happen
-            changed |= pfd != null && wrapper.FileDescriptor != null && pfd == wrapper.FileDescriptor && wrapper.Changed; // can only become true, never false.
+            Changed |= pfd != null && wrapper.FileDescriptor != null && pfd == wrapper.FileDescriptor && wrapper.Changed; // can only become true, never false.
 
             wrapper.SynchronizeUserData();
             btnCommit.Enabled = wrapper.Changed;
@@ -437,87 +456,7 @@ namespace pjOBJDTool
         private void WrapperChanged(object sender, System.EventArgs e)
         {
             this.btnCommit.Enabled = wrapper.Changed;
-        }
-
-        private List<pfOBJD> availableOBJDs = null;
-        private List<pfOBJD> AvailableOBJDs
-        {
-            get
-            {
-                if (availableOBJDs != null) return availableOBJDs;
-
-                List<pfOBJD> lpfo = new List<pfOBJD>();
-                pjse.FileTable.Entry[] items = pjse.FileTable.GFT[SimPe.Data.MetaData.OBJD_FILE, pjse.FileTable.Source.Local];
-                SimPe.Wait.Start(items.Length);
-                foreach(pjse.FileTable.Entry item in items)
-                {
-                    pfOBJD pfo = new pfOBJD();
-                    pfo.ProcessData(item.PFD, item.Package);
-                    lpfo.Add(pfo);
-                    SimPe.Wait.Progress++;
-                }
-                SimPe.Wait.Stop();
-
-                availableOBJDs = lpfo;
-                return lpfo;
-            }
-        }
-
-
-        #region ITool Members
-
-        IToolResult ITool.ShowDialog(ref SimPe.Interfaces.Files.IPackedFileDescriptor pfd, ref SimPe.Interfaces.Files.IPackageFile package)
-        {
-            Application.OpenForms[0].Cursor = System.Windows.Forms.Cursors.AppStarting;
-
-            if (!initialised) InitializeForm();
-            availableOBJDs = null;
-
-            this.pfd = pfd;
-            changed = false;
-
-            List<pfOBJD> apfs = AvailableOBJDs;
-            btnSelectOBJD.Enabled = apfs.Count > 1;
-
-            Application.OpenForms[0].Cursor = System.Windows.Forms.Cursors.Default;
-
-            if (apfs.Count > 1 || apfs.Count == 0) btnSelectOBJD_Click(null, null);
-            else CurrentOBJD = apfs[0];
-
-            if (wrapper != null)
-            {
-                btnCommit.Enabled = wrapper.Changed;
-                this.ShowDialog();
-            }
-
-            return new SimPe.Plugin.ToolResult(changed, false);
-        }
-
-        bool ITool.IsEnabled(SimPe.Interfaces.Files.IPackedFileDescriptor pfd, SimPe.Interfaces.Files.IPackageFile package)
-        {
-            return true;//AvailableOBJDs.Count > 0;
-        }
-
-        #endregion
-
-        #region IToolPlugin Members
-
-        string IToolPlugin.ToString()
-        {
-            return L.Get("pjCOBJDTool");
-        }
-
-        #endregion
-
-
-        private void btnSelectOBJD_Click(object sender, EventArgs e)
-        {
-            cOBJDChooser coc = new cOBJDChooser();
-            DialogResult dr = coc.Execute(AvailableOBJDs);
-            if (dr == DialogResult.OK && coc.Value != null)
-                CurrentOBJD = coc.Value;
-            coc.Dispose();
-        }
+        }                      
 
         private void btnCommit_Click(object sender, EventArgs e)
         {
@@ -538,7 +477,7 @@ namespace pjOBJDTool
             LoadEPFlags();
         }
 
-        private void cOBJDTool_FormClosing(object sender, FormClosingEventArgs e)
+        public void OnFormClosing(object sender, FormClosingEventArgs e)
         {
             CurrentOBJD = null;
             e.Cancel = CurrentOBJD != null;

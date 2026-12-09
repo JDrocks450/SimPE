@@ -112,25 +112,25 @@
     <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="label1.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Right</value>
   </data>
-  <assembly alias="mscorlib" name="mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="label1.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="label1.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="label1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>8, 8</value>
+    <value>8, 6</value>
   </data>
   <data name="label1.Size" type="System.Drawing.Size, System.Drawing">
     <value>72, 13</value>
@@ -145,7 +145,7 @@
     <value>label1</value>
   </data>
   <data name="&gt;&gt;label1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label1.Parent" xml:space="preserve">
     <value>tlpOBJDCTSS</value>
@@ -157,7 +157,7 @@
     <value>Left</value>
   </data>
   <data name="tbOBJDName.Location" type="System.Drawing.Point, System.Drawing">
-    <value>86, 4</value>
+    <value>86, 3</value>
   </data>
   <data name="tbOBJDName.MaxLength" type="System.Int32, mscorlib">
     <value>64</value>
@@ -175,7 +175,7 @@
     <value>tbOBJDName</value>
   </data>
   <data name="&gt;&gt;tbOBJDName.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbOBJDName.Parent" xml:space="preserve">
     <value>tlpOBJDCTSS</value>
@@ -193,7 +193,7 @@
     <value>NoControl</value>
   </data>
   <data name="label2.Location" type="System.Drawing.Point, System.Drawing">
-    <value>348, 8</value>
+    <value>348, 6</value>
   </data>
   <data name="label2.Size" type="System.Drawing.Size, System.Drawing">
     <value>39, 13</value>
@@ -208,7 +208,7 @@
     <value>label2</value>
   </data>
   <data name="&gt;&gt;label2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label2.Parent" xml:space="preserve">
     <value>tlpOBJDCTSS</value>
@@ -220,7 +220,7 @@
     <value>Left</value>
   </data>
   <data name="tbOBJDGroup.Location" type="System.Drawing.Point, System.Drawing">
-    <value>393, 4</value>
+    <value>393, 3</value>
   </data>
   <data name="tbOBJDGroup.Size" type="System.Drawing.Size, System.Drawing">
     <value>83, 20</value>
@@ -238,7 +238,7 @@
     <value>tbOBJDGroup</value>
   </data>
   <data name="&gt;&gt;tbOBJDGroup.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbOBJDGroup.Parent" xml:space="preserve">
     <value>tlpOBJDCTSS</value>
@@ -256,7 +256,7 @@
     <value>NoControl</value>
   </data>
   <data name="label3.Location" type="System.Drawing.Point, System.Drawing">
-    <value>512, 8</value>
+    <value>512, 6</value>
   </data>
   <data name="label3.Size" type="System.Drawing.Size, System.Drawing">
     <value>51, 13</value>
@@ -271,7 +271,7 @@
     <value>label3</value>
   </data>
   <data name="&gt;&gt;label3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label3.Parent" xml:space="preserve">
     <value>tlpOBJDCTSS</value>
@@ -283,7 +283,7 @@
     <value>Left</value>
   </data>
   <data name="tbOBJDInstance.Location" type="System.Drawing.Point, System.Drawing">
-    <value>569, 4</value>
+    <value>569, 3</value>
   </data>
   <data name="tbOBJDInstance.Size" type="System.Drawing.Size, System.Drawing">
     <value>83, 20</value>
@@ -301,7 +301,7 @@
     <value>tbOBJDInstance</value>
   </data>
   <data name="&gt;&gt;tbOBJDInstance.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbOBJDInstance.Parent" xml:space="preserve">
     <value>tlpOBJDCTSS</value>
@@ -319,7 +319,7 @@
     <value>NoControl</value>
   </data>
   <data name="label4.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 36</value>
+    <value>3, 33</value>
   </data>
   <data name="label4.Size" type="System.Drawing.Size, System.Drawing">
     <value>77, 13</value>
@@ -334,7 +334,7 @@
     <value>label4</value>
   </data>
   <data name="&gt;&gt;label4.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label4.Parent" xml:space="preserve">
     <value>tlpOBJDCTSS</value>
@@ -352,7 +352,7 @@
     <value>NoControl</value>
   </data>
   <data name="label5.Location" type="System.Drawing.Point, System.Drawing">
-    <value>17, 64</value>
+    <value>17, 61</value>
   </data>
   <data name="label5.Size" type="System.Drawing.Size, System.Drawing">
     <value>63, 13</value>
@@ -367,7 +367,7 @@
     <value>label5</value>
   </data>
   <data name="&gt;&gt;label5.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label5.Parent" xml:space="preserve">
     <value>tlpOBJDCTSS</value>
@@ -385,7 +385,7 @@
     <value>NoControl</value>
   </data>
   <data name="label6.Location" type="System.Drawing.Point, System.Drawing">
-    <value>488, 36</value>
+    <value>488, 33</value>
   </data>
   <data name="label6.Size" type="System.Drawing.Size, System.Drawing">
     <value>75, 13</value>
@@ -400,7 +400,7 @@
     <value>label6</value>
   </data>
   <data name="&gt;&gt;label6.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label6.Parent" xml:space="preserve">
     <value>tlpOBJDCTSS</value>
@@ -418,7 +418,7 @@
     <value>NoControl</value>
   </data>
   <data name="label21.Location" type="System.Drawing.Point, System.Drawing">
-    <value>482, 64</value>
+    <value>482, 61</value>
   </data>
   <data name="label21.Size" type="System.Drawing.Size, System.Drawing">
     <value>81, 13</value>
@@ -433,7 +433,7 @@
     <value>label21</value>
   </data>
   <data name="&gt;&gt;label21.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label21.Parent" xml:space="preserve">
     <value>tlpOBJDCTSS</value>
@@ -445,7 +445,7 @@
     <value>Left</value>
   </data>
   <data name="tbCTSSInstance.Location" type="System.Drawing.Point, System.Drawing">
-    <value>569, 60</value>
+    <value>569, 57</value>
   </data>
   <data name="tbCTSSInstance.MaxLength" type="System.Int32, mscorlib">
     <value>6</value>
@@ -466,13 +466,16 @@
     <value>tbCTSSInstance</value>
   </data>
   <data name="&gt;&gt;tbCTSSInstance.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbCTSSInstance.Parent" xml:space="preserve">
     <value>tlpOBJDCTSS</value>
   </data>
   <data name="&gt;&gt;tbCTSSInstance.ZOrder" xml:space="preserve">
     <value>0</value>
+  </data>
+  <data name="tabControl1.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Bottom, Left, Right</value>
   </data>
   <data name="flpTabPage1.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -523,7 +526,7 @@
     <value>label7</value>
   </data>
   <data name="&gt;&gt;label7.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label7.Parent" xml:space="preserve">
     <value>tlpValue</value>
@@ -559,7 +562,7 @@
     <value>label8</value>
   </data>
   <data name="&gt;&gt;label8.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label8.Parent" xml:space="preserve">
     <value>tlpValue</value>
@@ -595,7 +598,7 @@
     <value>label9</value>
   </data>
   <data name="&gt;&gt;label9.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label9.Parent" xml:space="preserve">
     <value>tlpValue</value>
@@ -631,7 +634,7 @@
     <value>label10</value>
   </data>
   <data name="&gt;&gt;label10.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label10.Parent" xml:space="preserve">
     <value>tlpValue</value>
@@ -667,7 +670,7 @@
     <value>label11</value>
   </data>
   <data name="&gt;&gt;label11.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label11.Parent" xml:space="preserve">
     <value>tlpValue</value>
@@ -703,7 +706,7 @@
     <value>label12</value>
   </data>
   <data name="&gt;&gt;label12.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label12.Parent" xml:space="preserve">
     <value>tlpValue</value>
@@ -736,7 +739,7 @@
     <value>tbPrice</value>
   </data>
   <data name="&gt;&gt;tbPrice.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbPrice.Parent" xml:space="preserve">
     <value>tlpValue</value>
@@ -769,7 +772,7 @@
     <value>tbSalePrice</value>
   </data>
   <data name="&gt;&gt;tbSalePrice.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbSalePrice.Parent" xml:space="preserve">
     <value>tlpValue</value>
@@ -802,7 +805,7 @@
     <value>tbInitialDep</value>
   </data>
   <data name="&gt;&gt;tbInitialDep.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbInitialDep.Parent" xml:space="preserve">
     <value>tlpValue</value>
@@ -835,7 +838,7 @@
     <value>tbDailyDep</value>
   </data>
   <data name="&gt;&gt;tbDailyDep.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbDailyDep.Parent" xml:space="preserve">
     <value>tlpValue</value>
@@ -868,7 +871,7 @@
     <value>tbDepLimit</value>
   </data>
   <data name="&gt;&gt;tbDepLimit.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbDepLimit.Parent" xml:space="preserve">
     <value>tlpValue</value>
@@ -898,7 +901,7 @@
     <value>ckbSelfDep</value>
   </data>
   <data name="&gt;&gt;ckbSelfDep.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;ckbSelfDep.Parent" xml:space="preserve">
     <value>tlpValue</value>
@@ -922,7 +925,7 @@
     <value>tlpValue</value>
   </data>
   <data name="&gt;&gt;tlpValue.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TableLayoutPanel, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TableLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tlpValue.Parent" xml:space="preserve">
     <value>gbValue</value>
@@ -949,7 +952,7 @@
     <value>gbValue</value>
   </data>
   <data name="&gt;&gt;gbValue.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;gbValue.Parent" xml:space="preserve">
     <value>flpTabPage1</value>
@@ -1000,7 +1003,7 @@
     <value>label15</value>
   </data>
   <data name="&gt;&gt;label15.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label15.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1030,7 +1033,7 @@
     <value>tbMotive1</value>
   </data>
   <data name="&gt;&gt;tbMotive1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbMotive1.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1060,7 +1063,7 @@
     <value>tbMotive2</value>
   </data>
   <data name="&gt;&gt;tbMotive2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbMotive2.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1090,7 +1093,7 @@
     <value>tbMotive3</value>
   </data>
   <data name="&gt;&gt;tbMotive3.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbMotive3.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1120,7 +1123,7 @@
     <value>tbMotive4</value>
   </data>
   <data name="&gt;&gt;tbMotive4.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbMotive4.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1150,7 +1153,7 @@
     <value>tbMotive5</value>
   </data>
   <data name="&gt;&gt;tbMotive5.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbMotive5.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1180,7 +1183,7 @@
     <value>tbMotive6</value>
   </data>
   <data name="&gt;&gt;tbMotive6.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbMotive6.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1216,7 +1219,7 @@
     <value>label16</value>
   </data>
   <data name="&gt;&gt;label16.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label16.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1252,7 +1255,7 @@
     <value>label17</value>
   </data>
   <data name="&gt;&gt;label17.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label17.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1288,7 +1291,7 @@
     <value>label18</value>
   </data>
   <data name="&gt;&gt;label18.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label18.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1324,7 +1327,7 @@
     <value>label19</value>
   </data>
   <data name="&gt;&gt;label19.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label19.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1360,7 +1363,7 @@
     <value>label20</value>
   </data>
   <data name="&gt;&gt;label20.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label20.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1396,7 +1399,7 @@
     <value>label13</value>
   </data>
   <data name="&gt;&gt;label13.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label13.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1432,7 +1435,7 @@
     <value>label14</value>
   </data>
   <data name="&gt;&gt;label14.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label14.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1462,7 +1465,7 @@
     <value>tbMotive7</value>
   </data>
   <data name="&gt;&gt;tbMotive7.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbMotive7.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1492,7 +1495,7 @@
     <value>tbMotive8</value>
   </data>
   <data name="&gt;&gt;tbMotive8.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbMotive8.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1528,7 +1531,7 @@
     <value>label22</value>
   </data>
   <data name="&gt;&gt;label22.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label22.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1564,7 +1567,7 @@
     <value>label23</value>
   </data>
   <data name="&gt;&gt;label23.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label23.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1594,7 +1597,7 @@
     <value>tbMotive9</value>
   </data>
   <data name="&gt;&gt;tbMotive9.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbMotive9.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1624,7 +1627,7 @@
     <value>tbMotiveA</value>
   </data>
   <data name="&gt;&gt;tbMotiveA.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbMotiveA.Parent" xml:space="preserve">
     <value>tlpMotiveRs</value>
@@ -1648,7 +1651,7 @@
     <value>tlpMotiveRs</value>
   </data>
   <data name="&gt;&gt;tlpMotiveRs.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TableLayoutPanel, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TableLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tlpMotiveRs.Parent" xml:space="preserve">
     <value>gbMotiveRs</value>
@@ -1675,7 +1678,7 @@
     <value>gbMotiveRs</value>
   </data>
   <data name="&gt;&gt;gbMotiveRs.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;gbMotiveRs.Parent" xml:space="preserve">
     <value>flpTabPage1</value>
@@ -1717,7 +1720,7 @@
     <value>radioButton16</value>
   </data>
   <data name="&gt;&gt;radioButton16.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;radioButton16.Parent" xml:space="preserve">
     <value>flpValidEPs1</value>
@@ -1747,7 +1750,7 @@
     <value>radioButton1</value>
   </data>
   <data name="&gt;&gt;radioButton1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;radioButton1.Parent" xml:space="preserve">
     <value>flpValidEPs1</value>
@@ -1771,7 +1774,7 @@
     <value>flpValidEPs1</value>
   </data>
   <data name="&gt;&gt;flpValidEPs1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;flpValidEPs1.Parent" xml:space="preserve">
     <value>gbValidEPs1</value>
@@ -1795,7 +1798,7 @@
     <value>gbValidEPs1</value>
   </data>
   <data name="&gt;&gt;gbValidEPs1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;gbValidEPs1.Parent" xml:space="preserve">
     <value>flpTabPage1</value>
@@ -1837,7 +1840,7 @@
     <value>radioButton32</value>
   </data>
   <data name="&gt;&gt;radioButton32.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;radioButton32.Parent" xml:space="preserve">
     <value>flpValidEPs2</value>
@@ -1867,7 +1870,7 @@
     <value>radioButton2</value>
   </data>
   <data name="&gt;&gt;radioButton2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.RadioButton, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;radioButton2.Parent" xml:space="preserve">
     <value>flpValidEPs2</value>
@@ -1891,7 +1894,7 @@
     <value>flpValidEPs2</value>
   </data>
   <data name="&gt;&gt;flpValidEPs2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;flpValidEPs2.Parent" xml:space="preserve">
     <value>gbValidEPs2</value>
@@ -1915,7 +1918,7 @@
     <value>gbValidEPs2</value>
   </data>
   <data name="&gt;&gt;gbValidEPs2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;gbValidEPs2.Parent" xml:space="preserve">
     <value>flpTabPage1</value>
@@ -1936,7 +1939,7 @@
     <value>flpTabPage1</value>
   </data>
   <data name="&gt;&gt;flpTabPage1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;flpTabPage1.Parent" xml:space="preserve">
     <value>tabPage1</value>
@@ -1963,7 +1966,7 @@
     <value>tabPage1</value>
   </data>
   <data name="&gt;&gt;tabPage1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tabPage1.Parent" xml:space="preserve">
     <value>tabControl1</value>
@@ -1985,12 +1988,13 @@
   </data>
   <data name="lbcRoom.Labels" mimetype="application/x-microsoft.net.object.binary.base64">
     <value>
-        AAEAAAD/////AQAAAAAAAAAEAQAAAH9TeXN0ZW0uQ29sbGVjdGlvbnMuR2VuZXJpYy5MaXN0YDFbW1N5
-        c3RlbS5TdHJpbmcsIG1zY29ybGliLCBWZXJzaW9uPTIuMC4wLjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVi
-        bGljS2V5VG9rZW49Yjc3YTVjNTYxOTM0ZTA4OV1dAwAAAAZfaXRlbXMFX3NpemUIX3ZlcnNpb24GAAAI
-        CAkCAAAAEAAAABAAAAARAgAAABAAAAAGAwAAAAEwBgQAAAABMQYFAAAAATIGBgAAAAEzBgcAAAABNAYI
-        AAAAATUGCQAAAAE2BgoAAAABNwYLAAAAATgGDAAAAAE5Bg0AAAACMTAGDgAAAAIxMQYPAAAAAjEyBhAA
-        AAACMTMGEQAAAAIxNAYSAAAAAjE1Cw==
+        AAEAAAD/////AQAAAAAAAAAMAgAAAJoBbXNjb3JsaWIsIFZlcnNpb249NC4wLjAuMCwgQ3VsdHVyZT1u
+        ZXV0cmFsLCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5XV0sIG1zY29ybGliLCBWZXJzaW9u
+        PTQuMC4wLjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49Yjc3YTVjNTYxOTM0ZTA4OQUB
+        AAAAMFN5c3RlbS5Db2xsZWN0aW9ucy5HZW5lcmljLkxpc3RgMVtbU3lzdGVtLlN0cmluZwMAAAAGX2l0
+        ZW1zBV9zaXplCF92ZXJzaW9uBgAACAgCAAAACQMAAAAQAAAAEAAAABEDAAAAEAAAAAYEAAAAATAGBQAA
+        AAExBgYAAAABMgYHAAAAATMGCAAAAAE0BgkAAAABNQYKAAAAATYGCwAAAAE3BgwAAAABOAYNAAAAATkG
+        DgAAAAIxMAYPAAAAAjExBhAAAAACMTIGEQAAAAIxMwYSAAAAAjE0BhMAAAACMTUL
 </value>
   </data>
   <data name="lbcRoom.Location" type="System.Drawing.Point, System.Drawing">
@@ -2012,7 +2016,7 @@
     <value>lbcRoom</value>
   </data>
   <data name="&gt;&gt;lbcRoom.Type" xml:space="preserve">
-    <value>System.Windows.Forms.LabelledBoolsetControl, pjse.SystemClasses, Version=1.0.3269.25682, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.LabelledBoolsetControl, pjse.SystemClasses, Version=1.0.9837.39609, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;lbcRoom.Parent" xml:space="preserve">
     <value>gbRoomSort</value>
@@ -2036,7 +2040,7 @@
     <value>gbRoomSort</value>
   </data>
   <data name="&gt;&gt;gbRoomSort.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;gbRoomSort.Parent" xml:space="preserve">
     <value>flpTabPage2</value>
@@ -2052,12 +2056,13 @@
   </data>
   <data name="lbcFunction.Labels" mimetype="application/x-microsoft.net.object.binary.base64">
     <value>
-        AAEAAAD/////AQAAAAAAAAAEAQAAAH9TeXN0ZW0uQ29sbGVjdGlvbnMuR2VuZXJpYy5MaXN0YDFbW1N5
-        c3RlbS5TdHJpbmcsIG1zY29ybGliLCBWZXJzaW9uPTIuMC4wLjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVi
-        bGljS2V5VG9rZW49Yjc3YTVjNTYxOTM0ZTA4OV1dAwAAAAZfaXRlbXMFX3NpemUIX3ZlcnNpb24GAAAI
-        CAkCAAAAEAAAABAAAAARAgAAABAAAAAGAwAAAAEwBgQAAAABMQYFAAAAATIGBgAAAAEzBgcAAAABNAYI
-        AAAAATUGCQAAAAE2BgoAAAABNwYLAAAAATgGDAAAAAE5Bg0AAAACMTAGDgAAAAIxMQYPAAAAAjEyBhAA
-        AAACMTMGEQAAAAIxNAYSAAAAAjE1Cw==
+        AAEAAAD/////AQAAAAAAAAAMAgAAAJoBbXNjb3JsaWIsIFZlcnNpb249NC4wLjAuMCwgQ3VsdHVyZT1u
+        ZXV0cmFsLCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5XV0sIG1zY29ybGliLCBWZXJzaW9u
+        PTQuMC4wLjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49Yjc3YTVjNTYxOTM0ZTA4OQUB
+        AAAAMFN5c3RlbS5Db2xsZWN0aW9ucy5HZW5lcmljLkxpc3RgMVtbU3lzdGVtLlN0cmluZwMAAAAGX2l0
+        ZW1zBV9zaXplCF92ZXJzaW9uBgAACAgCAAAACQMAAAAQAAAAEAAAABEDAAAAEAAAAAYEAAAAATAGBQAA
+        AAExBgYAAAABMgYHAAAAATMGCAAAAAE0BgkAAAABNQYKAAAAATYGCwAAAAE3BgwAAAABOAYNAAAAATkG
+        DgAAAAIxMAYPAAAAAjExBhAAAAACMTIGEQAAAAIxMwYSAAAAAjE0BhMAAAACMTUL
 </value>
   </data>
   <data name="lbcFunction.Location" type="System.Drawing.Point, System.Drawing">
@@ -2073,7 +2078,7 @@
     <value>lbcFunction</value>
   </data>
   <data name="&gt;&gt;lbcFunction.Type" xml:space="preserve">
-    <value>System.Windows.Forms.LabelledBoolsetControl, pjse.SystemClasses, Version=1.0.3269.25682, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.LabelledBoolsetControl, pjse.SystemClasses, Version=1.0.9837.39609, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;lbcFunction.Parent" xml:space="preserve">
     <value>gbFuncSort</value>
@@ -2094,7 +2099,7 @@
     <value>cbFunction</value>
   </data>
   <data name="&gt;&gt;cbFunction.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;cbFunction.Parent" xml:space="preserve">
     <value>gbFuncSort</value>
@@ -2118,7 +2123,7 @@
     <value>gbFuncSort</value>
   </data>
   <data name="&gt;&gt;gbFuncSort.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;gbFuncSort.Parent" xml:space="preserve">
     <value>flpTabPage2</value>
@@ -2134,12 +2139,13 @@
   </data>
   <data name="lbcBuild.Labels" mimetype="application/x-microsoft.net.object.binary.base64">
     <value>
-        AAEAAAD/////AQAAAAAAAAAEAQAAAH9TeXN0ZW0uQ29sbGVjdGlvbnMuR2VuZXJpYy5MaXN0YDFbW1N5
-        c3RlbS5TdHJpbmcsIG1zY29ybGliLCBWZXJzaW9uPTIuMC4wLjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVi
-        bGljS2V5VG9rZW49Yjc3YTVjNTYxOTM0ZTA4OV1dAwAAAAZfaXRlbXMFX3NpemUIX3ZlcnNpb24GAAAI
-        CAkCAAAAEAAAABAAAAARAgAAABAAAAAGAwAAAAEwBgQAAAABMQYFAAAAATIGBgAAAAEzBgcAAAABNAYI
-        AAAAATUGCQAAAAE2BgoAAAABNwYLAAAAATgGDAAAAAE5Bg0AAAACMTAGDgAAAAIxMQYPAAAAAjEyBhAA
-        AAACMTMGEQAAAAIxNAYSAAAAAjE1Cw==
+        AAEAAAD/////AQAAAAAAAAAMAgAAAJoBbXNjb3JsaWIsIFZlcnNpb249NC4wLjAuMCwgQ3VsdHVyZT1u
+        ZXV0cmFsLCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5XV0sIG1zY29ybGliLCBWZXJzaW9u
+        PTQuMC4wLjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49Yjc3YTVjNTYxOTM0ZTA4OQUB
+        AAAAMFN5c3RlbS5Db2xsZWN0aW9ucy5HZW5lcmljLkxpc3RgMVtbU3lzdGVtLlN0cmluZwMAAAAGX2l0
+        ZW1zBV9zaXplCF92ZXJzaW9uBgAACAgCAAAACQMAAAAQAAAAEAAAABEDAAAAEAAAAAYEAAAAATAGBQAA
+        AAExBgYAAAABMgYHAAAAATMGCAAAAAE0BgkAAAABNQYKAAAAATYGCwAAAAE3BgwAAAABOAYNAAAAATkG
+        DgAAAAIxMAYPAAAAAjExBhAAAAACMTIGEQAAAAIxMwYSAAAAAjE0BhMAAAACMTUL
 </value>
   </data>
   <data name="lbcBuild.Location" type="System.Drawing.Point, System.Drawing">
@@ -2155,7 +2161,7 @@
     <value>lbcBuild</value>
   </data>
   <data name="&gt;&gt;lbcBuild.Type" xml:space="preserve">
-    <value>System.Windows.Forms.LabelledBoolsetControl, pjse.SystemClasses, Version=1.0.3269.25682, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.LabelledBoolsetControl, pjse.SystemClasses, Version=1.0.9837.39609, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;lbcBuild.Parent" xml:space="preserve">
     <value>gbBuildSort</value>
@@ -2176,7 +2182,7 @@
     <value>cbBuild</value>
   </data>
   <data name="&gt;&gt;cbBuild.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;cbBuild.Parent" xml:space="preserve">
     <value>gbBuildSort</value>
@@ -2200,7 +2206,7 @@
     <value>gbBuildSort</value>
   </data>
   <data name="&gt;&gt;gbBuildSort.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;gbBuildSort.Parent" xml:space="preserve">
     <value>flpTabPage2</value>
@@ -2216,12 +2222,13 @@
   </data>
   <data name="lbcCommunity.Labels" mimetype="application/x-microsoft.net.object.binary.base64">
     <value>
-        AAEAAAD/////AQAAAAAAAAAEAQAAAH9TeXN0ZW0uQ29sbGVjdGlvbnMuR2VuZXJpYy5MaXN0YDFbW1N5
-        c3RlbS5TdHJpbmcsIG1zY29ybGliLCBWZXJzaW9uPTIuMC4wLjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVi
-        bGljS2V5VG9rZW49Yjc3YTVjNTYxOTM0ZTA4OV1dAwAAAAZfaXRlbXMFX3NpemUIX3ZlcnNpb24GAAAI
-        CAkCAAAAEAAAABAAAAARAgAAABAAAAAGAwAAAAEwBgQAAAABMQYFAAAAATIGBgAAAAEzBgcAAAABNAYI
-        AAAAATUGCQAAAAE2BgoAAAABNwYLAAAAATgGDAAAAAE5Bg0AAAACMTAGDgAAAAIxMQYPAAAAAjEyBhAA
-        AAACMTMGEQAAAAIxNAYSAAAAAjE1Cw==
+        AAEAAAD/////AQAAAAAAAAAMAgAAAJoBbXNjb3JsaWIsIFZlcnNpb249NC4wLjAuMCwgQ3VsdHVyZT1u
+        ZXV0cmFsLCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRlMDg5XV0sIG1zY29ybGliLCBWZXJzaW9u
+        PTQuMC4wLjAsIEN1bHR1cmU9bmV1dHJhbCwgUHVibGljS2V5VG9rZW49Yjc3YTVjNTYxOTM0ZTA4OQUB
+        AAAAMFN5c3RlbS5Db2xsZWN0aW9ucy5HZW5lcmljLkxpc3RgMVtbU3lzdGVtLlN0cmluZwMAAAAGX2l0
+        ZW1zBV9zaXplCF92ZXJzaW9uBgAACAgCAAAACQMAAAAQAAAAEAAAABEDAAAAEAAAAAYEAAAAATAGBQAA
+        AAExBgYAAAABMgYHAAAAATMGCAAAAAE0BgkAAAABNQYKAAAAATYGCwAAAAE3BgwAAAABOAYNAAAAATkG
+        DgAAAAIxMAYPAAAAAjExBhAAAAACMTIGEQAAAAIxMwYSAAAAAjE0BhMAAAACMTUL
 </value>
   </data>
   <data name="lbcCommunity.Location" type="System.Drawing.Point, System.Drawing">
@@ -2243,7 +2250,7 @@
     <value>lbcCommunity</value>
   </data>
   <data name="&gt;&gt;lbcCommunity.Type" xml:space="preserve">
-    <value>System.Windows.Forms.LabelledBoolsetControl, pjse.SystemClasses, Version=1.0.3269.25682, Culture=neutral, PublicKeyToken=null</value>
+    <value>System.Windows.Forms.LabelledBoolsetControl, pjse.SystemClasses, Version=1.0.9837.39609, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;lbcCommunity.Parent" xml:space="preserve">
     <value>gbCommSort</value>
@@ -2267,7 +2274,7 @@
     <value>gbCommSort</value>
   </data>
   <data name="&gt;&gt;gbCommSort.Type" xml:space="preserve">
-    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.GroupBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;gbCommSort.Parent" xml:space="preserve">
     <value>flpTabPage2</value>
@@ -2288,7 +2295,7 @@
     <value>flpTabPage2</value>
   </data>
   <data name="&gt;&gt;flpTabPage2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.FlowLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;flpTabPage2.Parent" xml:space="preserve">
     <value>tabPage2</value>
@@ -2315,7 +2322,7 @@
     <value>tabPage2</value>
   </data>
   <data name="&gt;&gt;tabPage2.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TabPage, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tabPage2.Parent" xml:space="preserve">
     <value>tabControl1</value>
@@ -2336,13 +2343,16 @@
     <value>tabControl1</value>
   </data>
   <data name="&gt;&gt;tabControl1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TabControl, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TabControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tabControl1.Parent" xml:space="preserve">
     <value>$this</value>
   </data>
   <data name="&gt;&gt;tabControl1.ZOrder" xml:space="preserve">
     <value>1</value>
+  </data>
+  <data name="tlpOBJDCTSS.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
+    <value>Top, Left, Right</value>
   </data>
   <data name="tlpOBJDCTSS.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -2357,7 +2367,7 @@
     <value>Left</value>
   </data>
   <data name="tbCTSSName.Location" type="System.Drawing.Point, System.Drawing">
-    <value>86, 32</value>
+    <value>86, 29</value>
   </data>
   <data name="tbCTSSName.MaxLength" type="System.Int32, mscorlib">
     <value>64</value>
@@ -2375,7 +2385,7 @@
     <value>tbCTSSName</value>
   </data>
   <data name="&gt;&gt;tbCTSSName.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbCTSSName.Parent" xml:space="preserve">
     <value>tlpOBJDCTSS</value>
@@ -2387,7 +2397,7 @@
     <value>Left</value>
   </data>
   <data name="tbCTSSDesc.Location" type="System.Drawing.Point, System.Drawing">
-    <value>86, 60</value>
+    <value>86, 57</value>
   </data>
   <data name="tbCTSSDesc.MaxLength" type="System.Int32, mscorlib">
     <value>64</value>
@@ -2405,7 +2415,7 @@
     <value>tbCTSSDesc</value>
   </data>
   <data name="&gt;&gt;tbCTSSDesc.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbCTSSDesc.Parent" xml:space="preserve">
     <value>tlpOBJDCTSS</value>
@@ -2420,7 +2430,7 @@
     <value>NoControl</value>
   </data>
   <data name="btnCommit.Location" type="System.Drawing.Point, System.Drawing">
-    <value>658, 59</value>
+    <value>658, 56</value>
   </data>
   <data name="btnCommit.Size" type="System.Drawing.Size, System.Drawing">
     <value>75, 23</value>
@@ -2435,40 +2445,13 @@
     <value>btnCommit</value>
   </data>
   <data name="&gt;&gt;btnCommit.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCommit.Parent" xml:space="preserve">
     <value>tlpOBJDCTSS</value>
   </data>
   <data name="&gt;&gt;btnCommit.ZOrder" xml:space="preserve">
     <value>13</value>
-  </data>
-  <data name="btnSelectOBJD.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="btnSelectOBJD.Location" type="System.Drawing.Point, System.Drawing">
-    <value>658, 3</value>
-  </data>
-  <data name="btnSelectOBJD.Size" type="System.Drawing.Size, System.Drawing">
-    <value>75, 23</value>
-  </data>
-  <data name="btnSelectOBJD.TabIndex" type="System.Int32, mscorlib">
-    <value>15</value>
-  </data>
-  <data name="btnSelectOBJD.Text" xml:space="preserve">
-    <value>Select...</value>
-  </data>
-  <data name="&gt;&gt;btnSelectOBJD.Name" xml:space="preserve">
-    <value>btnSelectOBJD</value>
-  </data>
-  <data name="&gt;&gt;btnSelectOBJD.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;btnSelectOBJD.Parent" xml:space="preserve">
-    <value>tlpOBJDCTSS</value>
-  </data>
-  <data name="&gt;&gt;btnSelectOBJD.ZOrder" xml:space="preserve">
-    <value>14</value>
   </data>
   <data name="cbOBJDvsn.Items" xml:space="preserve">
     <value>0x008b</value>
@@ -2480,7 +2463,7 @@
     <value>0x008d</value>
   </data>
   <data name="cbOBJDvsn.Location" type="System.Drawing.Point, System.Drawing">
-    <value>569, 32</value>
+    <value>569, 29</value>
   </data>
   <data name="cbOBJDvsn.Size" type="System.Drawing.Size, System.Drawing">
     <value>69, 21</value>
@@ -2492,13 +2475,13 @@
     <value>cbOBJDvsn</value>
   </data>
   <data name="&gt;&gt;cbOBJDvsn.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;cbOBJDvsn.Parent" xml:space="preserve">
     <value>tlpOBJDCTSS</value>
   </data>
   <data name="&gt;&gt;cbOBJDvsn.ZOrder" xml:space="preserve">
-    <value>15</value>
+    <value>14</value>
   </data>
   <data name="tlpOBJDCTSS.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
@@ -2507,7 +2490,7 @@
     <value>3</value>
   </data>
   <data name="tlpOBJDCTSS.Size" type="System.Drawing.Size, System.Drawing">
-    <value>736, 85</value>
+    <value>736, 82</value>
   </data>
   <data name="tlpOBJDCTSS.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -2516,7 +2499,7 @@
     <value>tlpOBJDCTSS</value>
   </data>
   <data name="&gt;&gt;tlpOBJDCTSS.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TableLayoutPanel, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TableLayoutPanel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tlpOBJDCTSS.Parent" xml:space="preserve">
     <value>$this</value>
@@ -2525,27 +2508,21 @@
     <value>0</value>
   </data>
   <data name="tlpOBJDCTSS.LayoutSettings" type="System.Windows.Forms.TableLayoutSettings, System.Windows.Forms">
-    <value>&lt;?xml version="1.0" encoding="utf-16"?&gt;&lt;TableLayoutSettings&gt;&lt;Controls&gt;&lt;Control Name="tbCTSSInstance" Row="2" RowSpan="1" Column="5" ColumnSpan="1" /&gt;&lt;Control Name="label21" Row="2" RowSpan="1" Column="4" ColumnSpan="1" /&gt;&lt;Control Name="label5" Row="2" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="label4" Row="1" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="tbOBJDInstance" Row="0" RowSpan="1" Column="5" ColumnSpan="1" /&gt;&lt;Control Name="label3" Row="0" RowSpan="1" Column="4" ColumnSpan="1" /&gt;&lt;Control Name="tbOBJDGroup" Row="0" RowSpan="1" Column="3" ColumnSpan="1" /&gt;&lt;Control Name="label2" Row="0" RowSpan="1" Column="2" ColumnSpan="1" /&gt;&lt;Control Name="tbOBJDName" Row="0" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;Control Name="label1" Row="0" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="label6" Row="1" RowSpan="1" Column="4" ColumnSpan="1" /&gt;&lt;Control Name="tbCTSSName" Row="1" RowSpan="1" Column="1" ColumnSpan="3" /&gt;&lt;Control Name="tbCTSSDesc" Row="2" RowSpan="1" Column="1" ColumnSpan="3" /&gt;&lt;Control Name="btnCommit" Row="2" RowSpan="1" Column="6" ColumnSpan="1" /&gt;&lt;Control Name="btnSelectOBJD" Row="0" RowSpan="1" Column="6" ColumnSpan="1" /&gt;&lt;Control Name="cbOBJDvsn" Row="1" RowSpan="1" Column="5" ColumnSpan="1" /&gt;&lt;/Controls&gt;&lt;Columns Styles="AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0" /&gt;&lt;Rows Styles="AutoSize,0,AutoSize,0,AutoSize,0" /&gt;&lt;/TableLayoutSettings&gt;</value>
+    <value>&lt;?xml version="1.0" encoding="utf-16"?&gt;&lt;TableLayoutSettings&gt;&lt;Controls&gt;&lt;Control Name="tbCTSSInstance" Row="2" RowSpan="1" Column="5" ColumnSpan="1" /&gt;&lt;Control Name="label21" Row="2" RowSpan="1" Column="4" ColumnSpan="1" /&gt;&lt;Control Name="label5" Row="2" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="label4" Row="1" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="tbOBJDInstance" Row="0" RowSpan="1" Column="5" ColumnSpan="1" /&gt;&lt;Control Name="label3" Row="0" RowSpan="1" Column="4" ColumnSpan="1" /&gt;&lt;Control Name="tbOBJDGroup" Row="0" RowSpan="1" Column="3" ColumnSpan="1" /&gt;&lt;Control Name="label2" Row="0" RowSpan="1" Column="2" ColumnSpan="1" /&gt;&lt;Control Name="tbOBJDName" Row="0" RowSpan="1" Column="1" ColumnSpan="1" /&gt;&lt;Control Name="label1" Row="0" RowSpan="1" Column="0" ColumnSpan="1" /&gt;&lt;Control Name="label6" Row="1" RowSpan="1" Column="4" ColumnSpan="1" /&gt;&lt;Control Name="tbCTSSName" Row="1" RowSpan="1" Column="1" ColumnSpan="3" /&gt;&lt;Control Name="tbCTSSDesc" Row="2" RowSpan="1" Column="1" ColumnSpan="3" /&gt;&lt;Control Name="btnCommit" Row="2" RowSpan="1" Column="6" ColumnSpan="1" /&gt;&lt;Control Name="cbOBJDvsn" Row="1" RowSpan="1" Column="5" ColumnSpan="1" /&gt;&lt;/Controls&gt;&lt;Columns Styles="AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0,AutoSize,0" /&gt;&lt;Rows Styles="AutoSize,0,AutoSize,0,AutoSize,0" /&gt;&lt;/TableLayoutSettings&gt;</value>
   </data>
-  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
     <value>6, 13</value>
   </data>
-  <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
+  <data name="$this.Size" type="System.Drawing.Size, System.Drawing">
     <value>738, 441</value>
-  </data>
-  <data name="$this.StartPosition" type="System.Windows.Forms.FormStartPosition, System.Windows.Forms">
-    <value>CenterParent</value>
-  </data>
-  <data name="$this.Text" xml:space="preserve">
-    <value>cOBJDTool</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>cOBJDTool</value>
   </data>
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.UserControl, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
 </root>
