@@ -1436,16 +1436,8 @@ namespace SimPe.PackedFiles.UserInterface
                     label.Click += delegate (object o, EventArgs ev)
                     {                        
                         //**hack to get the main window to update the package file after changing the GUIDs
-                        if (resources.Any())
-                        {
-                            var formsList = Application.OpenForms;
-                            for (int i = 0; i < formsList.Count; i++)
-                            {
-                                var f = formsList[i];
-                                if (f is ISimPEMainWindow wnd)
-                                    wnd.ChangePackageFile(new PackageArg(wrapper.Package, resources[(int)((LinkLabel)o).Tag], new ToolResult(true, false)));
-                            }
-                        }
+                        if (resources.Any())                        
+                            RemoteControl.OpenPackedFile(resources[(int)((LinkLabel)o).Tag], wrapper.Package);                                                    
                     };
                     JumplistPage.Controls.Add(label);
                 }                            

@@ -91,7 +91,7 @@
             this.Controls.Add(this.toolPage);
             this.Controls.Add(this.lbItems);
             this.Name = "cOBJDBrowserWindow";
-            this.Text = "cOBJDBrowserWindow";
+            this.Text = "Object Browser";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.cOBJDBrowserWindow_FormClosing);
             this.ResumeLayout(false);
             this.PerformLayout();

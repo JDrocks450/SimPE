@@ -33,7 +33,7 @@ namespace SimPe
 	/// <summary>
 	/// Zusammenfassung für MainForm.
 	/// </summary>
-	public partial class MainForm : System.Windows.Forms.Form, ISimPEMainWindow
+	public partial class MainForm : System.Windows.Forms.Form
 	{
 		
 
@@ -391,12 +391,11 @@ namespace SimPe
 
         private void ClosedToolPlugin(object sender, PackageArg pk) => ChangePackageFile(pk);
 
-		//bisquick
 		/// <summary>
 		/// Changes the currently selected file in the interface to the <paramref name="pk"/>
 		/// </summary>
 		/// <param name="pk"></param>
-        public void ChangePackageFile(ISimPEMainWindowPackageArg pk)
+        public void ChangePackageFile(PackageArg pk)
 		{
             try
             {
