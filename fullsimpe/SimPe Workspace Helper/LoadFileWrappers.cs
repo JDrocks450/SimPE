@@ -27,7 +27,7 @@ using SimPe.Interfaces.Files;
 
 namespace SimPe
 {
-	public class PackageArg : System.EventArgs, ISimPEMainWindowPackageArg
+	public class PackageArg : System.EventArgs
 	{
 		Interfaces.Files.IPackageFile package;
 		public Interfaces.Files.IPackageFile Package 
