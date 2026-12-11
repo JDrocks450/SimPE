@@ -162,6 +162,9 @@ namespace SimPe.Plugin
 		/// </summary>
 		private System.ComponentModel.Container components = null;
 
+        /// <summary>
+        /// WARNING: This needs to be reworked to use a newer standard like SharpDX because this is a disaster. Remove reference to mixed-mode DirectX legacy api as soon as possible.
+        /// </summary>
 		internal fGeometryDataContainer()
 		{
 			//

@@ -11,7 +11,7 @@ namespace SimPe.Plugin.Gmdc
 	/// </summary>
 	class GenericImportForm : System.Windows.Forms.Form
 	{
-		private SteepValley.Windows.Forms.XPGradientPanel xpGradientPanel1;
+		private System.Windows.Forms.Panel xpGradientPanel1;
 		private System.ComponentModel.IContainer components;
 		private System.Windows.Forms.ListViewEx lvmesh;
 		private System.Windows.Forms.ImageList imageList1;
@@ -21,18 +21,15 @@ namespace SimPe.Plugin.Gmdc
 		private System.Windows.Forms.ColumnHeader chFaces;
 		private System.Windows.Forms.ColumnHeader chVertices;
 		private System.Windows.Forms.ColumnHeader chImportEnvelope;
-		private SteepValley.Windows.Forms.XPLine xpLine1;
 		private System.Windows.Forms.Label label1;
 		private System.Windows.Forms.ColumnHeader chJointCount;
 		private System.Windows.Forms.Label label2;
-		private SteepValley.Windows.Forms.XPLine xpLine2;
 		private System.Windows.Forms.ListViewEx lvbones;
 		private System.Windows.Forms.ColumnHeader clBoneName;
 		private System.Windows.Forms.ColumnHeader clBoneAction;
 		private System.Windows.Forms.ColumnHeader clImportBone;
 		private System.Windows.Forms.ColumnHeader clAssignedVertices;
 		private System.Windows.Forms.Label label3;
-		private SteepValley.Windows.Forms.XPLine xpLine3;
 		private System.Windows.Forms.Panel panel1;
 		private System.Windows.Forms.Button button1;
 		private Ambertation.Windows.Forms.TransparentCheckBox cbClear;
@@ -83,12 +80,11 @@ namespace SimPe.Plugin.Gmdc
 		{
 			this.components = new System.ComponentModel.Container();
 			System.Resources.ResourceManager resources = new System.Resources.ResourceManager(typeof(GenericImportForm));
-			this.xpGradientPanel1 = new SteepValley.Windows.Forms.XPGradientPanel();
+			this.xpGradientPanel1 = new System.Windows.Forms.Panel();
 			this.panel1 = new System.Windows.Forms.Panel();
 			this.cbClear = new Ambertation.Windows.Forms.TransparentCheckBox();
 			this.button1 = new System.Windows.Forms.Button();
 			this.label3 = new System.Windows.Forms.Label();
-			this.xpLine3 = new SteepValley.Windows.Forms.XPLine();
 			this.lvbones = new System.Windows.Forms.ListViewEx();
 			this.clBoneName = new System.Windows.Forms.ColumnHeader();
 			this.clBoneAction = new System.Windows.Forms.ColumnHeader();
@@ -96,9 +92,7 @@ namespace SimPe.Plugin.Gmdc
 			this.clAssignedVertices = new System.Windows.Forms.ColumnHeader();
 			this.imageList1 = new System.Windows.Forms.ImageList(this.components);
 			this.label2 = new System.Windows.Forms.Label();
-			this.xpLine2 = new SteepValley.Windows.Forms.XPLine();
 			this.label1 = new System.Windows.Forms.Label();
-			this.xpLine1 = new SteepValley.Windows.Forms.XPLine();
 			this.lvmesh = new System.Windows.Forms.ListViewEx();
 			this.chMeshName = new System.Windows.Forms.ColumnHeader();
 			this.chMeshAction = new System.Windows.Forms.ColumnHeader();
@@ -115,12 +109,9 @@ namespace SimPe.Plugin.Gmdc
 			// 
 			this.xpGradientPanel1.Controls.Add(this.panel1);
 			this.xpGradientPanel1.Controls.Add(this.label3);
-			this.xpGradientPanel1.Controls.Add(this.xpLine3);
 			this.xpGradientPanel1.Controls.Add(this.lvbones);
 			this.xpGradientPanel1.Controls.Add(this.label2);
-			this.xpGradientPanel1.Controls.Add(this.xpLine2);
 			this.xpGradientPanel1.Controls.Add(this.label1);
-			this.xpGradientPanel1.Controls.Add(this.xpLine1);
 			this.xpGradientPanel1.Controls.Add(this.lvmesh);
 			this.xpGradientPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.xpGradientPanel1.Location = new System.Drawing.Point(0, 0);
@@ -168,18 +159,6 @@ namespace SimPe.Plugin.Gmdc
 			this.label3.TabIndex = 9;
 			this.label3.Text = "Options";
 			this.label3.TextAlign = System.Drawing.ContentAlignment.BottomRight;
-			// 
-			// xpLine3
-			// 
-			this.xpLine3.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
-				| System.Windows.Forms.AnchorStyles.Right)));
-			this.xpLine3.BackColor = System.Drawing.Color.Transparent;
-			this.xpLine3.LineColor = System.Drawing.Color.FromArgb(((System.Byte)(64)), ((System.Byte)(64)), ((System.Byte)(64)));
-			this.xpLine3.Location = new System.Drawing.Point(8, 376);
-			this.xpLine3.Name = "xpLine3";
-			this.xpLine3.ShadowColor = System.Drawing.Color.FromArgb(((System.Byte)(127)), ((System.Byte)(255)), ((System.Byte)(255)), ((System.Byte)(255)));
-			this.xpLine3.Size = new System.Drawing.Size(740, 8);
-			this.xpLine3.TabIndex = 8;
 			// 
 			// lvbones
 			// 
@@ -239,18 +218,6 @@ namespace SimPe.Plugin.Gmdc
 			this.label2.Text = "Skeleton";
 			this.label2.TextAlign = System.Drawing.ContentAlignment.BottomRight;
 			// 
-			// xpLine2
-			// 
-			this.xpLine2.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-				| System.Windows.Forms.AnchorStyles.Right)));
-			this.xpLine2.BackColor = System.Drawing.Color.Transparent;
-			this.xpLine2.LineColor = System.Drawing.Color.FromArgb(((System.Byte)(64)), ((System.Byte)(64)), ((System.Byte)(64)));
-			this.xpLine2.Location = new System.Drawing.Point(8, 208);
-			this.xpLine2.Name = "xpLine2";
-			this.xpLine2.ShadowColor = System.Drawing.Color.FromArgb(((System.Byte)(127)), ((System.Byte)(255)), ((System.Byte)(255)), ((System.Byte)(255)));
-			this.xpLine2.Size = new System.Drawing.Size(740, 8);
-			this.xpLine2.TabIndex = 5;
-			// 
 			// label1
 			// 
 			this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
@@ -262,18 +229,6 @@ namespace SimPe.Plugin.Gmdc
 			this.label1.TabIndex = 4;
 			this.label1.Text = "Mesh Groups";
 			this.label1.TextAlign = System.Drawing.ContentAlignment.BottomRight;
-			// 
-			// xpLine1
-			// 
-			this.xpLine1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-				| System.Windows.Forms.AnchorStyles.Right)));
-			this.xpLine1.BackColor = System.Drawing.Color.Transparent;
-			this.xpLine1.LineColor = System.Drawing.Color.FromArgb(((System.Byte)(64)), ((System.Byte)(64)), ((System.Byte)(64)));
-			this.xpLine1.Location = new System.Drawing.Point(8, 32);
-			this.xpLine1.Name = "xpLine1";
-			this.xpLine1.ShadowColor = System.Drawing.Color.FromArgb(((System.Byte)(127)), ((System.Byte)(255)), ((System.Byte)(255)), ((System.Byte)(255)));
-			this.xpLine1.Size = new System.Drawing.Size(740, 8);
-			this.xpLine1.TabIndex = 3;
 			// 
 			// lvmesh
 			// 

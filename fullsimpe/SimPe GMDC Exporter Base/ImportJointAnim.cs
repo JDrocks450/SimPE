@@ -30,7 +30,7 @@ namespace SimPe.Plugin.Anim
 	/// </summary>
 	public class ImportJointAnim : System.Windows.Forms.Form
 	{
-		private SteepValley.Windows.Forms.XPGradientPanel xpGradientPanel1;
+		private System.Windows.Forms.Panel xpGradientPanel1;
 		private System.Windows.Forms.Button button1;
 		private System.Windows.Forms.ListView lv;
 		private System.Windows.Forms.Label label1;
@@ -94,7 +94,7 @@ namespace SimPe.Plugin.Anim
 		private void InitializeComponent()
 		{
 			System.Resources.ResourceManager resources = new System.Resources.ResourceManager(typeof(ImportJointAnim));
-			this.xpGradientPanel1 = new SteepValley.Windows.Forms.XPGradientPanel();
+			this.xpGradientPanel1 = new System.Windows.Forms.Panel();
 			this.gbgroups = new Ambertation.Windows.Forms.XPTaskBoxSimple();
 			this.cbRemove = new Ambertation.Windows.Forms.TransparentCheckBox();
 			this.cbDiscard = new Ambertation.Windows.Forms.TransparentCheckBox();

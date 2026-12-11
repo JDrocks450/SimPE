@@ -39,7 +39,7 @@ namespace SimPe.Plugin.Gmdc
 		private Ambertation.Windows.Forms.TransparentCheckBox cbcleanbn;
 		private Ambertation.Windows.Forms.TransparentCheckBox cbcleangrp;
 		private Ambertation.Windows.Forms.TransparentCheckBox cbupdatecres;
-		private SteepValley.Windows.Forms.XPGradientPanel xpGradientPanel1;
+		private System.Windows.Forms.Panel xpGradientPanel1;
 		private Ambertation.Windows.Forms.XPTaskBoxSimple gbbones;
 		private Ambertation.Windows.Forms.XPTaskBoxSimple gbgroups;
 		private Ambertation.Windows.Forms.XPTaskBoxSimple gbsettings;
@@ -128,7 +128,7 @@ namespace SimPe.Plugin.Gmdc
 			this.cbupdatecres = new Ambertation.Windows.Forms.TransparentCheckBox();
 			this.cbcleanbn = new Ambertation.Windows.Forms.TransparentCheckBox();
 			this.cbcleangrp = new Ambertation.Windows.Forms.TransparentCheckBox();
-			this.xpGradientPanel1 = new SteepValley.Windows.Forms.XPGradientPanel();
+			this.xpGradientPanel1 = new System.Windows.Forms.Panel();
 			this.gbbones = new Ambertation.Windows.Forms.XPTaskBoxSimple();
 			this.gbgroups = new Ambertation.Windows.Forms.XPTaskBoxSimple();
 			this.lbKeepOrder = new System.Windows.Forms.Label();
