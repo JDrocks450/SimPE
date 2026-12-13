@@ -19,19 +19,22 @@
  *   Free Software Foundation, Inc.,                                       *
  *   59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.             *
  ***************************************************************************/
+using pjse.BHAV;
 using SimPe.PackedFiles.Wrapper;
 using System;
 using System.Collections;
 using System.ComponentModel;
 using System.Drawing;
+using System.Globalization;
 using System.Windows.Forms;
 using static System.Net.Mime.MediaTypeNames;
 
 namespace pjse.BhavOperandWizards.Wiz0x002A
 {
-	/// <summary>
-	/// Zusammenfassung für BhavInstruction.
-	/// </summary>
+    /// <summary>
+    /// A wizard based on this document: https://modthesims.info/wiki.php?title=0x002A
+    /// Bisquick
+    /// </summary>
     internal class UI : System.Windows.Forms.Form, iBhavOperandWizForm
     {
         string[] CreatePlacementDescriptions =
@@ -83,9 +86,30 @@ namespace pjse.BhavOperandWizards.Wiz0x002A
 
             public GUIDDataSources GUIDDataSource { get; set; } = GUIDDataSources.Literal;
             public uint? UserObjGUID { get => GUIDDataSource == GUIDDataSources.Literal ? _guid : null; set => _guid = value; }
-            public bool IsGUIDLiteralBoxVisible => GUIDDataSource == GUIDDataSources.Literal;
+            public bool IsGUIDLiteralBoxEnabled => GUIDDataSource == GUIDDataSources.Literal;
+            public string PlacementOption1Text
+            {
+                get
+                {
+                    switch (Placement)
+                    {
+                        case PlacementOptions.StackSlot:
+                            return "Slot (Operand 9)";
+                        case PlacementOptions.BelowLocal:
+                        case PlacementOptions.My_LocalDirection:
+                            return "Local Variable (Operand 6)";
+                        default:
+                            return null;
+                    }
+                }
+            }
+            public byte PlacementOption1Value { get; set; } = 0;
             public PlacementOptions Placement { get; set; } = PlacementOptions.MyFront;
             public CreationModes CreationMode { get; set; } = CreationModes.Normal;
+            public bool FailIfNotEmpty { get; internal set; }
+            public bool Temp0ToMain { get; internal set; }
+            public bool MoveInNewSim { get; internal set; }
+            public bool DesignCopyMaterials { get; internal set; }
         }
         readonly UIState _currentState;
 
@@ -93,7 +117,7 @@ namespace pjse.BhavOperandWizards.Wiz0x002A
 
         internal System.Windows.Forms.Panel pnWiz0x002A;
         private GroupBox groupBox1;
-        private Label InstructionPreviewText;
+        private TextBox InstructionPreviewText;
         private GroupBox groupBox2;
         private GroupBox groupBox3;
         private GroupBox groupBox4;
@@ -104,6 +128,12 @@ namespace pjse.BhavOperandWizards.Wiz0x002A
         private Label label4;
         private Label label3;
         private ComboBox PlacementOptionsBox;
+        private Label Where_option1Label;
+        private NumericUpDown Where_UpDown;
+        private CheckBox How_DesCopy_Check;
+        private CheckBox How_MoveIn_Check;
+        private CheckBox How_Temp0_Check;
+        private Button CommitButton;
 
         /// <summary>
         /// Erforderliche Designervariable.
@@ -140,25 +170,103 @@ namespace pjse.BhavOperandWizards.Wiz0x002A
         bool Refreshing = false;
         private void InvalidateStateControls()
         {
+            void ResetVisualState()
+            {
+                PlacementOptionsBox.DataSource = CreatePlacementDescriptions;
+                
+                GUIDBox.Enabled = false;
+                GUIDBox.Text = "";
+                Where_option1Label.Visible = Where_UpDown.Visible = false;
+            }
+
             UIState displayState = _currentState;
 
             Refreshing = true;
+            Enabled = false;
             try
             {
                 //RESET
-                GUIDBox.Enabled = false;
-                GUIDBox.Text = "";
+                ResetVisualState();
 
-                PlacementOptionsBox.DataSource = CreatePlacementDescriptions;
-                PlacementOptionsBox.SelectedIndex = (int)displayState.Placement;
+                //PREVIEW
+                InstructionPreviewText.Text = ((BhavWiz)inst).LongName;                
 
-                if (displayState.IsGUIDLiteralBoxVisible)
+                //WHAT -- Object GUID selection
+                NeighborCheck.Checked = displayState.GUIDDataSource == GUIDDataSources.FromNID;
+                GUID_Temp0_Check.Checked = displayState.GUIDDataSource == GUIDDataSources.FromTempVariable;
+                GUID_TempToken_Check.Checked = displayState.GUIDDataSource == GUIDDataSources.FromTempToken;
+
+                if (displayState.IsGUIDLiteralBoxEnabled)
+                {
                     GUIDBox.Text = "0x" + ((displayState.UserObjGUID ?? (displayState.UserObjGUID = 0))?.ToString("X") ?? "0");
+                    GUIDBox.Enabled = displayState.IsGUIDLiteralBoxEnabled;
+                }
+
+                //WHERE -- Placement Args and Option
+                PlacementOptionsBox.SelectedIndex = (int)displayState.Placement;
+                if (!string.IsNullOrEmpty(displayState.PlacementOption1Text))
+                {
+                    Where_option1Label.Visible = Where_UpDown.Visible = true;
+                    Where_option1Label.Text = displayState.PlacementOption1Text;
+                    Where_UpDown.Value = displayState.PlacementOption1Value;
+                    Where_UpDown.Maximum = byte.MaxValue;
+                    Where_UpDown.Minimum = byte.MinValue;
+                }
+
+                // HOW
+                How_Temp0_Check.Checked = displayState.Temp0ToMain;
+                How_MoveIn_Check.Checked = displayState.MoveInNewSim;
+                How_DesCopy_Check.Checked = displayState.DesignCopyMaterials;
             }
             finally
             {
                 Refreshing = false;
+                Enabled = true;
             }
+        }
+        private void SubmitStateControls()
+        {
+            if (Refreshing) return;
+
+            UIState displayState = _currentState;
+
+            // WHAT -- Object GUID selection
+            if (NeighborCheck.Checked)
+
+                displayState.GUIDDataSource = GUIDDataSources.FromNID;
+
+            else if (GUID_Temp0_Check.Checked)
+
+                displayState.GUIDDataSource = GUIDDataSources.FromTempVariable;
+
+            else if (GUID_TempToken_Check.Checked)
+
+                displayState.GUIDDataSource = GUIDDataSources.FromTempToken;
+
+
+            if (GUIDBox.Enabled)
+            {
+                string hexText = GUIDBox.Text.Trim();
+                if (hexText.StartsWith("0x", StringComparison.OrdinalIgnoreCase))
+                    hexText = hexText.Substring(2);
+
+                if (uint.TryParse(hexText, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out uint parsedGuid))
+                    displayState.UserObjGUID = parsedGuid;
+            }
+
+            // WHERE -- Placement Args and Option
+            if (PlacementOptionsBox.SelectedIndex >= 0)
+                displayState.Placement = (PlacementOptions)PlacementOptionsBox.SelectedIndex; // match enum type
+
+
+            if (Where_UpDown.Visible)
+                displayState.PlacementOption1Value = (byte)Where_UpDown.Value;
+
+
+            // HOW
+            displayState.Temp0ToMain = How_Temp0_Check.Checked;
+            displayState.MoveInNewSim = How_MoveIn_Check.Checked;
+            displayState.DesignCopyMaterials = How_DesCopy_Check.Checked;
         }
 
         private Instruction inst = null;
@@ -169,6 +277,56 @@ namespace pjse.BhavOperandWizards.Wiz0x002A
         public void Execute(Instruction inst)
         {
             this.inst = inst;
+
+            //SET UI STATE
+            bool isSet(byte b, int Index) => (b & (1 << Index)) != 0;
+
+            //operand 0-3
+            uint obj_guid =  ((uint)inst.Operands[3] << 24) |
+                             ((uint)inst.Operands[2] << 16) |
+                             ((uint)inst.Operands[1] << 8) |
+                             inst.Operands[0];
+
+            //operand 4
+            PlacementOptions placement = (PlacementOptions)inst.Operands[4];
+            //operand 5 bits 0,1
+            CreationModes createMode = (CreationModes)((inst.Operands[5] >> 0) & 0b_11);
+            //operand 5 bit 3 - is stack object neighbor
+            bool isNeighbor = isSet(inst.Operands[5], 2);
+            //operand 5 bit 4 - fail if not empty
+            bool failIfNotEmpty = isSet(inst.Operands[5], 3);
+            //operand 5 bit 5 - pass temp0 to main
+            bool temp0tomain = isSet(inst.Operands[5], 4);
+            //operand 5 bit 7 - use temp token
+            bool useTempTokenGUID = isSet(inst.Operands[5], 6);
+            //operand 5 bit 8 - use temp variable
+            bool useTempVariableGUID = isSet(inst.Operands[5], 7);
+            //operand 6 - createPlace local
+            byte createPlace_08_09_LocalVariable = inst.Operands[6];
+            //operand 6 - createPlace local
+            byte createPlace_04_Slot = inst.Operands[6];
+            //10 - bit 1	Controls "move in a new Sim"
+            bool MoveInANewSim = isSet(inst.Reserved1[2],1);
+            //10 - bit 2  Controls "copying design mode materials from object in Temp 5"
+            bool DesignCopy = isSet(inst.Reserved1[2], 2);
+
+            //Update UI State
+            _currentState.GUIDDataSource = GUIDDataSources.Literal;
+            if (isNeighbor)
+                _currentState.GUIDDataSource = GUIDDataSources.FromNID;
+            else if (useTempTokenGUID)
+                _currentState.GUIDDataSource = GUIDDataSources.FromTempToken;
+            else if (useTempVariableGUID)
+                _currentState.GUIDDataSource = GUIDDataSources.FromTempVariable;
+            _currentState.UserObjGUID = obj_guid;
+            _currentState.CreationMode = createMode;
+            _currentState.Placement = placement;
+            _currentState.FailIfNotEmpty = failIfNotEmpty;
+            _currentState.PlacementOption1Value = (placement == PlacementOptions.BelowLocal || placement == PlacementOptions.My_LocalDirection) ? createPlace_08_09_LocalVariable :
+                                                  (placement == PlacementOptions.StackSlot) ? createPlace_04_Slot : (byte)0;
+            _currentState.Temp0ToMain = temp0tomain;
+            _currentState.MoveInNewSim = MoveInANewSim;
+            _currentState.DesignCopyMaterials = DesignCopy;
 
             InvalidateStateControls();
         }
@@ -196,23 +354,32 @@ namespace pjse.BhavOperandWizards.Wiz0x002A
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UI));
             System.Windows.Forms.Label label2;
             this.pnWiz0x002A = new System.Windows.Forms.Panel();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.InstructionPreviewText = new System.Windows.Forms.Label();
+            this.CommitButton = new System.Windows.Forms.Button();
+            this.groupBox4 = new System.Windows.Forms.GroupBox();
+            this.How_DesCopy_Check = new System.Windows.Forms.CheckBox();
+            this.How_MoveIn_Check = new System.Windows.Forms.CheckBox();
+            this.How_Temp0_Check = new System.Windows.Forms.CheckBox();
+            this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.Where_UpDown = new System.Windows.Forms.NumericUpDown();
+            this.Where_option1Label = new System.Windows.Forms.Label();
+            this.PlacementOptionsBox = new System.Windows.Forms.ComboBox();
+            this.label3 = new System.Windows.Forms.Label();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.GUID_TempToken_Check = new System.Windows.Forms.CheckBox();
             this.GUID_Temp0_Check = new System.Windows.Forms.CheckBox();
             this.NeighborCheck = new System.Windows.Forms.CheckBox();
             this.GUIDBox = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
-            this.groupBox3 = new System.Windows.Forms.GroupBox();
-            this.PlacementOptionsBox = new System.Windows.Forms.ComboBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.groupBox4 = new System.Windows.Forms.GroupBox();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.InstructionPreviewText = new System.Windows.Forms.TextBox();
             label1 = new System.Windows.Forms.Label();
             label2 = new System.Windows.Forms.Label();
-            this.groupBox1.SuspendLayout();
-            this.groupBox2.SuspendLayout();
+            this.pnWiz0x002A.SuspendLayout();
+            this.groupBox4.SuspendLayout();
             this.groupBox3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.Where_UpDown)).BeginInit();
+            this.groupBox2.SuspendLayout();
+            this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
             // label1
@@ -228,19 +395,83 @@ namespace pjse.BhavOperandWizards.Wiz0x002A
             // pnWiz0x002A
             // 
             resources.ApplyResources(this.pnWiz0x002A, "pnWiz0x002A");
+            this.pnWiz0x002A.Controls.Add(this.CommitButton);
+            this.pnWiz0x002A.Controls.Add(this.groupBox4);
+            this.pnWiz0x002A.Controls.Add(this.groupBox3);
+            this.pnWiz0x002A.Controls.Add(this.groupBox2);
+            this.pnWiz0x002A.Controls.Add(this.groupBox1);
+            this.pnWiz0x002A.Controls.Add(label2);
+            this.pnWiz0x002A.Controls.Add(label1);
             this.pnWiz0x002A.Name = "pnWiz0x002A";
             // 
-            // groupBox1
+            // CommitButton
             // 
-            resources.ApplyResources(this.groupBox1, "groupBox1");
-            this.groupBox1.Controls.Add(this.InstructionPreviewText);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.TabStop = false;
+            resources.ApplyResources(this.CommitButton, "CommitButton");
+            this.CommitButton.Name = "CommitButton";
+            this.CommitButton.UseVisualStyleBackColor = true;
             // 
-            // InstructionPreviewText
+            // groupBox4
             // 
-            resources.ApplyResources(this.InstructionPreviewText, "InstructionPreviewText");
-            this.InstructionPreviewText.Name = "InstructionPreviewText";
+            this.groupBox4.Controls.Add(this.How_DesCopy_Check);
+            this.groupBox4.Controls.Add(this.How_MoveIn_Check);
+            this.groupBox4.Controls.Add(this.How_Temp0_Check);
+            resources.ApplyResources(this.groupBox4, "groupBox4");
+            this.groupBox4.Name = "groupBox4";
+            this.groupBox4.TabStop = false;
+            // 
+            // How_DesCopy_Check
+            // 
+            resources.ApplyResources(this.How_DesCopy_Check, "How_DesCopy_Check");
+            this.How_DesCopy_Check.Name = "How_DesCopy_Check";
+            this.How_DesCopy_Check.UseVisualStyleBackColor = true;
+            this.How_DesCopy_Check.CheckedChanged += new System.EventHandler(this.StateControlChanged);
+            // 
+            // How_MoveIn_Check
+            // 
+            resources.ApplyResources(this.How_MoveIn_Check, "How_MoveIn_Check");
+            this.How_MoveIn_Check.Name = "How_MoveIn_Check";
+            this.How_MoveIn_Check.UseVisualStyleBackColor = true;
+            this.How_MoveIn_Check.CheckedChanged += new System.EventHandler(this.StateControlChanged);
+            // 
+            // How_Temp0_Check
+            // 
+            resources.ApplyResources(this.How_Temp0_Check, "How_Temp0_Check");
+            this.How_Temp0_Check.Name = "How_Temp0_Check";
+            this.How_Temp0_Check.UseVisualStyleBackColor = true;
+            this.How_Temp0_Check.CheckedChanged += new System.EventHandler(this.StateControlChanged);
+            // 
+            // groupBox3
+            // 
+            this.groupBox3.Controls.Add(this.Where_UpDown);
+            this.groupBox3.Controls.Add(this.Where_option1Label);
+            this.groupBox3.Controls.Add(this.PlacementOptionsBox);
+            this.groupBox3.Controls.Add(this.label3);
+            resources.ApplyResources(this.groupBox3, "groupBox3");
+            this.groupBox3.Name = "groupBox3";
+            this.groupBox3.TabStop = false;
+            // 
+            // Where_UpDown
+            // 
+            resources.ApplyResources(this.Where_UpDown, "Where_UpDown");
+            this.Where_UpDown.Name = "Where_UpDown";
+            this.Where_UpDown.ValueChanged += new System.EventHandler(this.StateControlChanged);
+            // 
+            // Where_option1Label
+            // 
+            resources.ApplyResources(this.Where_option1Label, "Where_option1Label");
+            this.Where_option1Label.Name = "Where_option1Label";
+            // 
+            // PlacementOptionsBox
+            // 
+            this.PlacementOptionsBox.FormattingEnabled = true;
+            resources.ApplyResources(this.PlacementOptionsBox, "PlacementOptionsBox");
+            this.PlacementOptionsBox.Name = "PlacementOptionsBox";
+            this.PlacementOptionsBox.SelectedIndexChanged += new System.EventHandler(this.StateControlChanged);
+            // 
+            // label3
+            // 
+            resources.ApplyResources(this.label3, "label3");
+            this.label3.Name = "label3";
             // 
             // groupBox2
             // 
@@ -258,78 +489,69 @@ namespace pjse.BhavOperandWizards.Wiz0x002A
             resources.ApplyResources(this.GUID_TempToken_Check, "GUID_TempToken_Check");
             this.GUID_TempToken_Check.Name = "GUID_TempToken_Check";
             this.GUID_TempToken_Check.UseVisualStyleBackColor = true;
+            this.GUID_TempToken_Check.CheckedChanged += new System.EventHandler(this.StateControlChanged);
             // 
             // GUID_Temp0_Check
             // 
             resources.ApplyResources(this.GUID_Temp0_Check, "GUID_Temp0_Check");
             this.GUID_Temp0_Check.Name = "GUID_Temp0_Check";
             this.GUID_Temp0_Check.UseVisualStyleBackColor = true;
+            this.GUID_Temp0_Check.CheckedChanged += new System.EventHandler(this.StateControlChanged);
             // 
             // NeighborCheck
             // 
             resources.ApplyResources(this.NeighborCheck, "NeighborCheck");
             this.NeighborCheck.Name = "NeighborCheck";
             this.NeighborCheck.UseVisualStyleBackColor = true;
+            this.NeighborCheck.CheckedChanged += new System.EventHandler(this.StateControlChanged);
             // 
             // GUIDBox
             // 
             resources.ApplyResources(this.GUIDBox, "GUIDBox");
             this.GUIDBox.Name = "GUIDBox";
+            this.GUIDBox.TextChanged += new System.EventHandler(this.StateControlChanged);
             // 
             // label4
             // 
             resources.ApplyResources(this.label4, "label4");
             this.label4.Name = "label4";
             // 
-            // groupBox3
+            // groupBox1
             // 
-            this.groupBox3.Controls.Add(this.PlacementOptionsBox);
-            this.groupBox3.Controls.Add(this.label3);
-            resources.ApplyResources(this.groupBox3, "groupBox3");
-            this.groupBox3.Name = "groupBox3";
-            this.groupBox3.TabStop = false;
+            resources.ApplyResources(this.groupBox1, "groupBox1");
+            this.groupBox1.Controls.Add(this.InstructionPreviewText);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.TabStop = false;
             // 
-            // PlacementOptionsBox
+            // InstructionPreviewText
             // 
-            this.PlacementOptionsBox.FormattingEnabled = true;
-            resources.ApplyResources(this.PlacementOptionsBox, "PlacementOptionsBox");
-            this.PlacementOptionsBox.Name = "PlacementOptionsBox";
-            // 
-            // label3
-            // 
-            resources.ApplyResources(this.label3, "label3");
-            this.label3.Name = "label3";
-            // 
-            // groupBox4
-            // 
-            resources.ApplyResources(this.groupBox4, "groupBox4");
-            this.groupBox4.Name = "groupBox4";
-            this.groupBox4.TabStop = false;
+            resources.ApplyResources(this.InstructionPreviewText, "InstructionPreviewText");
+            this.InstructionPreviewText.Name = "InstructionPreviewText";
             // 
             // UI
             // 
             resources.ApplyResources(this, "$this");
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.groupBox4);
-            this.Controls.Add(this.groupBox3);
-            this.Controls.Add(this.groupBox2);
-            this.Controls.Add(this.groupBox1);
-            this.Controls.Add(label2);
-            this.Controls.Add(label1);
             this.Controls.Add(this.pnWiz0x002A);
             this.Name = "UI";
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
-            this.groupBox2.ResumeLayout(false);
-            this.groupBox2.PerformLayout();
+            this.pnWiz0x002A.ResumeLayout(false);
+            this.pnWiz0x002A.PerformLayout();
+            this.groupBox4.ResumeLayout(false);
+            this.groupBox4.PerformLayout();
             this.groupBox3.ResumeLayout(false);
             this.groupBox3.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.Where_UpDown)).EndInit();
+            this.groupBox2.ResumeLayout(false);
+            this.groupBox2.PerformLayout();
+            this.groupBox1.ResumeLayout(false);
+            this.groupBox1.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
         #endregion
 
+        private void StateControlChanged(object sender, EventArgs e) => SubmitStateControls();         
     }
 }
 
@@ -337,7 +559,7 @@ namespace pjse.BhavOperandWizards
 {
 	public class BhavOperandWiz0x002A : pjse.ABhavOperandWiz
 	{
-		public BhavOperandWiz0x002A(Instruction i) : base(i) { myForm = new Wiz0x0076.UI(); }
+		public BhavOperandWiz0x002A(Instruction i) : base(i) { myForm = new Wiz0x002A.UI(); }
 
 		#region IDisposable Members
 		public override void Dispose()

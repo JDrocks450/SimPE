@@ -33,6 +33,7 @@
 
 using System;
 using System.Collections;
+using pjse.BhavOperandWizards;
 using SimPe.PackedFiles.Wrapper;
 
 namespace pjse.BhavNameWizards
@@ -2441,6 +2442,11 @@ namespace pjse.BhavNameWizards
 	public class WizPrim0x002a : BhavWizPrim	// Create new object instance -- for wizard, see edithWiki AkeaPostMortem
 	{
 		public WizPrim0x002a(Instruction i) : base(i) { }
+
+        public override ABhavOperandWiz Wizard()
+        {
+            return new BhavOperandWiz0x002A(instruction);
+        }
 
 		protected override string Operands(bool lng)
 		{

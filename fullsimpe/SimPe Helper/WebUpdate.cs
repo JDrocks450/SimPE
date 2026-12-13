@@ -88,7 +88,7 @@ namespace SimPe.Updates
 			} 
 			catch (Exception ex)
 			{
-				Helper.ExceptionMessage("Unable to download the instalation File.", ex);
+				Helper.ExceptionMessage("Unable to download the installation File.", ex);
 			}
 			finally 
 			{
@@ -130,7 +130,7 @@ namespace SimPe.Updates
 			} 
 			catch (Exception ex)
 			{
-				Helper.ExceptionMessage("Unable to download the instalation File.", ex);
+				Helper.ExceptionMessage("Unable to download the installation File.", ex);
 			}
 			finally 
 			{
