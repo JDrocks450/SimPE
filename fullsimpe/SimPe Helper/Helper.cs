@@ -1199,7 +1199,7 @@ namespace SimPe
             filename = Path.GetFileName(filename);
             filename = filename.Trim().ToLower();
 
-            if (filename.IndexOf(neighborhood_package) == 4 && filename.Length == 4 + neighborhood_package.Length) return true;
+            if (filename.EndsWith(neighborhood_package, StringComparison.OrdinalIgnoreCase)) return true;
             foreach (string hood in KnownHoods) if (filename.IndexOf("_" + hood) == 4 && filename.IndexOf(".package") == 4 + 1 + hood.Length + 3) return true;
 
             return false;
