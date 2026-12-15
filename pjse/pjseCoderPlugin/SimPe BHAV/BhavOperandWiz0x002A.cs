@@ -232,17 +232,11 @@ namespace pjse.BhavOperandWizards.Wiz0x002A
 
             // WHAT -- Object GUID selection
             if (NeighborCheck.Checked)
-
                 displayState.GUIDDataSource = GUIDDataSources.FromNID;
-
             else if (GUID_Temp0_Check.Checked)
-
                 displayState.GUIDDataSource = GUIDDataSources.FromTempVariable;
-
             else if (GUID_TempToken_Check.Checked)
-
                 displayState.GUIDDataSource = GUIDDataSources.FromTempToken;
-
 
             if (GUIDBox.Enabled)
             {
@@ -331,13 +325,69 @@ namespace pjse.BhavOperandWizards.Wiz0x002A
             InvalidateStateControls();
         }
 
-        public Instruction Write(Instruction inst)
+        private static bool UpdateInstruction(UIState DataSource, Instruction Instruction)
         {
-            if (inst != null)
+            Instruction inst = Instruction;
+            UIState _currentState = DataSource;
+
+            if (inst != null && _currentState != null)
             {
                 wrappedByteArray ops1 = inst.Operands;
                 wrappedByteArray ops2 = inst.Reserved1;
+
+                byte SetBit(byte b, int index, bool value) => value ? (byte)(b | (1 << index)) : (byte)(b & ~(1 << index));
+
+                byte SetTwoBits(byte b, int startBit, int value)
+                {
+                    int mask = 0b_11 << startBit;
+                    return (byte)((b & ~mask) | ((value & 0b_11) << startBit));
+                }
+
+                // Operand 0-3 (little-endian uint: Operands[0] = LSB, Operands[3] = MSB)
+                if (_currentState.UserObjGUID.HasValue)
+                {
+                    uint obj_guid = _currentState.UserObjGUID.Value;
+                    ops1[0] = (byte)(obj_guid & 0xFF);
+                    ops1[1] = (byte)((obj_guid >> 8) & 0xFF);
+                    ops1[2] = (byte)((obj_guid >> 16) & 0xFF);
+                    ops1[3] = (byte)((obj_guid >> 24) & 0xFF);
+                }
+
+                // Operand 4
+                ops1[4] = (byte)_currentState.Placement;
+
+                // Operand 5 bitfields
+                byte op5 = ops1[5];
+                op5 = SetTwoBits(op5, 0, (int)_currentState.CreationMode);
+                //isNeighbor
+                op5 = SetBit(op5, 2, _currentState.GUIDDataSource == GUIDDataSources.FromNID);
+                //failIfNotEmpty
+                op5 = SetBit(op5, 3, _currentState.FailIfNotEmpty);
+                //temp0 to main
+                op5 = SetBit(op5, 4, _currentState.Temp0ToMain);
+                //temp token guid
+                op5 = SetBit(op5, 6, _currentState.GUIDDataSource == GUIDDataSources.FromTempToken);
+                //temp variable guid
+                op5 = SetBit(op5, 7, _currentState.GUIDDataSource == GUIDDataSources.FromTempVariable);
+                ops1[5] = op5;
+
+                // Operand 6
+                ops1[6] = _currentState.PlacementOption1Value; // or createPlace_04_Slot
+
+                // Reserved1[2]
+                byte r1_2 = ops2[2];
+                r1_2 = SetBit(r1_2, 1, _currentState.MoveInNewSim);
+                r1_2 = SetBit(r1_2, 2, _currentState.DesignCopyMaterials);
+                inst.Reserved1[2] = r1_2;
+                return true;
             }
+            return false;
+        }
+
+        public Instruction Write(Instruction inst)
+        {
+            
+            
             return inst;
         }
 
