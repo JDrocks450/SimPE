@@ -160,7 +160,7 @@
     <value>6</value>
   </data>
   <data name="llAction.Text" xml:space="preserve">
-    <value>Action BHAV</value>
+    <value>Action Tree</value>
   </data>
   <data name="&gt;&gt;llAction.Name" xml:space="preserve">
     <value>llAction</value>
@@ -199,7 +199,7 @@
     <value>7</value>
   </data>
   <data name="llGuardian.Text" xml:space="preserve">
-    <value>Guardian BHAV</value>
+    <value>Check Tree</value>
   </data>
   <data name="&gt;&gt;llGuardian.Name" xml:space="preserve">
     <value>llGuardian</value>
@@ -595,7 +595,7 @@
     <value>100</value>
   </data>
   <data name="chGuardian.Text" xml:space="preserve">
-    <value>Guardian</value>
+    <value>Check</value>
   </data>
   <data name="chGuardian.Width" type="System.Int32, mscorlib">
     <value>100</value>

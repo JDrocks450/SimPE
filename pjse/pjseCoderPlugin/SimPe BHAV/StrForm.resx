@@ -112,28 +112,31 @@
     <value>2.0</value>
   </resheader>
   <resheader name="reader">
-    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <resheader name="writer">
-    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <assembly alias="mscorlib" name="mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <assembly alias="mscorlib" name="mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="strPanel.AutoScroll" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="pjse_banner1.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Left, Right</value>
   </data>
-  <assembly alias="System.Drawing" name="System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="pjse_banner1.Font" type="System.Drawing.Font, System.Drawing">
     <value>Verdana, 8.25pt, style=Bold</value>
   </data>
   <data name="pjse_banner1.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
   </data>
+  <data name="pjse_banner1.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
+  </data>
   <data name="pjse_banner1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>776, 27</value>
+    <value>621, 27</value>
   </data>
   <data name="pjse_banner1.TabIndex" type="System.Int32, mscorlib">
     <value>27</value>
@@ -145,7 +148,7 @@
     <value>pjse_banner1</value>
   </data>
   <data name="&gt;&gt;pjse_banner1.Type" xml:space="preserve">
-    <value>pjse.pjse_banner, pjse.coder.plugin, Version=4.0.3014.21842, Culture=neutral, PublicKeyToken=null</value>
+    <value>pjse.pjse_banner, pjse.coder.plugin, Version=4.0.9845.38413, Culture=neutral, PublicKeyToken=null</value>
   </data>
   <data name="&gt;&gt;pjse_banner1.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -160,10 +163,13 @@
     <value>NoControl</value>
   </data>
   <data name="ckbDescription.Location" type="System.Drawing.Point, System.Drawing">
-    <value>423, 168</value>
+    <value>338, 134</value>
+  </data>
+  <data name="ckbDescription.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="ckbDescription.Size" type="System.Drawing.Size, System.Drawing">
-    <value>190, 21</value>
+    <value>147, 17</value>
   </data>
   <data name="ckbDescription.TabIndex" type="System.Int32, mscorlib">
     <value>15</value>
@@ -175,7 +181,7 @@
     <value>ckbDescription</value>
   </data>
   <data name="&gt;&gt;ckbDescription.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;ckbDescription.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -185,20 +191,23 @@
   </data>
   <data name="btnLngFirst.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAgY0hSTQAAeiYAAICEAAD6AAAAgOgAAHUwAADqYAAAOpgAABdwnLpRPAAAAAlwSFlzAAALEwAA
-        CxMBAJqcGAAAAFBJREFUOE9jYBjs4D/QgSCMDeCTw1CPSzFMHJclRBmEbAjZBqEbQpZB2Awh2SBchgyc
-        QaBYoIrXYNFJlcDGZRhRmYqmCRLdZUS5aFQRZggAAK2pTbMp+d8YAAAAAElFTkSuQmCC
+        iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6
+        JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAACXBIWXMAAAsSAAALEgHS3X78AAAAUklE
+        QVQ4T+2MMQoAIAwD+/9PK4JCiGkp1cHBgww28cxep80oom7DG6+76iRqjBLuXHjMkpKIBSVRlBT8SSUF
+        jllQFuH7WIQ31bl442uiQdR9EnStqU2ziSRcNAAAAABJRU5ErkJggg==
 </value>
   </data>
   <data name="btnLngFirst.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
     <value>NoControl</value>
   </data>
   <data name="btnLngFirst.Location" type="System.Drawing.Point, System.Drawing">
-    <value>95, 135</value>
+    <value>76, 108</value>
+  </data>
+  <data name="btnLngFirst.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnLngFirst.Size" type="System.Drawing.Size, System.Drawing">
-    <value>22, 23</value>
+    <value>18, 18</value>
   </data>
   <data name="btnLngFirst.TabIndex" type="System.Int32, mscorlib">
     <value>10</value>
@@ -210,7 +219,7 @@
     <value>btnLngFirst</value>
   </data>
   <data name="&gt;&gt;btnLngFirst.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnLngFirst.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -225,10 +234,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnStrPrev.Location" type="System.Drawing.Point, System.Drawing">
-    <value>3, 106</value>
+    <value>2, 85</value>
+  </data>
+  <data name="btnStrPrev.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnStrPrev.Size" type="System.Drawing.Size, System.Drawing">
-    <value>21, 21</value>
+    <value>17, 17</value>
   </data>
   <data name="btnStrPrev.TabIndex" type="System.Int32, mscorlib">
     <value>5</value>
@@ -240,7 +252,7 @@
     <value>btnStrPrev</value>
   </data>
   <data name="&gt;&gt;btnStrPrev.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnStrPrev.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -255,10 +267,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnStrNext.Location" type="System.Drawing.Point, System.Drawing">
-    <value>30, 106</value>
+    <value>24, 85</value>
+  </data>
+  <data name="btnStrNext.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnStrNext.Size" type="System.Drawing.Size, System.Drawing">
-    <value>21, 21</value>
+    <value>17, 17</value>
   </data>
   <data name="btnStrNext.TabIndex" type="System.Int32, mscorlib">
     <value>6</value>
@@ -270,7 +285,7 @@
     <value>btnStrNext</value>
   </data>
   <data name="&gt;&gt;btnStrNext.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnStrNext.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -285,10 +300,13 @@
     <value>NoControl</value>
   </data>
   <data name="ckbDefault.Location" type="System.Drawing.Point, System.Drawing">
-    <value>138, 168</value>
+    <value>110, 134</value>
+  </data>
+  <data name="ckbDefault.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="ckbDefault.Size" type="System.Drawing.Size, System.Drawing">
-    <value>279, 21</value>
+    <value>214, 17</value>
   </data>
   <data name="ckbDefault.TabIndex" type="System.Int32, mscorlib">
     <value>14</value>
@@ -300,7 +318,7 @@
     <value>ckbDefault</value>
   </data>
   <data name="&gt;&gt;ckbDefault.Type" xml:space="preserve">
-    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.CheckBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;ckbDefault.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -312,10 +330,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnStrClear.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 360</value>
+    <value>0, 288</value>
+  </data>
+  <data name="btnStrClear.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnStrClear.Size" type="System.Drawing.Size, System.Drawing">
-    <value>132, 27</value>
+    <value>106, 22</value>
   </data>
   <data name="btnStrClear.TabIndex" type="System.Int32, mscorlib">
     <value>24</value>
@@ -327,7 +348,7 @@
     <value>btnStrClear</value>
   </data>
   <data name="&gt;&gt;btnStrClear.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnStrClear.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -370,9 +391,9 @@
   </data>
   <data name="lvStrItems.Items" mimetype="application/x-microsoft.net.object.binary.base64">
     <value>
-        AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj0yLjAuMC4w
+        AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
         LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkMAwAAAFFTeXN0
-        ZW0uRHJhd2luZywgVmVyc2lvbj0yLjAuMC4wLCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2Vu
+        ZW0uRHJhd2luZywgVmVyc2lvbj00LjAuMC4wLCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2Vu
         PWIwM2Y1ZjdmMTFkNTBhM2EFAQAAACFTeXN0ZW0uV2luZG93cy5Gb3Jtcy5MaXN0Vmlld0l0ZW0MAAAA
         BFRleHQKSW1hZ2VJbmRleAxTdWJJdGVtQ291bnQIU3ViSXRlbTEIU3ViSXRlbTIIU3ViSXRlbTMIU3Vi
         SXRlbTQJQmFja0NvbG9yB0NoZWNrZWQERm9udAlGb3JlQ29sb3IXVXNlSXRlbVN0eWxlRm9yU3ViSXRl
@@ -403,10 +424,13 @@
     <value>False</value>
   </data>
   <data name="lvStrItems.Location" type="System.Drawing.Point, System.Drawing">
-    <value>138, 195</value>
+    <value>110, 156</value>
+  </data>
+  <data name="lvStrItems.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="lvStrItems.Size" type="System.Drawing.Size, System.Drawing">
-    <value>638, 260</value>
+    <value>511, 209</value>
   </data>
   <data name="lvStrItems.TabIndex" type="System.Int32, mscorlib">
     <value>26</value>
@@ -415,7 +439,7 @@
     <value>lvStrItems</value>
   </data>
   <data name="&gt;&gt;lvStrItems.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ListView, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ListView, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lvStrItems.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -430,10 +454,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnBigDesc.Location" type="System.Drawing.Point, System.Drawing">
-    <value>741, 108</value>
+    <value>593, 86</value>
+  </data>
+  <data name="btnBigDesc.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnBigDesc.Size" type="System.Drawing.Size, System.Drawing">
-    <value>21, 21</value>
+    <value>17, 17</value>
   </data>
   <data name="btnBigDesc.TabIndex" type="System.Int32, mscorlib">
     <value>4</value>
@@ -445,7 +472,7 @@
     <value>btnBigDesc</value>
   </data>
   <data name="&gt;&gt;btnBigDesc.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnBigDesc.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -460,10 +487,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnBigString.Location" type="System.Drawing.Point, System.Drawing">
-    <value>369, 108</value>
+    <value>295, 86</value>
+  </data>
+  <data name="btnBigString.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnBigString.Size" type="System.Drawing.Size, System.Drawing">
-    <value>22, 21</value>
+    <value>18, 17</value>
   </data>
   <data name="btnBigString.TabIndex" type="System.Int32, mscorlib">
     <value>3</value>
@@ -475,7 +505,7 @@
     <value>btnBigString</value>
   </data>
   <data name="&gt;&gt;btnBigString.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnBigString.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -490,10 +520,13 @@
     <value>NoControl</value>
   </data>
   <data name="lbDesc.Location" type="System.Drawing.Point, System.Drawing">
-    <value>397, 84</value>
+    <value>318, 67</value>
+  </data>
+  <data name="lbDesc.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 0, 2, 0</value>
   </data>
   <data name="lbDesc.Size" type="System.Drawing.Size, System.Drawing">
-    <value>40, 17</value>
+    <value>32, 13</value>
   </data>
   <data name="lbDesc.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -508,7 +541,7 @@
     <value>lbDesc</value>
   </data>
   <data name="&gt;&gt;lbDesc.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lbDesc.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -523,10 +556,13 @@
     <value>NoControl</value>
   </data>
   <data name="label1.Location" type="System.Drawing.Point, System.Drawing">
-    <value>20, 84</value>
+    <value>16, 67</value>
+  </data>
+  <data name="label1.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 0, 2, 0</value>
   </data>
   <data name="label1.Size" type="System.Drawing.Size, System.Drawing">
-    <value>45, 17</value>
+    <value>34, 13</value>
   </data>
   <data name="label1.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -541,7 +577,7 @@
     <value>label1</value>
   </data>
   <data name="&gt;&gt;label1.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;label1.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -550,10 +586,13 @@
     <value>11</value>
   </data>
   <data name="rtbDescription.Location" type="System.Drawing.Point, System.Drawing">
-    <value>443, 81</value>
+    <value>354, 65</value>
+  </data>
+  <data name="rtbDescription.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="rtbDescription.Size" type="System.Drawing.Size, System.Drawing">
-    <value>298, 48</value>
+    <value>239, 39</value>
   </data>
   <data name="rtbDescription.TabIndex" type="System.Int32, mscorlib">
     <value>2</value>
@@ -565,7 +604,7 @@
     <value>rtbDescription</value>
   </data>
   <data name="&gt;&gt;rtbDescription.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RichTextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.RichTextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;rtbDescription.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -574,10 +613,13 @@
     <value>12</value>
   </data>
   <data name="rtbTitle.Location" type="System.Drawing.Point, System.Drawing">
-    <value>71, 81</value>
+    <value>57, 65</value>
+  </data>
+  <data name="rtbTitle.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="rtbTitle.Size" type="System.Drawing.Size, System.Drawing">
-    <value>298, 48</value>
+    <value>239, 39</value>
   </data>
   <data name="rtbTitle.TabIndex" type="System.Int32, mscorlib">
     <value>1</value>
@@ -589,7 +631,7 @@
     <value>rtbTitle</value>
   </data>
   <data name="&gt;&gt;rtbTitle.Type" xml:space="preserve">
-    <value>System.Windows.Forms.RichTextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.RichTextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;rtbTitle.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -604,10 +646,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnLngNext.Location" type="System.Drawing.Point, System.Drawing">
-    <value>301, 135</value>
+    <value>241, 108</value>
+  </data>
+  <data name="btnLngNext.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnLngNext.Size" type="System.Drawing.Size, System.Drawing">
-    <value>21, 23</value>
+    <value>17, 18</value>
   </data>
   <data name="btnLngNext.TabIndex" type="System.Int32, mscorlib">
     <value>13</value>
@@ -619,7 +664,7 @@
     <value>btnLngNext</value>
   </data>
   <data name="&gt;&gt;btnLngNext.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnLngNext.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -634,10 +679,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnLngPrev.Location" type="System.Drawing.Point, System.Drawing">
-    <value>117, 135</value>
+    <value>94, 108</value>
+  </data>
+  <data name="btnLngPrev.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnLngPrev.Size" type="System.Drawing.Size, System.Drawing">
-    <value>21, 23</value>
+    <value>17, 18</value>
   </data>
   <data name="btnLngPrev.TabIndex" type="System.Int32, mscorlib">
     <value>11</value>
@@ -649,7 +697,7 @@
     <value>btnLngPrev</value>
   </data>
   <data name="&gt;&gt;btnLngPrev.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnLngPrev.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -661,10 +709,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnLngClear.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 228</value>
+    <value>0, 182</value>
+  </data>
+  <data name="btnLngClear.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnLngClear.Size" type="System.Drawing.Size, System.Drawing">
-    <value>132, 27</value>
+    <value>106, 22</value>
   </data>
   <data name="btnLngClear.TabIndex" type="System.Int32, mscorlib">
     <value>20</value>
@@ -676,7 +727,7 @@
     <value>btnLngClear</value>
   </data>
   <data name="&gt;&gt;btnLngClear.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnLngClear.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -685,13 +736,16 @@
     <value>16</value>
   </data>
   <data name="cbLngSelect.ItemHeight" type="System.Int32, mscorlib">
-    <value>16</value>
+    <value>13</value>
   </data>
   <data name="cbLngSelect.Location" type="System.Drawing.Point, System.Drawing">
-    <value>138, 135</value>
+    <value>110, 108</value>
+  </data>
+  <data name="cbLngSelect.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="cbLngSelect.Size" type="System.Drawing.Size, System.Drawing">
-    <value>163, 24</value>
+    <value>131, 21</value>
   </data>
   <data name="cbLngSelect.TabIndex" type="System.Int32, mscorlib">
     <value>12</value>
@@ -700,7 +754,7 @@
     <value>cbLngSelect</value>
   </data>
   <data name="&gt;&gt;cbLngSelect.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;cbLngSelect.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -715,10 +769,13 @@
     <value>NoControl</value>
   </data>
   <data name="lbLngSelect.Location" type="System.Drawing.Point, System.Drawing">
-    <value>9, 138</value>
+    <value>7, 110</value>
+  </data>
+  <data name="lbLngSelect.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 0, 2, 0</value>
   </data>
   <data name="lbLngSelect.Size" type="System.Drawing.Size, System.Drawing">
-    <value>80, 17</value>
+    <value>63, 13</value>
   </data>
   <data name="lbLngSelect.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -730,7 +787,7 @@
     <value>lbLngSelect</value>
   </data>
   <data name="&gt;&gt;lbLngSelect.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lbLngSelect.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -742,10 +799,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnClearAll.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 195</value>
+    <value>0, 156</value>
+  </data>
+  <data name="btnClearAll.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnClearAll.Size" type="System.Drawing.Size, System.Drawing">
-    <value>132, 27</value>
+    <value>106, 22</value>
   </data>
   <data name="btnClearAll.TabIndex" type="System.Int32, mscorlib">
     <value>19</value>
@@ -757,7 +817,7 @@
     <value>btnClearAll</value>
   </data>
   <data name="&gt;&gt;btnClearAll.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnClearAll.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -772,10 +832,13 @@
     <value>NoControl</value>
   </data>
   <data name="lbStringNum.Location" type="System.Drawing.Point, System.Drawing">
-    <value>68, 61</value>
+    <value>54, 50</value>
+  </data>
+  <data name="lbStringNum.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 0, 2, 0</value>
   </data>
   <data name="lbStringNum.Size" type="System.Drawing.Size, System.Drawing">
-    <value>103, 17</value>
+    <value>80, 13</value>
   </data>
   <data name="lbStringNum.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -790,7 +853,7 @@
     <value>lbStringNum</value>
   </data>
   <data name="&gt;&gt;lbStringNum.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lbStringNum.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -802,13 +865,16 @@
     <value>Top, Left, Right</value>
   </data>
   <data name="tbFilename.Location" type="System.Drawing.Point, System.Drawing">
-    <value>71, 36</value>
+    <value>57, 29</value>
+  </data>
+  <data name="tbFilename.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="tbFilename.MaxLength" type="System.Int32, mscorlib">
     <value>64</value>
   </data>
   <data name="tbFilename.Size" type="System.Drawing.Size, System.Drawing">
-    <value>463, 22</value>
+    <value>371, 20</value>
   </data>
   <data name="tbFilename.TabIndex" type="System.Int32, mscorlib">
     <value>7</value>
@@ -820,7 +886,7 @@
     <value>tbFilename</value>
   </data>
   <data name="&gt;&gt;tbFilename.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbFilename.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -835,10 +901,13 @@
     <value>NoControl</value>
   </data>
   <data name="lbFilename.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 38</value>
+    <value>5, 32</value>
+  </data>
+  <data name="lbFilename.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 0, 2, 0</value>
   </data>
   <data name="lbFilename.Size" type="System.Drawing.Size, System.Drawing">
-    <value>65, 17</value>
+    <value>49, 13</value>
   </data>
   <data name="lbFilename.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -853,7 +922,7 @@
     <value>lbFilename</value>
   </data>
   <data name="&gt;&gt;lbFilename.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lbFilename.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -868,10 +937,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnCommit.Location" type="System.Drawing.Point, System.Drawing">
-    <value>670, 34</value>
+    <value>536, 30</value>
+  </data>
+  <data name="btnCommit.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnCommit.Size" type="System.Drawing.Size, System.Drawing">
-    <value>94, 27</value>
+    <value>75, 22</value>
   </data>
   <data name="btnCommit.TabIndex" type="System.Int32, mscorlib">
     <value>9</value>
@@ -883,7 +955,7 @@
     <value>btnCommit</value>
   </data>
   <data name="&gt;&gt;btnCommit.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnCommit.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -901,10 +973,13 @@
     <value>NoControl</value>
   </data>
   <data name="lbFormat.Location" type="System.Drawing.Point, System.Drawing">
-    <value>543, 38</value>
+    <value>436, 32</value>
+  </data>
+  <data name="lbFormat.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 0, 2, 0</value>
   </data>
   <data name="lbFormat.Size" type="System.Drawing.Size, System.Drawing">
-    <value>52, 17</value>
+    <value>39, 13</value>
   </data>
   <data name="lbFormat.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -919,7 +994,7 @@
     <value>lbFormat</value>
   </data>
   <data name="&gt;&gt;lbFormat.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;lbFormat.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -931,13 +1006,16 @@
     <value>Top, Right</value>
   </data>
   <data name="tbFormat.Location" type="System.Drawing.Point, System.Drawing">
-    <value>601, 36</value>
+    <value>481, 30</value>
+  </data>
+  <data name="tbFormat.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="tbFormat.MaxLength" type="System.Int32, mscorlib">
     <value>6</value>
   </data>
   <data name="tbFormat.Size" type="System.Drawing.Size, System.Drawing">
-    <value>60, 22</value>
+    <value>49, 20</value>
   </data>
   <data name="tbFormat.TabIndex" type="System.Int32, mscorlib">
     <value>8</value>
@@ -949,7 +1027,7 @@
     <value>tbFormat</value>
   </data>
   <data name="&gt;&gt;tbFormat.Type" xml:space="preserve">
-    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.TextBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;tbFormat.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -961,10 +1039,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnImport.Location" type="System.Drawing.Point, System.Drawing">
-    <value>428, 135</value>
+    <value>342, 108</value>
+  </data>
+  <data name="btnImport.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnImport.Size" type="System.Drawing.Size, System.Drawing">
-    <value>94, 27</value>
+    <value>75, 22</value>
   </data>
   <data name="btnImport.TabIndex" type="System.Int32, mscorlib">
     <value>17</value>
@@ -976,7 +1057,7 @@
     <value>btnImport</value>
   </data>
   <data name="&gt;&gt;btnImport.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnImport.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -988,10 +1069,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnExport.Location" type="System.Drawing.Point, System.Drawing">
-    <value>328, 135</value>
+    <value>262, 108</value>
+  </data>
+  <data name="btnExport.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnExport.Size" type="System.Drawing.Size, System.Drawing">
-    <value>94, 27</value>
+    <value>75, 22</value>
   </data>
   <data name="btnExport.TabIndex" type="System.Int32, mscorlib">
     <value>16</value>
@@ -1003,7 +1087,7 @@
     <value>btnExport</value>
   </data>
   <data name="&gt;&gt;btnExport.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnExport.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -1015,10 +1099,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnAppend.Location" type="System.Drawing.Point, System.Drawing">
-    <value>528, 135</value>
+    <value>422, 108</value>
+  </data>
+  <data name="btnAppend.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnAppend.Size" type="System.Drawing.Size, System.Drawing">
-    <value>94, 27</value>
+    <value>75, 22</value>
   </data>
   <data name="btnAppend.TabIndex" type="System.Int32, mscorlib">
     <value>18</value>
@@ -1030,7 +1117,7 @@
     <value>btnAppend</value>
   </data>
   <data name="&gt;&gt;btnAppend.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnAppend.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -1042,10 +1129,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnStrDelete.Location" type="System.Drawing.Point, System.Drawing">
-    <value>69, 294</value>
+    <value>55, 235</value>
+  </data>
+  <data name="btnStrDelete.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnStrDelete.Size" type="System.Drawing.Size, System.Drawing">
-    <value>63, 27</value>
+    <value>50, 22</value>
   </data>
   <data name="btnStrDelete.TabIndex" type="System.Int32, mscorlib">
     <value>22</value>
@@ -1057,7 +1147,7 @@
     <value>btnStrDelete</value>
   </data>
   <data name="&gt;&gt;btnStrDelete.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnStrDelete.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -1069,10 +1159,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnStrAdd.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 294</value>
+    <value>0, 235</value>
+  </data>
+  <data name="btnStrAdd.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnStrAdd.Size" type="System.Drawing.Size, System.Drawing">
-    <value>63, 27</value>
+    <value>50, 22</value>
   </data>
   <data name="btnStrAdd.TabIndex" type="System.Int32, mscorlib">
     <value>21</value>
@@ -1084,7 +1177,7 @@
     <value>btnStrAdd</value>
   </data>
   <data name="&gt;&gt;btnStrAdd.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnStrAdd.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -1096,10 +1189,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnReplace.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 426</value>
+    <value>0, 341</value>
+  </data>
+  <data name="btnReplace.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnReplace.Size" type="System.Drawing.Size, System.Drawing">
-    <value>132, 27</value>
+    <value>106, 22</value>
   </data>
   <data name="btnReplace.TabIndex" type="System.Int32, mscorlib">
     <value>25</value>
@@ -1111,7 +1207,7 @@
     <value>btnReplace</value>
   </data>
   <data name="&gt;&gt;btnReplace.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnReplace.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -1123,10 +1219,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnStrCopy.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 393</value>
+    <value>0, 314</value>
+  </data>
+  <data name="btnStrCopy.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnStrCopy.Size" type="System.Drawing.Size, System.Drawing">
-    <value>132, 27</value>
+    <value>106, 22</value>
   </data>
   <data name="btnStrCopy.TabIndex" type="System.Int32, mscorlib">
     <value>23</value>
@@ -1138,7 +1237,7 @@
     <value>btnStrCopy</value>
   </data>
   <data name="&gt;&gt;btnStrCopy.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnStrCopy.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -1150,10 +1249,13 @@
     <value>NoControl</value>
   </data>
   <data name="btnStrDefault.Location" type="System.Drawing.Point, System.Drawing">
-    <value>0, 327</value>
+    <value>0, 262</value>
+  </data>
+  <data name="btnStrDefault.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="btnStrDefault.Size" type="System.Drawing.Size, System.Drawing">
-    <value>132, 27</value>
+    <value>106, 22</value>
   </data>
   <data name="btnStrDefault.TabIndex" type="System.Int32, mscorlib">
     <value>23</value>
@@ -1165,7 +1267,7 @@
     <value>btnStrDefault</value>
   </data>
   <data name="&gt;&gt;btnStrDefault.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Button, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;btnStrDefault.Parent" xml:space="preserve">
     <value>strPanel</value>
@@ -1179,8 +1281,11 @@
   <data name="strPanel.Location" type="System.Drawing.Point, System.Drawing">
     <value>0, 0</value>
   </data>
+  <data name="strPanel.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
+  </data>
   <data name="strPanel.Size" type="System.Drawing.Size, System.Drawing">
-    <value>776, 455</value>
+    <value>621, 364</value>
   </data>
   <data name="strPanel.TabIndex" type="System.Int32, mscorlib">
     <value>0</value>
@@ -1189,7 +1294,7 @@
     <value>strPanel</value>
   </data>
   <data name="&gt;&gt;strPanel.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Panel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;strPanel.Parent" xml:space="preserve">
     <value>$this</value>
@@ -1197,14 +1302,17 @@
   <data name="&gt;&gt;strPanel.ZOrder" xml:space="preserve">
     <value>0</value>
   </data>
-  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+  <metadata name="$this.Localizable" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>True</value>
   </metadata>
   <data name="$this.AutoScaleDimensions" type="System.Drawing.SizeF, System.Drawing">
-    <value>120, 120</value>
+    <value>96, 96</value>
   </data>
   <data name="$this.ClientSize" type="System.Drawing.Size, System.Drawing">
-    <value>776, 455</value>
+    <value>621, 364</value>
+  </data>
+  <data name="$this.Margin" type="System.Windows.Forms.Padding, System.Windows.Forms">
+    <value>2, 2, 2, 2</value>
   </data>
   <data name="$this.Text" xml:space="preserve">
     <value>StrForm</value>
@@ -1213,36 +1321,36 @@
     <value>chString</value>
   </data>
   <data name="&gt;&gt;chString.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ColumnHeader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ColumnHeader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;chLang.Name" xml:space="preserve">
     <value>chLang</value>
   </data>
   <data name="&gt;&gt;chLang.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ColumnHeader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ColumnHeader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;chLangDesc.Name" xml:space="preserve">
     <value>chLangDesc</value>
   </data>
   <data name="&gt;&gt;chLangDesc.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ColumnHeader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ColumnHeader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;chDefault.Name" xml:space="preserve">
     <value>chDefault</value>
   </data>
   <data name="&gt;&gt;chDefault.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ColumnHeader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ColumnHeader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;chDefaultDesc.Name" xml:space="preserve">
     <value>chDefaultDesc</value>
   </data>
   <data name="&gt;&gt;chDefaultDesc.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ColumnHeader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.ColumnHeader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="&gt;&gt;$this.Name" xml:space="preserve">
     <value>StrForm</value>
   </data>
   <data name="&gt;&gt;$this.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    <value>System.Windows.Forms.Form, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
 </root>

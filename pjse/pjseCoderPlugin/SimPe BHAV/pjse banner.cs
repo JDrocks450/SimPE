@@ -35,6 +35,7 @@ namespace pjse
         public pjse_banner()
         {
             InitializeComponent();
+            rftWhatDoesThisDo.SetToolTip(btnRefreshFT, "Refreshes the PJSE File Table.");
         }
 
         [Category("Appearance")]

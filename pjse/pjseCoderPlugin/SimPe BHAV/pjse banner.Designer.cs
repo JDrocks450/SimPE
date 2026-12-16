@@ -28,14 +28,16 @@ namespace pjse
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.btnHelp = new System.Windows.Forms.Button();
             this.btnRefreshFT = new System.Windows.Forms.Button();
             this.btnFloat = new System.Windows.Forms.Button();
             this.btnView = new System.Windows.Forms.Button();
             this.flpButtons = new System.Windows.Forms.FlowLayoutPanel();
+            this.btnSibling = new System.Windows.Forms.Button();
             this.btnExtract = new System.Windows.Forms.Button();
             this.lbLabel = new System.Windows.Forms.Label();
-            this.btnSibling = new System.Windows.Forms.Button();
+            this.rftWhatDoesThisDo = new System.Windows.Forms.ToolTip(this.components);
             this.flpButtons.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -110,6 +112,20 @@ namespace pjse
             this.flpButtons.Size = new System.Drawing.Size(406, 27);
             this.flpButtons.TabIndex = 6;
             // 
+            // btnSibling
+            // 
+            this.btnSibling.Anchor = System.Windows.Forms.AnchorStyles.None;
+            this.btnSibling.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            this.btnSibling.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.btnSibling.Location = new System.Drawing.Point(0, 0);
+            this.btnSibling.Margin = new System.Windows.Forms.Padding(0);
+            this.btnSibling.Name = "btnSibling";
+            this.btnSibling.Size = new System.Drawing.Size(57, 27);
+            this.btnSibling.TabIndex = 5;
+            this.btnSibling.Text = "{Type}";
+            this.btnSibling.Visible = false;
+            this.btnSibling.Click += new System.EventHandler(this.btnSibling_Click);
+            // 
             // btnExtract
             // 
             this.btnExtract.Anchor = System.Windows.Forms.AnchorStyles.None;
@@ -134,23 +150,15 @@ namespace pjse
             this.lbLabel.Location = new System.Drawing.Point(0, 5);
             this.lbLabel.Margin = new System.Windows.Forms.Padding(0);
             this.lbLabel.Name = "lbLabel";
-            this.lbLabel.Size = new System.Drawing.Size(157, 16);
+            this.lbLabel.Size = new System.Drawing.Size(156, 16);
             this.lbLabel.TabIndex = 1;
             this.lbLabel.Text = "PJSE: file type Editor";
             // 
-            // btnSibling
+            // rftWhatDoesThisDo
             // 
-            this.btnSibling.Anchor = System.Windows.Forms.AnchorStyles.None;
-            this.btnSibling.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.btnSibling.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnSibling.Location = new System.Drawing.Point(0, 0);
-            this.btnSibling.Margin = new System.Windows.Forms.Padding(0);
-            this.btnSibling.Name = "btnSibling";
-            this.btnSibling.Size = new System.Drawing.Size(57, 27);
-            this.btnSibling.TabIndex = 5;
-            this.btnSibling.Text = "{Type}";
-            this.btnSibling.Visible = false;
-            this.btnSibling.Click += new System.EventHandler(this.btnSibling_Click);
+            this.rftWhatDoesThisDo.IsBalloon = true;
+            this.rftWhatDoesThisDo.ToolTipIcon = System.Windows.Forms.ToolTipIcon.Info;
+            this.rftWhatDoesThisDo.ToolTipTitle = "Refresh File Table";
             // 
             // pjse_banner
             // 
@@ -177,5 +185,6 @@ namespace pjse
         private System.Windows.Forms.Button btnExtract;
         private System.Windows.Forms.Label lbLabel;
         private System.Windows.Forms.Button btnSibling;
+        private System.Windows.Forms.ToolTip rftWhatDoesThisDo;
     }
 }
