@@ -266,7 +266,7 @@ namespace pjse.BhavOperandWizards.Wiz0x002A
                 displayState.Placement = (PlacementOptions)PlacementOptionsBox.SelectedIndex; // match enum type
             displayState.FailIfNotEmpty = Where_FailBox.Checked;
             if (Where_UpDown.Visible)
-                displayState.PlacementOption1Value = (byte)Where_UpDown.Value;
+                displayState.PlacementOption1Value = (byte)Math.Max(Math.Min(Where_UpDown.Value, byte.MaxValue),0);
 
             Refreshing = true;
             InvalidatePlacementVisual(displayState);

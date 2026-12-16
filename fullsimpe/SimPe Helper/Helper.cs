@@ -27,7 +27,7 @@ using System.Windows.Forms;
 namespace SimPe
 {
 	/// <summary>
-	/// Determins the Executable that was started
+	/// Determines the Executable that was started
 	/// </summary>
 	public enum Executable : byte 
 	{
@@ -620,7 +620,7 @@ namespace SimPe
         /// <summary>
         /// "noplugins": when true, do not load plugins (other than core)
         /// </summary>
-        public static bool NoPlugins { get { return RunModeFlag[(int)RunModeFlags.noplugins]; } set { RunModeFlag[(int)RunModeFlags.noplugins] = value; } }
+        public static bool SafeMode { get { return RunModeFlag[(int)RunModeFlags.noplugins]; } set { RunModeFlag[(int)RunModeFlags.noplugins] = value; } }
         /// <summary>
         /// "fileformat": when true, prefix filenames with their format, when known (for PJSE wrappers at this stage)
         /// </summary>
@@ -639,9 +639,9 @@ namespace SimPe
         /// </summary>
         /// <param name="flname">plugin name to test</param>
         /// <returns>true if okay to load, else false</returns>
-        public static bool CanLoadPlugin(string flname)
+        public static bool PluginAllowedInSafeMode(string flname)
         {
-            if (!NoPlugins) return true;
+            if (!SafeMode) return true;
             flname = flname.Trim().ToLower();
             if (flname.Contains("\\pj")) return true;
             if (flname.Contains("simpe.dockbox")) return true;
@@ -1148,7 +1148,7 @@ namespace SimPe
 			string flname = Path.GetFileName(filename);
 			flname = flname.Trim().ToLower();
 
-            if (flname.EndsWith(neighborhood_package)) return filename;	
+            if (flname.EndsWith(neighborhood_package, StringComparison.OrdinalIgnoreCase)) return filename;	
 			flname = Path.GetFileNameWithoutExtension(flname);
 			string[] parts = flname.Split(new char[] {'_'}, 2);
 			if (parts.Length==0) return filename;

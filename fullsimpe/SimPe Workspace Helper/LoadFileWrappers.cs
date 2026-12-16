@@ -249,7 +249,7 @@ namespace SimPe
 		{
             if (lfw.ignore.Contains(System.IO.Path.GetFileName(file).Trim().ToLower())) return null;
             if (!File.Exists(file)) return null;
-            if (!Helper.CanLoadPlugin(file)) return null;
+            if (!Helper.PluginAllowedInSafeMode(file)) return null;
 
 			AssemblyName myAssemblyName;
 			try 
@@ -306,7 +306,7 @@ namespace SimPe
 		public static object[] LoadPlugins(string file, Type interfaceType, object[] args)
 		{
             if (!File.Exists(file)) return new object[0]; 
-            if (!Helper.CanLoadPlugin(file)) return new object[0];
+            if (!Helper.PluginAllowedInSafeMode(file)) return new object[0];
 
 			AssemblyName myAssemblyName;
 			try 

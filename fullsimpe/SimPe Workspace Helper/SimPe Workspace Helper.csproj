@@ -291,6 +291,7 @@
     <Compile Include="PropertyParser.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="RelatedFilesHelper.cs" />
     <Compile Include="RemoteControl.cs">
       <SubType>Code</SubType>
     </Compile>

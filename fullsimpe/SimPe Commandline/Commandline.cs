@@ -243,7 +243,7 @@ namespace SimPe
                     switch (ArgParser.Parse(argv, i, flags))
                     {
                         case 0: Helper.LocalMode = true; haveEnable = false; break;
-                        case 1: Helper.NoPlugins = true; haveEnable = false; break;
+                        case 1: Helper.SafeMode = true; haveEnable = false; break;
                         case 2: Helper.FileFormat = true; haveEnable = false; break;
                         case 3: Helper.NoErrors = true; haveEnable = false; break;
                         case 4: Helper.AnyPackage = true; haveEnable = false; break;
@@ -259,11 +259,11 @@ namespace SimPe
                     if (!haveEnable && argv.Count <= i) break; // processed everything
                 }
 
-                if (Helper.LocalMode || Helper.NoPlugins || Helper.NoErrors)
+                if (Helper.LocalMode || Helper.SafeMode || Helper.NoErrors)
                 {
                     string s = "";
                     if (Helper.LocalMode) s += Localization.GetString("InLocalMode") + "\r\n";
-                    if (Helper.NoPlugins) s += "\r\n" + Localization.GetString("NoPlugins") + "\r\n";
+                    if (Helper.SafeMode) s += "\r\n" + Localization.GetString("NoPlugins") + "\r\n";
                     if (Helper.NoErrors) s += "\r\n" + Localization.GetString("NoErrors");
                     Message.Show(s, "Notice", System.Windows.Forms.MessageBoxButtons.OK);
                 }

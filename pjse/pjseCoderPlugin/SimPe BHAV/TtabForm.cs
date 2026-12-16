@@ -127,7 +127,7 @@ namespace SimPe.PackedFiles.UserInterface
         private CheckBox cb2Bit3;
         private CheckBox cb2Bit2;
         private CheckBox cb2Bit1;
-        private Label lbPieString;
+        private LinkLabel lbPieString;
         private pjse_banner pjse_banner1;
         private Button btnMoveDown;
         private Button btnMoveUp;
@@ -683,7 +683,7 @@ namespace SimPe.PackedFiles.UserInterface
             this.flpPieStringID = new System.Windows.Forms.FlowLayoutPanel();
             this.tbStringIndex = new System.Windows.Forms.TextBox();
             this.cbStringIndex = new System.Windows.Forms.ComboBox();
-            this.lbPieString = new System.Windows.Forms.Label();
+            this.lbPieString = new System.Windows.Forms.LinkLabel();
             this.flpAction = new System.Windows.Forms.FlowLayoutPanel();
             this.tbAction = new System.Windows.Forms.TextBox();
             this.btnAction = new System.Windows.Forms.Button();
@@ -1026,6 +1026,7 @@ namespace SimPe.PackedFiles.UserInterface
             resources.ApplyResources(this.lbPieString, "lbPieString");
             this.lbPieString.Name = "lbPieString";
             this.lbPieString.UseMnemonic = false;
+            this.lbPieString.LinkClicked += OpenTTAsLink;
             //
             // flpAction
             //
@@ -1583,7 +1584,16 @@ namespace SimPe.PackedFiles.UserInterface
 
 		}
 
-		#endregion
+        private void OpenTTAsLink(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            if (StrRes == null)
+                return;
+            if (!RelatedFilesHelper.ByGroup(wrapper.Package, StrRes.Group).TryGetPieMenuStrings(out var files))
+                return;            
+            RemoteControl.OpenPackedFile(files[0], wrapper.Package);
+        }
+
+        #endregion
 
 
         // -------------- wrapper
